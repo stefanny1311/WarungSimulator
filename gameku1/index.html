@@ -3,8 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="google-adsense-account" content="ca-pub-4626501946259699" />
     <meta name="cdc5fecb9eae938cbbc04d7dfc670e674ce6da65" content="cdc5fecb9eae938cbbc04d7dfc670e674ce6da65" />
     <meta name="theme-color" content="#0f172a" />
@@ -17,7 +16,7 @@
     <title>Warung Simulator 3D - Makan, Sembako &amp; Sukses!</title>
     <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4626501946259699"
-        crossorigin="anonymous"></script>
+     crossorigin="anonymous"></script>
     <style>
         :root {
             --panel-bg: rgba(24, 30, 38, 0.86);
@@ -2992,8 +2991,7 @@
 
         <div class="menu-bottom-bar">
             <div class="menu-version-info">
-                <div><strong>v1.3.0 • Warung Nusantara HD</strong> <span id="menuActiveAccount"
-                        style="color:#fde047"></span>
+                <div><strong>v1.3.0 • Warung Nusantara HD</strong> <span id="menuActiveAccount" style="color:#fde047"></span>
                 </div>
                 <div id="menuInputStatus">🖱️ [Mouse / Keyboard] • 📱 [Android Touch] • 🎮 [Gamepad Supported]</div>
             </div>
@@ -3173,13 +3171,11 @@
             </div>
             <div class="mob-action-pad" id="mobActionPad">
                 <div class="mob-sub-actions">
-                    <button class="mob-btn sec danger-tint" id="btnMobDiscard" type="button"
-                        title="Buang ke Tempat Sampah / Tolak Kasbon [R]">
+                    <button class="mob-btn sec danger-tint" id="btnMobDiscard" type="button" title="Buang ke Tempat Sampah / Tolak Kasbon [R]">
                         <span class="mb-ico">🗑️</span>
                         <span class="mb-lbl">Buang</span>
                     </button>
-                    <button class="mob-btn sec" id="btnMobClear" type="button"
-                        title="Kosongkan / Kembalikan Tangan [X]">
+                    <button class="mob-btn sec" id="btnMobClear" type="button" title="Kosongkan / Kembalikan Tangan [X]">
                         <span class="mb-ico">✖</span>
                         <span class="mb-lbl">Lepas</span>
                     </button>
@@ -3189,8 +3185,7 @@
                         <span class="mb-ico">🏃</span>
                         <span class="mb-lbl">Lari</span>
                     </button>
-                    <button class="mob-btn primary" id="btnMobInteract" type="button"
-                        title="Interaksi / Ambil / Masak / Sajikan [E]">
+                    <button class="mob-btn primary" id="btnMobInteract" type="button" title="Interaksi / Ambil / Masak / Sajikan [E]">
                         <span class="mb-ico" id="mobInteractIco">✋</span>
                         <span class="mb-lbl" id="mobInteractLbl">Aksi</span>
                     </button>
@@ -3210,6 +3205,29 @@
                 <button class="close-btn" id="closeModalBtn">✕</button>
             </div>
             <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- PEMUTAR IKLAN VIDEO VAST (ZONA 7740753) -->
+    <div id="vastAdOverlay" class="modal-overlay hidden" style="z-index:95;background:rgba(5,8,14,0.92)">
+        <div class="modal-box" style="max-width:660px;background:#0b1120;border:1.5px solid rgba(250,204,21,0.45)">
+            <div class="modal-head" style="padding:11px 16px">
+                <h3 id="vastAdTitle" style="font-size:15px">🎬 Iklan Video Sponsor</h3>
+                <div style="display:flex;align-items:center;gap:8px">
+                    <button class="act-btn" id="vastMuteBtn" style="padding:5px 10px;background:#334155;color:#f8fafc;font-size:11.5px" type="button">🔊 Suara</button>
+                    <button class="act-btn" id="vastSkipBtn" style="padding:5px 12px;background:#475569;color:#e2e8f0;font-size:11.5px" type="button" disabled>Tunggu 5 dtk...</button>
+                </div>
+            </div>
+            <div style="position:relative;background:#000;width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden">
+                <video id="vastVideoEl" playsinline style="width:100%;height:100%;object-fit:contain;background:#000"></video>
+                <div id="vastLoadingMsg" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#e2e8f0;font-size:13px;font-weight:700;background:rgba(2,6,23,0.82)">
+                    <span>⏳ Memuat iklan video...</span>
+                </div>
+            </div>
+            <div style="padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0f172a;font-size:11.5px;color:#94a3b8">
+                <span id="vastStatusText">Iklan mendukung pengembangan Warung Simulator 3D</span>
+                <a id="vastClickLink" href="#" target="_blank" rel="noopener noreferrer" class="act-btn hidden" style="text-decoration:none;padding:5px 11px;font-size:11.5px">🔗 Kunjungi Sponsor</a>
+            </div>
         </div>
     </div>
 
@@ -9853,7 +9871,7 @@
                     }
                     if (state.minute < 420) state.minute = 420; // Mulai jam buka layanan pukul 07:00 pagi
                     runtime.warungOpen = true;
-                    frontShutterCollider.disabled = true;
+            frontShutterCollider.disabled = true;
                     runtime.spawnTimer = runtime.tutorialActive ? 0.8 : 3.5;
                     playSfx("clean");
                     syncWarungPrepVisuals();
@@ -12160,9 +12178,14 @@
                         <small>Tidak ada nasi yang terbuang basi malam ini. Kerja bagus, Juragan!</small>
                     </div>
                 </div>`}
-                <button class="act-btn" style="padding:12px;font-size:14px;width:100%;margin-top:4px" onclick="nextDay()">
-                    🌅 Lanjut ke Hari ke-${state.day + 1} (Mulai Pukul 06:00 Pagi)
-                </button>`;
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+                    <button class="act-btn" style="padding:12px;font-size:13px;background:#f59e0b;color:#0f172a" onclick="watchRewardedVastAd(true)">
+                        🎬 Tonton Iklan (+Rp 15.000) &amp; Lanjut
+                    </button>
+                    <button class="act-btn" style="padding:12px;font-size:13px" onclick="nextDay()">
+                        🌅 Lanjut ke Hari ke-${state.day + 1} (06:00)
+                    </button>
+                </div>`;
             } else if (mode === "tagihan") {
                 const b = state.bills || { dueDay: 31, listrik: 25000, air: 15000, sewa: 35000, lateFee: 0 };
                 const cleanerWage = state.upgrades && state.upgrades.cleaner ? 20000 : 0;
@@ -12303,6 +12326,13 @@
                             <small>Langsung tambah saldo tunai <b>+Rp 100.000</b> • Cicilan otomatis <b>Rp 25.000/hari selama 5 hari</b> saat pergantian hari (wajib lunas sebelum meminjam lagi).</small>
                         </div>
                         ${loanBtn}
+                    </div>
+                    <div class="shop-card" style="border-color:rgba(56,189,248,0.55);background:rgba(14,165,233,0.10)">
+                        <div>
+                            <strong>🎬 Bonus Sponsor Video (+Rp 15.000)</strong>
+                            <small>Tonton iklan video singkat untuk langsung mendapatkan tambahan modal kas <b>+Rp 15.000</b>!</small>
+                        </div>
+                        <button class="act-btn" style="background:#0284c7;color:#fff" onclick="watchRewardedVastAd(false)">▶ Tonton (+Rp 15.000)</button>
                     </div>
                     <div class="shop-card" style="flex-direction:column;align-items:stretch;gap:4px">
                         <strong style="margin-bottom:2px">📊 Catatan Uang Per Hari (Terbaru)</strong>
@@ -13645,6 +13675,192 @@
         window.toggleFullScreen = function () {
             if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => { });
             else document.exitFullscreen().catch(() => { });
+        };
+
+        // ================= PEMUTAR IKLAN VIDEO VAST (ZONA 7740753) =================
+        const VAST_AD_TAG_URL = "https://wearydouble.com/d/mjFNz.dFGrNqvLZnG_Um/he_mO9VuQZhUllOk_PTTncG3DNTDuA/3jN/TsMBtgN/zEcu0EMYDLce1sNuwA";
+
+        function pingVastUrls(urls) {
+            (urls || []).forEach(u => {
+                const clean = (u || "").trim();
+                if (!clean || !/^https?:\/\//i.test(clean)) return;
+                try { const img = new Image(); img.src = clean; } catch (_) { }
+            });
+        }
+
+        async function resolveVastXml(url, depth = 0) {
+            if (depth > 4) return null;
+            const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+            const tId = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
+            try {
+                const res = await fetch(url, { credentials: "omit", signal: ctrl ? ctrl.signal : undefined });
+                if (tId) clearTimeout(tId);
+                if (!res.ok) return null;
+                const xmlText = await res.text();
+                const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+                const impressions = [...doc.querySelectorAll("Impression")].map(n => n.textContent.trim()).filter(Boolean);
+                const wrapperUri = doc.querySelector("Wrapper > VASTAdTagURI");
+                if (wrapperUri && wrapperUri.textContent.trim()) {
+                    const inner = await resolveVastXml(wrapperUri.textContent.trim(), depth + 1);
+                    if (inner) inner.impressions = [...impressions, ...(inner.impressions || [])];
+                    return inner;
+                }
+                const mediaNodes = [...doc.querySelectorAll("MediaFile")];
+                const mp4 = mediaNodes.find(m => /mp4|webm/i.test(m.getAttribute("type") || "") || /\.(mp4|webm)/i.test(m.textContent || "")) || mediaNodes[0];
+                if (!mp4 || !mp4.textContent.trim()) return null;
+                const tracking = {};
+                doc.querySelectorAll("Tracking[event]").forEach(tr => {
+                    const ev = tr.getAttribute("event");
+                    if (!tracking[ev]) tracking[ev] = [];
+                    if (tr.textContent.trim()) tracking[ev].push(tr.textContent.trim());
+                });
+                const clickEl = doc.querySelector("VideoClicks > ClickThrough");
+                const clickTrack = [...doc.querySelectorAll("VideoClicks > ClickTracking")].map(n => n.textContent.trim()).filter(Boolean);
+                return {
+                    mediaUrl: mp4.textContent.trim(),
+                    impressions,
+                    tracking,
+                    clickThrough: clickEl ? clickEl.textContent.trim() : "",
+                    clickTrack
+                };
+            } catch (_) {
+                if (tId) clearTimeout(tId);
+                return null;
+            }
+        }
+
+        window.playVastVideoAd = async function (opts = {}) {
+            const ov = document.getElementById("vastAdOverlay");
+            const vid = document.getElementById("vastVideoEl");
+            const loadEl = document.getElementById("vastLoadingMsg");
+            const skipBtn = document.getElementById("vastSkipBtn");
+            const muteBtn = document.getElementById("vastMuteBtn");
+            const clickLink = document.getElementById("vastClickLink");
+            const titleEl = document.getElementById("vastAdTitle");
+            if (!ov || !vid) { if (opts.onComplete) opts.onComplete(false); return; }
+
+            if (document.pointerLockElement) document.exitPointerLock();
+            ov.classList.remove("hidden");
+            if (loadEl) { loadEl.classList.remove("hidden"); loadEl.innerHTML = "<span>⏳ Memuat iklan video...</span>"; }
+            if (titleEl) titleEl.textContent = opts.title || "🎬 Iklan Video Sponsor";
+            if (clickLink) clickLink.classList.add("hidden");
+
+            let finished = false;
+            let skipSec = 5;
+            let skipInterval = null;
+            let rewarded = false;
+            const firedQ = {};
+
+            const cleanup = (wasRewarded) => {
+                if (finished) return;
+                finished = true;
+                if (skipInterval) { clearInterval(skipInterval); skipInterval = null; }
+                try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch (_) { }
+                ov.classList.add("hidden");
+                if (opts.onComplete) opts.onComplete(Boolean(wasRewarded));
+            };
+
+            if (skipBtn) {
+                skipBtn.disabled = true;
+                skipBtn.textContent = `Tunggu ${skipSec} dtk...`;
+                skipBtn.style.background = "#475569";
+                skipBtn.onclick = () => { if (!skipBtn.disabled) cleanup(rewarded); };
+            }
+            if (muteBtn) {
+                vid.muted = false;
+                muteBtn.textContent = "🔊 Suara";
+                muteBtn.onclick = () => {
+                    vid.muted = !vid.muted;
+                    muteBtn.textContent = vid.muted ? "🔇 Bisu" : "🔊 Suara";
+                };
+            }
+
+            const vast = await resolveVastXml(VAST_AD_TAG_URL);
+            if (!vast || !vast.mediaUrl) {
+                if (loadEl) loadEl.innerHTML = "<span>⚠️ Iklan video tidak tersedia saat ini.</span>";
+                if (skipBtn) {
+                    skipBtn.disabled = false;
+                    skipBtn.textContent = "Tutup ✕";
+                    skipBtn.style.background = "#22c55e";
+                }
+                setTimeout(() => cleanup(false), 1600);
+                return;
+            }
+
+            if (vast.clickThrough && clickLink) {
+                clickLink.href = vast.clickThrough;
+                clickLink.classList.remove("hidden");
+                clickLink.onclick = () => pingVastUrls(vast.clickTrack);
+            }
+
+            vid.src = vast.mediaUrl;
+            vid.onplaying = () => {
+                if (loadEl) loadEl.classList.add("hidden");
+                if (!firedQ.imp) {
+                    firedQ.imp = true;
+                    pingVastUrls(vast.impressions);
+                    pingVastUrls(vast.tracking.start);
+                }
+                if (!skipInterval) {
+                    skipInterval = setInterval(() => {
+                        skipSec--;
+                        if (skipSec <= 0) {
+                            clearInterval(skipInterval);
+                            skipInterval = null;
+                            rewarded = true;
+                            if (skipBtn) {
+                                skipBtn.disabled = false;
+                                skipBtn.textContent = opts.rewardText ? `✓ Klaim ${opts.rewardText}` : "Lewati Iklan ⏭";
+                                skipBtn.style.background = "#22c55e";
+                                skipBtn.style.color = "#052e16";
+                            }
+                        } else if (skipBtn) {
+                            skipBtn.textContent = `Tunggu ${skipSec} dtk...`;
+                        }
+                    }, 1000);
+                }
+            };
+            vid.ontimeupdate = () => {
+                if (!vid.duration || !isFinite(vid.duration)) return;
+                const ratio = vid.currentTime / vid.duration;
+                if (ratio >= 0.25 && !firedQ.q1) { firedQ.q1 = true; pingVastUrls(vast.tracking.firstQuartile); }
+                if (ratio >= 0.50 && !firedQ.q2) { firedQ.q2 = true; pingVastUrls(vast.tracking.midpoint); }
+                if (ratio >= 0.75 && !firedQ.q3) { firedQ.q3 = true; pingVastUrls(vast.tracking.thirdQuartile); }
+            };
+            vid.onended = () => {
+                rewarded = true;
+                pingVastUrls(vast.tracking.complete);
+                cleanup(true);
+            };
+            vid.onerror = () => cleanup(false);
+
+            try {
+                await vid.play();
+            } catch (_) {
+                vid.muted = true;
+                if (muteBtn) muteBtn.textContent = "🔇 Bisu";
+                try { await vid.play(); } catch (__) { cleanup(false); }
+            }
+        };
+
+        window.watchRewardedVastAd = function (continueNextDay = false) {
+            window.playVastVideoAd({
+                title: "🎬 Iklan Sponsor • Bonus Kas +Rp 15.000",
+                rewardText: "+Rp 15.000",
+                onComplete: (ok) => {
+                    if (ok) {
+                        state.saldo += 15000;
+                        playSfx("cash");
+                        spawnFloatPop("🎬 Bonus Iklan +Rp 15.000!", "#4ade80");
+                        toast("🎉 Terima kasih telah menonton! Saldo kas bertambah +Rp 15.000!");
+                        saveGame(); updateHud();
+                    } else {
+                        toast("ℹ️ Iklan belum tersedia / dilewati sebelum selesai.", "warn");
+                    }
+                    if (continueNextDay) window.nextDay();
+                    else if (!document.getElementById("modalOverlay").classList.contains("hidden")) openModal("kasir");
+                }
+            });
         };
 
         window.confirmNewGameModal = function () {
@@ -15439,169 +15655,169 @@
         function animate(now) {
             requestAnimationFrame(animate);
             try {
-                const dt = Math.min(0.1, Math.max(0.001, (now - prevTime) / 1000));
-                prevTime = now;
+            const dt = Math.min(0.1, Math.max(0.001, (now - prevTime) / 1000));
+            prevTime = now;
 
-                // Animasi Awan & Motor Lewat
-                cloudList.forEach(c => {
-                    c.position.x += dt * 0.45;
-                    if (c.position.x > 34) c.position.x = -34;
-                });
-                runtime.motorX += dt * 5.4 * runtime.motorDir;
-                passingMotor.position.x = runtime.motorX;
-                if (runtime.motorX > 24) { runtime.motorDir = -1; passingMotor.rotation.y = -Math.PI / 2; }
-                if (runtime.motorX < -24) { runtime.motorDir = 1; passingMotor.rotation.y = Math.PI / 2; }
+            // Animasi Awan & Motor Lewat
+            cloudList.forEach(c => {
+                c.position.x += dt * 0.45;
+                if (c.position.x > 34) c.position.x = -34;
+            });
+            runtime.motorX += dt * 5.4 * runtime.motorDir;
+            passingMotor.position.x = runtime.motorX;
+            if (runtime.motorX > 24) { runtime.motorDir = -1; passingMotor.rotation.y = -Math.PI / 2; }
+            if (runtime.motorX < -24) { runtime.motorDir = 1; passingMotor.rotation.y = Math.PI / 2; }
 
-                // Animasi Orang Lewat di Jalan/Trotoar
-                for (let i = runtime.passersby.length - 1; i >= 0; i--) {
-                    const pb = runtime.passersby[i];
-                    pb.walkCycle += dt * pb.speed * 4.8;
-                    pb.mesh.position.x += pb.dir * pb.speed * dt;
-                    pb.mesh.position.y = Math.abs(Math.sin(pb.walkCycle)) * 0.035;
-                    animateCharacterWalk(pb.mesh, pb.walkCycle, true);
-                    if (Math.abs(pb.mesh.position.x) > 26) {
-                        const prevLane = pb.lane;
-                        passersbyRoot.remove(pb.mesh);
-                        runtime.passersby.splice(i, 1);
-                        spawnPasserby(null, prevLane);
-                    }
+            // Animasi Orang Lewat di Jalan/Trotoar
+            for (let i = runtime.passersby.length - 1; i >= 0; i--) {
+                const pb = runtime.passersby[i];
+                pb.walkCycle += dt * pb.speed * 4.8;
+                pb.mesh.position.x += pb.dir * pb.speed * dt;
+                pb.mesh.position.y = Math.abs(Math.sin(pb.walkCycle)) * 0.035;
+                animateCharacterWalk(pb.mesh, pb.walkCycle, true);
+                if (Math.abs(pb.mesh.position.x) > 26) {
+                    const prevLane = pb.lane;
+                    passersbyRoot.remove(pb.mesh);
+                    runtime.passersby.splice(i, 1);
+                    spawnPasserby(null, prevLane);
                 }
+            }
 
-                if (runtime.inMenu) {
-                    runtime.menuAngle += dt * 0.45;
-                    const camX = 3.35 + Math.sin(runtime.menuAngle) * 0.16;
-                    const camZ = -5.35 + Math.cos(runtime.menuAngle * 0.7) * 0.12;
-                    camera.up.set(0, 1, 0);
-                    camera.position.set(camX, 1.72, camZ);
-                    const dx = 1.45 - camX, dz = 0.25 - camZ;
-                    camera.rotation.set(0.03, Math.atan2(-dx, -dz), 0, "YXZ");
-                    updateTutorialBeaconVisual(now / 1000);
-                    renderer.render(scene, camera);
-                    return;
-                }
+            if (runtime.inMenu) {
+                runtime.menuAngle += dt * 0.45;
+                const camX = 3.35 + Math.sin(runtime.menuAngle) * 0.16;
+                const camZ = -5.35 + Math.cos(runtime.menuAngle * 0.7) * 0.12;
+                camera.up.set(0, 1, 0);
+                camera.position.set(camX, 1.72, camZ);
+                const dx = 1.45 - camX, dz = 0.25 - camZ;
+                camera.rotation.set(0.03, Math.atan2(-dx, -dz), 0, "YXZ");
+                updateTutorialBeaconVisual(now / 1000);
+                renderer.render(scene, camera);
+                return;
+            }
 
-                runtime.handAnimPush = Math.max(0, runtime.handAnimPush - dt * 4.2);
-                runtime.handPickupBounce = Math.max(0, runtime.handPickupBounce - dt * 5.0);
+            runtime.handAnimPush = Math.max(0, runtime.handAnimPush - dt * 4.2);
+            runtime.handPickupBounce = Math.max(0, runtime.handPickupBounce - dt * 5.0);
 
-                // Animasi Rolling Shutter Warung
-                const targetShutter = runtime.warungOpen ? 1 : 0;
-                runtime.shutterAnim += (targetShutter - runtime.shutterAnim) * Math.min(1, dt * 6);
-                const shScale = 1.0 - runtime.shutterAnim * 0.92;
-                warungShutter.scale.y = shScale;
-                warungShutter.position.y = 3.10 - (3.10 * shScale) * 0.5;
+            // Animasi Rolling Shutter Warung
+            const targetShutter = runtime.warungOpen ? 1 : 0;
+            runtime.shutterAnim += (targetShutter - runtime.shutterAnim) * Math.min(1, dt * 6);
+            const shScale = 1.0 - runtime.shutterAnim * 0.92;
+            warungShutter.scale.y = shScale;
+            warungShutter.position.y = 3.10 - (3.10 * shScale) * 0.5;
 
-                // Animasi Toko Sembako Pak Haji
-                const gOpen = isGrosirOpen();
-                if (gOpen !== lastGrosirOpenState) {
-                    lastGrosirOpenState = gOpen;
-                    grosirStatusMat.map = gOpen ? gOpenSignTex : gClosedSignTex;
-                    grosirStatusMat.needsUpdate = true;
-                    if (!runtime.inMenu) {
-                        toast(gOpen
-                            ? "☀️ Pagi tiba! Toko Sembako Pak Haji sudah BUKA kembali."
-                            : "🌙 Hari mulai malam — Toko Sembako Pak Haji tutup hingga besok pukul 06:00!", "warn");
-                    }
+            // Animasi Toko Sembako Pak Haji
+            const gOpen = isGrosirOpen();
+            if (gOpen !== lastGrosirOpenState) {
+                lastGrosirOpenState = gOpen;
+                grosirStatusMat.map = gOpen ? gOpenSignTex : gClosedSignTex;
+                grosirStatusMat.needsUpdate = true;
+                if (!runtime.inMenu) {
+                    toast(gOpen
+                        ? "☀️ Pagi tiba! Toko Sembako Pak Haji sudah BUKA kembali."
+                        : "🌙 Hari mulai malam — Toko Sembako Pak Haji tutup hingga besok pukul 06:00!", "warn");
                 }
-                grosirShutterAnim += ((gOpen ? 1 : 0) - grosirShutterAnim) * Math.min(1, dt * 5);
-                grosirShutter.position.y = 1.38 + grosirShutterAnim * 2.45;
-                pakHaji.visible = grosirShutterAnim > 0.35;
-                grosirLight.intensity = gOpen ? 0.9 : 0.0;
-                grosirLamp.material.color.setHex(gOpen ? 0xfef08a : 0x334155);
+            }
+            grosirShutterAnim += ((gOpen ? 1 : 0) - grosirShutterAnim) * Math.min(1, dt * 5);
+            grosirShutter.position.y = 1.38 + grosirShutterAnim * 2.45;
+            pakHaji.visible = grosirShutterAnim > 0.35;
+            grosirLight.intensity = gOpen ? 0.9 : 0.0;
+            grosirLamp.material.color.setHex(gOpen ? 0xfef08a : 0x334155);
 
-                if (ceilingFanGrp.visible) fanBladesGrp.rotation.y += dt * 7.5;
+            if (ceilingFanGrp.visible) fanBladesGrp.rotation.y += dt * 7.5;
 
-                // Animasi Visual 3D Upgrade: TV Tabung menyala (di-throttle 4fps agar GPU ringan), LED CCTV berkedip merah, Mbak Sari & Pak Budi!
-                if (tvTabungGrp.visible) {
-                    tvAnimTimer += dt;
-                    if (tvAnimTimer >= 0.25) {
-                        tvAnimTimer = 0;
-                        const tvT = now * 0.002;
-                        tvScreenCtx.fillStyle = "#0f172a";
-                        tvScreenCtx.fillRect(0, 0, 128, 96);
-                        tvScreenCtx.fillStyle = "#38bdf8";
-                        tvScreenCtx.fillRect(0, 0, 128, 56);
-                        tvScreenCtx.fillStyle = "#22c55e";
-                        tvScreenCtx.fillRect(0, 56, 128, 40);
-                        const bx = 64 + Math.sin(tvT * 1.4) * 36;
-                        const by = 38 + Math.abs(Math.sin(tvT * 3.0)) * 12;
-                        tvScreenCtx.fillStyle = "#facc15";
-                        tvScreenCtx.beginPath(); tvScreenCtx.arc(bx, by, 10, 0, Math.PI * 2); tvScreenCtx.fill();
-                        tvScreenCtx.fillStyle = "#dc2626";
-                        tvScreenCtx.fillRect(0, 78, 128, 18);
-                        tvScreenCtx.fillStyle = "#ffffff";
-                        tvScreenCtx.font = "bold 10px Segoe UI";
-                        tvScreenCtx.fillText("WARUNG TV • LIVE", 12 + ((now * 0.02) % 24) - 12, 90);
-                        tvScreenTex.needsUpdate = true;
-                    }
+            // Animasi Visual 3D Upgrade: TV Tabung menyala (di-throttle 4fps agar GPU ringan), LED CCTV berkedip merah, Mbak Sari & Pak Budi!
+            if (tvTabungGrp.visible) {
+                tvAnimTimer += dt;
+                if (tvAnimTimer >= 0.25) {
+                    tvAnimTimer = 0;
+                    const tvT = now * 0.002;
+                    tvScreenCtx.fillStyle = "#0f172a";
+                    tvScreenCtx.fillRect(0, 0, 128, 96);
+                    tvScreenCtx.fillStyle = "#38bdf8";
+                    tvScreenCtx.fillRect(0, 0, 128, 56);
+                    tvScreenCtx.fillStyle = "#22c55e";
+                    tvScreenCtx.fillRect(0, 56, 128, 40);
+                    const bx = 64 + Math.sin(tvT * 1.4) * 36;
+                    const by = 38 + Math.abs(Math.sin(tvT * 3.0)) * 12;
+                    tvScreenCtx.fillStyle = "#facc15";
+                    tvScreenCtx.beginPath(); tvScreenCtx.arc(bx, by, 10, 0, Math.PI * 2); tvScreenCtx.fill();
+                    tvScreenCtx.fillStyle = "#dc2626";
+                    tvScreenCtx.fillRect(0, 78, 128, 18);
+                    tvScreenCtx.fillStyle = "#ffffff";
+                    tvScreenCtx.font = "bold 10px Segoe UI";
+                    tvScreenCtx.fillText("WARUNG TV • LIVE", 12 + ((now * 0.02) % 24) - 12, 90);
+                    tvScreenTex.needsUpdate = true;
                 }
-                if (cctvGuardGrp.visible) {
-                    cctvLedMat.color.setHex(Math.sin(now * 0.007) > 0 ? 0xff1e1e : 0x450a0a);
+            }
+            if (cctvGuardGrp.visible) {
+                cctvLedMat.color.setHex(Math.sin(now * 0.007) > 0 ? 0xff1e1e : 0x450a0a);
+            }
+            if (typeof cookAssistantNpc !== "undefined" && cookAssistantNpc.visible) {
+                cookAssistantNpc.position.y = Math.sin(now * 0.003) * 0.012;
+                if (cookAssistantNpc.userData.arms) {
+                    cookAssistantNpc.userData.arms[1].rotation.x = -0.85 + Math.sin(now * 0.008) * 0.25;
                 }
-                if (typeof cookAssistantNpc !== "undefined" && cookAssistantNpc.visible) {
-                    cookAssistantNpc.position.y = Math.sin(now * 0.003) * 0.012;
-                    if (cookAssistantNpc.userData.arms) {
-                        cookAssistantNpc.userData.arms[1].rotation.x = -0.85 + Math.sin(now * 0.008) * 0.25;
-                    }
+            }
+            if (typeof autoCashierNpc !== "undefined" && autoCashierNpc.visible) {
+                autoCashierNpc.position.y = Math.sin(now * 0.0026 + 1) * 0.010;
+                if (autoCashierNpc.userData.arms) {
+                    const busyCash = Boolean(runtime.activeCustomer);
+                    autoCashierNpc.userData.arms[0].rotation.x = busyCash ? -0.75 + Math.sin(now * 0.012) * 0.16 : -0.35;
+                    autoCashierNpc.userData.arms[1].rotation.x = busyCash ? -0.75 - Math.sin(now * 0.012) * 0.16 : -0.35;
                 }
-                if (typeof autoCashierNpc !== "undefined" && autoCashierNpc.visible) {
-                    autoCashierNpc.position.y = Math.sin(now * 0.0026 + 1) * 0.010;
-                    if (autoCashierNpc.userData.arms) {
-                        const busyCash = Boolean(runtime.activeCustomer);
-                        autoCashierNpc.userData.arms[0].rotation.x = busyCash ? -0.75 + Math.sin(now * 0.012) * 0.16 : -0.35;
-                        autoCashierNpc.userData.arms[1].rotation.x = busyCash ? -0.75 - Math.sin(now * 0.012) * 0.16 : -0.35;
-                    }
-                }
+            }
 
-                // Animasi Api Kompor & Panci Rebus Mie
-                wokFlameMesh.visible = runtime.wokCooking;
-                miePotFlame.visible = runtime.miePotBoiling || runtime.miePotCooking;
-                if (miePotFlame.visible) {
-                    const turboFlame = state.upgrades && state.upgrades.kompor_turbo ? 1.38 : 1.0;
-                    const mf = (0.85 + Math.sin(now * 0.034) * 0.18) * turboFlame;
-                    miePotFlame.scale.set(mf, turboFlame, mf);
+            // Animasi Api Kompor & Panci Rebus Mie
+            wokFlameMesh.visible = runtime.wokCooking;
+            miePotFlame.visible = runtime.miePotBoiling || runtime.miePotCooking;
+            if (miePotFlame.visible) {
+                const turboFlame = state.upgrades && state.upgrades.kompor_turbo ? 1.38 : 1.0;
+                const mf = (0.85 + Math.sin(now * 0.034) * 0.18) * turboFlame;
+                miePotFlame.scale.set(mf, turboFlame, mf);
+            }
+            if (runtime.miePotBoiling) {
+                runtime.miePotTimer -= dt;
+                if (runtime.miePotTimer <= 0) {
+                    runtime.miePotBoiling = false;
+                    runtime.miePotWaterHot = true;
+                    playSfx("clean");
+                    toast("♨️ Air Panci Mie sudah mendidih! Tuang bumbu mie di Piring Mie lalu masukkan mie mentah ke panci [E].");
+                    if (runtime.mieTutorialActive) syncMieTutorial(false);
                 }
-                if (runtime.miePotBoiling) {
-                    runtime.miePotTimer -= dt;
-                    if (runtime.miePotTimer <= 0) {
-                        runtime.miePotBoiling = false;
-                        runtime.miePotWaterHot = true;
-                        playSfx("clean");
-                        toast("♨️ Air Panci Mie sudah mendidih! Tuang bumbu mie di Piring Mie lalu masukkan mie mentah ke panci [E].");
-                        if (runtime.mieTutorialActive) syncMieTutorial(false);
-                    }
+            }
+            if (runtime.miePotCooking) {
+                runtime.miePotTimer -= dt;
+                if (runtime.miePotTimer <= 0) {
+                    runtime.miePotCooking = false;
+                    runtime.miePotReady = true;
+                    playSfx("clean");
+                    toast("🍜 Mie di Panci Mie sudah matang! Tekan [E] di Panci untuk tiriskan lalu aduk di Piring Bumbu Mie!");
+                    if (runtime.mieTutorialActive) syncMieTutorial(false);
                 }
-                if (runtime.miePotCooking) {
-                    runtime.miePotTimer -= dt;
-                    if (runtime.miePotTimer <= 0) {
-                        runtime.miePotCooking = false;
-                        runtime.miePotReady = true;
-                        playSfx("clean");
-                        toast("🍜 Mie di Panci Mie sudah matang! Tekan [E] di Panci untuk tiriskan lalu aduk di Piring Bumbu Mie!");
-                        if (runtime.mieTutorialActive) syncMieTutorial(false);
-                    }
-                }
-                miePotNoodles.visible = runtime.miePotCooking || runtime.miePotReady;
-                miePotSteam.visible = runtime.miePotBoiling || runtime.miePotWaterHot || runtime.miePotCooking || runtime.miePotReady;
-                if (miePotSteam.visible) {
-                    miePotSteam.position.y = 1.22 + ((now * 0.0013) % 0.24);
-                    miePotSteam.scale.setScalar(0.75 + ((now * 0.0013) % 0.24) * 2.1);
-                }
+            }
+            miePotNoodles.visible = runtime.miePotCooking || runtime.miePotReady;
+            miePotSteam.visible = runtime.miePotBoiling || runtime.miePotWaterHot || runtime.miePotCooking || runtime.miePotReady;
+            if (miePotSteam.visible) {
+                miePotSteam.position.y = 1.22 + ((now * 0.0013) % 0.24);
+                miePotSteam.scale.setScalar(0.75 + ((now * 0.0013) % 0.24) * 2.1);
+            }
 
-                // Animasi Ceret Air Panas (6 detik -> Whistle & 10/10 Gelas!)
-                kettleFlame.visible = runtime.kettleBoiling;
-                const kettleMaxDur = state.upgrades.kompor_turbo ? 3.5 : 6.0;
-                const boilProgress = runtime.kettleBoiling ? Math.max(0, Math.min(1, 1 - runtime.kettleTimer / kettleMaxDur)) : 0;
-                if (runtime.kettleBoiling) {
-                    const turboK = state.upgrades && state.upgrades.kompor_turbo ? 1.38 : 1.0;
-                    const kf = (0.85 + Math.sin(now * 0.032) * 0.18) * turboK;
-                    kettleFlame.scale.set(kf, turboK, kf);
-                    kettleBody.position.x = boilProgress > 0.45 ? Math.sin(now * 0.09) * 0.004 * boilProgress : 0;
-                    runtime.kettleBoilSfxTimer -= dt;
-                    if (boilProgress > 0.35 && runtime.kettleBoilSfxTimer <= 0) {
-                        playSfx("boil");
-                        runtime.kettleBoilSfxTimer = Math.max(0.55, 1.4 - boilProgress * 0.8);
-                    }
-                    runtime.kettleTimer -= dt;
+            // Animasi Ceret Air Panas (6 detik -> Whistle & 10/10 Gelas!)
+            kettleFlame.visible = runtime.kettleBoiling;
+            const kettleMaxDur = state.upgrades.kompor_turbo ? 3.5 : 6.0;
+            const boilProgress = runtime.kettleBoiling ? Math.max(0, Math.min(1, 1 - runtime.kettleTimer / kettleMaxDur)) : 0;
+            if (runtime.kettleBoiling) {
+                const turboK = state.upgrades && state.upgrades.kompor_turbo ? 1.38 : 1.0;
+                const kf = (0.85 + Math.sin(now * 0.032) * 0.18) * turboK;
+                kettleFlame.scale.set(kf, turboK, kf);
+                kettleBody.position.x = boilProgress > 0.45 ? Math.sin(now * 0.09) * 0.004 * boilProgress : 0;
+                runtime.kettleBoilSfxTimer -= dt;
+                if (boilProgress > 0.35 && runtime.kettleBoilSfxTimer <= 0) {
+                    playSfx("boil");
+                    runtime.kettleBoilSfxTimer = Math.max(0.55, 1.4 - boilProgress * 0.8);
+                }
+                runtime.kettleTimer -= dt;
                     if (runtime.kettleTimer <= 0) {
                         const wasReheat = runtime.kettleReheating;
                         runtime.kettleBoiling = false;
@@ -15639,43 +15855,43 @@
                 const showKettleSteam = kettleBody.visible && (isKettleHotNow || (runtime.kettleBoiling && boilProgress > 0.25));
                 kettleSteam.visible = showKettleSteam;
                 kettleSteam2.visible = showKettleSteam && (isKettleHotNow || boilProgress > 0.6);
-                if (kettleSteam.visible) {
-                    const p1 = (now * 0.0014) % 0.28;
-                    kettleSteam.position.y = 1.25 + p1;
-                    kettleSteam.scale.setScalar(0.75 + p1 * 2.4);
-                }
-                if (kettleSteam2.visible) {
-                    const p2 = ((now * 0.0014) + 0.14) % 0.28;
-                    kettleSteam2.position.y = 1.25 + p2;
-                    kettleSteam2.scale.setScalar(0.65 + p2 * 2.2);
-                }
+            if (kettleSteam.visible) {
+                const p1 = (now * 0.0014) % 0.28;
+                kettleSteam.position.y = 1.25 + p1;
+                kettleSteam.scale.setScalar(0.75 + p1 * 2.4);
+            }
+            if (kettleSteam2.visible) {
+                const p2 = ((now * 0.0014) + 0.14) % 0.28;
+                kettleSteam2.position.y = 1.25 + p2;
+                kettleSteam2.scale.setScalar(0.65 + p2 * 2.2);
+            }
 
-                // Animasi Penanak Nasi / Magic Com (8 detik -> Warm 15/15!)
-                rcSteamMesh.visible = runtime.riceCooking;
-                if (rcSteamMesh.visible) {
-                    const rp1 = (now * 0.0011) % 0.22;
-                    rcSteamMesh.position.y = 0.36 + rp1;
-                    rcSteamMesh.scale.setScalar(0.65 + rp1 * 2.0);
+            // Animasi Penanak Nasi / Magic Com (8 detik -> Warm 15/15!)
+            rcSteamMesh.visible = runtime.riceCooking;
+            if (rcSteamMesh.visible) {
+                const rp1 = (now * 0.0011) % 0.22;
+                rcSteamMesh.position.y = 0.36 + rp1;
+                rcSteamMesh.scale.setScalar(0.65 + rp1 * 2.0);
+            }
+            if (runtime.riceCooking) {
+                runtime.riceTimer -= dt;
+                if (runtime.riceTimer <= 0) {
+                    const maxCap = getMaxRiceCapacity();
+                    runtime.riceCooking = false;
+                    runtime.riceReady = false;
+                    runtime.riceStage = 0;
+                    state.stock.nasi = maxCap;
+                    state.riceStale = false;
+                    state.missions.restocked += maxCap;
+                    runtime.prepRice = true;
+                    playSfx("clean");
+                    syncWarungPrepVisuals();
+                    spawnFloatPop(`🍚 WARM ${maxCap}/${maxCap}!`, "#4ade80");
+                    toast(`🟢 KLIK! Nasi matang sempurna — lampu Magic Com berpindah ke Mode WARM (${maxCap}/${maxCap} porsi Segar)!`);
+                    checkMissionRewards(); saveGame(); updateHud();
+                    if (runtime.tutorialActive) syncTutorialProgress(false);
                 }
-                if (runtime.riceCooking) {
-                    runtime.riceTimer -= dt;
-                    if (runtime.riceTimer <= 0) {
-                        const maxCap = getMaxRiceCapacity();
-                        runtime.riceCooking = false;
-                        runtime.riceReady = false;
-                        runtime.riceStage = 0;
-                        state.stock.nasi = maxCap;
-                        state.riceStale = false;
-                        state.missions.restocked += maxCap;
-                        runtime.prepRice = true;
-                        playSfx("clean");
-                        syncWarungPrepVisuals();
-                        spawnFloatPop(`🍚 WARM ${maxCap}/${maxCap}!`, "#4ade80");
-                        toast(`🟢 KLIK! Nasi matang sempurna — lampu Magic Com berpindah ke Mode WARM (${maxCap}/${maxCap} porsi Segar)!`);
-                        checkMissionRewards(); saveGame(); updateHud();
-                        if (runtime.tutorialActive) syncTutorialProgress(false);
-                    }
-                }
+            }
 
                 // Animasi Partikel Hujan 3D saat Cuaca Hujan!
                 if (typeof rainSystem !== "undefined" && rainSystem.visible) {
@@ -15713,43 +15929,43 @@
                     const fl = 0.88 + Math.sin(now * 0.03) * 0.16;
                     wokFlameMesh.scale.set(fl, 1, fl);
                 }
-                wokFoodGrp.visible = runtime.wokCooking || runtime.wokReady;
-                if (wokFoodGrp.visible) {
-                    const col = runtime.wokItem === "lauk_ayam" ? 0x9a3412
-                        : runtime.wokItem === "lauk_telur" ? 0xdc2626
-                            : runtime.wokItem === "lauk_orek" ? 0x15803d
-                                : 0xd97706;
-                    wokFoodMat.color.setHex(runtime.wokReady ? col : 0xfbbf24);
-                    wokFoodGrp.position.y = 1.11 + (runtime.wokCooking ? Math.sin(now * 0.025) * 0.012 : 0);
-                    wokFoodGrp.rotation.y += dt * (runtime.wokCooking ? 0.9 : 0);
-                }
+            wokFoodGrp.visible = runtime.wokCooking || runtime.wokReady;
+            if (wokFoodGrp.visible) {
+                const col = runtime.wokItem === "lauk_ayam" ? 0x9a3412
+                    : runtime.wokItem === "lauk_telur" ? 0xdc2626
+                        : runtime.wokItem === "lauk_orek" ? 0x15803d
+                            : 0xd97706;
+                wokFoodMat.color.setHex(runtime.wokReady ? col : 0xfbbf24);
+                wokFoodGrp.position.y = 1.11 + (runtime.wokCooking ? Math.sin(now * 0.025) * 0.012 : 0);
+                wokFoodGrp.rotation.y += dt * (runtime.wokCooking ? 0.9 : 0);
+            }
 
-                if (runtime.wokCooking) {
-                    runtime.wokTimer -= dt;
-                    if (runtime.wokTimer <= 0) {
-                        runtime.wokCooking = false;
-                        runtime.wokReady = true;
-                        const wi = ITEMS[runtime.wokItem] || ITEMS.lauk_ayam;
-                        playSfx("clean");
-                        toast(`🔥 ${wi.name} di wajan sudah matang! Segera angkat [E]`);
-                        if (runtime.tutorialActive) syncTutorialProgress(false);
-                    }
+            if (runtime.wokCooking) {
+                runtime.wokTimer -= dt;
+                if (runtime.wokTimer <= 0) {
+                    runtime.wokCooking = false;
+                    runtime.wokReady = true;
+                    const wi = ITEMS[runtime.wokItem] || ITEMS.lauk_ayam;
+                    playSfx("clean");
+                    toast(`🔥 ${wi.name} di wajan sudah matang! Segera angkat [E]`);
+                    if (runtime.tutorialActive) syncTutorialProgress(false);
                 }
+            }
 
-                if (runtime.busyAction) {
-                    runtime.busyAction.timer += dt;
-                    const pct = Math.min(100, (runtime.busyAction.timer / runtime.busyAction.duration) * 100);
-                    document.getElementById("actionProgressFill").style.width = pct + "%";
-                    if (runtime.busyAction.timer >= runtime.busyAction.duration) {
-                        const cb = runtime.busyAction.onDone;
-                        runtime.busyAction = null;
-                        document.getElementById("actionProgressBox").classList.add("hidden");
-                        if (cb) cb();
-                    }
+            if (runtime.busyAction) {
+                runtime.busyAction.timer += dt;
+                const pct = Math.min(100, (runtime.busyAction.timer / runtime.busyAction.duration) * 100);
+                document.getElementById("actionProgressFill").style.width = pct + "%";
+                if (runtime.busyAction.timer >= runtime.busyAction.duration) {
+                    const cb = runtime.busyAction.onDone;
+                    runtime.busyAction = null;
+                    document.getElementById("actionProgressBox").classList.add("hidden");
+                    if (cb) cb();
                 }
+            }
 
-                if (runtime.turnLeft) runtime.yaw += dt * 1.9;
-                if (runtime.turnRight) runtime.yaw -= dt * 1.9;
+            if (runtime.turnLeft) runtime.yaw += dt * 1.9;
+            if (runtime.turnRight) runtime.yaw -= dt * 1.9;
 
                 pollGamepad(dt);
                 // Gerak & Sprint (Keyboard WASD + Analog Joystick 360 Android + Gamepad + Sepatu Lari +30% & Motor Bebek +20%)
@@ -15774,21 +15990,21 @@
                     moveZ += fz * (-joyY) + rz * joyX;
                 }
 
-                const moving = (moveX !== 0 || moveZ !== 0) && !runtime.busyAction;
-                if (moving) {
-                    const len = Math.hypot(moveX, moveZ) || 1;
-                    const dx = (moveX / len) * speed, dz = (moveZ / len) * speed;
-                    if (canMoveTo(runtime.camPos.x + dx, runtime.camPos.z)) runtime.camPos.x += dx;
-                    if (canMoveTo(runtime.camPos.x, runtime.camPos.z + dz)) runtime.camPos.z += dz;
-                    if (isSprinting) state.energy = Math.max(0, state.energy - dt * 16);
-                } else {
-                    state.energy = Math.min(100, state.energy + dt * 9.5);
-                }
+            const moving = (moveX !== 0 || moveZ !== 0) && !runtime.busyAction;
+            if (moving) {
+                const len = Math.hypot(moveX, moveZ) || 1;
+                const dx = (moveX / len) * speed, dz = (moveZ / len) * speed;
+                if (canMoveTo(runtime.camPos.x + dx, runtime.camPos.z)) runtime.camPos.x += dx;
+                if (canMoveTo(runtime.camPos.x, runtime.camPos.z + dz)) runtime.camPos.z += dz;
+                if (isSprinting) state.energy = Math.max(0, state.energy - dt * 16);
+            } else {
+                state.energy = Math.min(100, state.energy + dt * 9.5);
+            }
 
-                runtime.bobPhase += dt * (moving ? (isSprinting ? 13 : 9) : 1.8);
-                camera.up.set(0, 1, 0);
-                camera.position.set(runtime.camPos.x, runtime.camPos.y + Math.sin(runtime.bobPhase) * (moving ? 0.035 : 0.006), runtime.camPos.z);
-                camera.rotation.set(runtime.pitch, runtime.yaw, 0, "YXZ");
+            runtime.bobPhase += dt * (moving ? (isSprinting ? 13 : 9) : 1.8);
+            camera.up.set(0, 1, 0);
+            camera.position.set(runtime.camPos.x, runtime.camPos.y + Math.sin(runtime.bobPhase) * (moving ? 0.035 : 0.006), runtime.camPos.z);
+            camera.rotation.set(runtime.pitch, runtime.yaw, 0, "YXZ");
 
                 if (!runtime.tutorialActive) {
                     if (state.minute < 1380) {
@@ -15811,14 +16027,14 @@
                         }
                     }
                     if (state.minute >= 1260 && !runtime.nightCloseWarned) {
-                        runtime.nightCloseWarned = true;
-                        playSfx("clean");
-                        toast("🌙 Pukul 21:00 malam! Pelanggan baru berhenti datang — tutup warung manual untuk Laporan Harian, atau warung otomatis tutup pukul 23:00!", "warn");
-                    }
-                    if (state.minute >= 1380) {
-                        toast("🕚 Pukul 23:00 malam! Warung otomatis ditutup & berlanjut ke hari berikutnya!");
-                        window.nextDay();
-                    }
+                    runtime.nightCloseWarned = true;
+                    playSfx("clean");
+                    toast("🌙 Pukul 21:00 malam! Pelanggan baru berhenti datang — tutup warung manual untuk Laporan Harian, atau warung otomatis tutup pukul 23:00!", "warn");
+                }
+                if (state.minute >= 1380) {
+                    toast("🕚 Pukul 23:00 malam! Warung otomatis ditutup & berlanjut ke hari berikutnya!");
+                    window.nextDay();
+                }
 
                     // 1. Durasi Hangat Realistis per Lauk (Gorengan 55s, Telur 75s, Orek 105s, Ayam 120s) + Display Warmer (2x awet, min 50%) + Sayur Tumis > 6 jam (150s) layu/basi!
                     if (runtime.warungOpen && state.laukWarmth) {
@@ -15842,12 +16058,12 @@
                         });
                     }
 
-                    // 2. Asisten Masak & Etalase (Mbak Sari): AI otomatis goreng lauk jika stok nampan menipis (<= 2 porsi)!
-                    if (runtime.warungOpen && state.upgrades && state.upgrades.cook_assistant && !runtime.wokCooking && !runtime.wokReady && (state.raw?.lauk || 0) > 0) {
-                        runtime.sariTimer += dt;
-                        const sariInterval = state.upgrades.wajan_pro ? 6.0 : 9.0;
-                        if (runtime.sariTimer >= sariInterval) {
-                            runtime.sariTimer = 0;
+                // 2. Asisten Masak & Etalase (Mbak Sari): AI otomatis goreng lauk jika stok nampan menipis (<= 2 porsi)!
+                if (runtime.warungOpen && state.upgrades && state.upgrades.cook_assistant && !runtime.wokCooking && !runtime.wokReady && (state.raw?.lauk || 0) > 0) {
+                    runtime.sariTimer += dt;
+                    const sariInterval = state.upgrades.wajan_pro ? 6.0 : 9.0;
+                    if (runtime.sariTimer >= sariInterval) {
+                        runtime.sariTimer = 0;
                             const lowTray = ["lauk_ayam", "lauk_telur", "lauk_orek", "gorengan"].find(k => (state.stock[k] || 0) <= 2 && !(state.laukStale && state.laukStale[k]));
                             if (lowTray) {
                                 const takeP = Math.min(5, state.raw.lauk || 0);
@@ -15857,42 +16073,42 @@
                                 if (!state.laukWarmth) state.laukWarmth = {};
                                 state.laukWarmth[lowTray] = 100;
                                 if (state.laukStale) state.laukStale[lowTray] = false;
-                                state.missions.restocked += outY;
-                                playSfx("clean");
-                                syncWarungPrepVisuals();
-                                toast(`👩‍🍳 Mbak Sari otomatis menggoreng +${outY} porsi ${ITEMS[lowTray].name} ke Etalase!`);
+                            state.missions.restocked += outY;
+                            playSfx("clean");
+                            syncWarungPrepVisuals();
+                            toast(`👩‍🍳 Mbak Sari otomatis menggoreng +${outY} porsi ${ITEMS[lowTray].name} ke Etalase!`);
+                            saveGame(); updateHud();
+                        }
+                    }
+                }
+
+                // 3. CCTV & Papan Peringatan: cegah kejadian pelanggan kabur tanpa bayar (ngeloyor) saat warung sedang ramai!
+                if (runtime.warungOpen && runtime.crowdPhase === "ramai" && runtime.diningCustomers.length > 0) {
+                    runtime.ngeloyorCheckTimer -= dt;
+                    if (runtime.ngeloyorCheckTimer <= 0) {
+                        runtime.ngeloyorCheckTimer = 26 + Math.random() * 14;
+                        if (Math.random() < 0.25) {
+                            if (state.upgrades && state.upgrades.cctv_guard) {
+                                toast("📹 CCTV & Papan Peringatan mencegah pelanggan nakal kabur tanpa bayar!");
+                            } else {
+                                const loss = Math.min(state.saldo, 10000);
+                                    state.saldo = state.saldo - loss;
+                                playSfx("error");
+                                spawnFloatPop(`🚨 Ngeloyor -${rp(loss)}!`, "#ef4444");
+                                toast(`🚨 Pelanggan nakal kabur tanpa bayar saat jam ramai (-${rp(loss)})! Pasang CCTV di Mesin Kasir untuk mencegahnya!`, "bad");
                                 saveGame(); updateHud();
                             }
                         }
                     }
-
-                    // 3. CCTV & Papan Peringatan: cegah kejadian pelanggan kabur tanpa bayar (ngeloyor) saat warung sedang ramai!
-                    if (runtime.warungOpen && runtime.crowdPhase === "ramai" && runtime.diningCustomers.length > 0) {
-                        runtime.ngeloyorCheckTimer -= dt;
-                        if (runtime.ngeloyorCheckTimer <= 0) {
-                            runtime.ngeloyorCheckTimer = 26 + Math.random() * 14;
-                            if (Math.random() < 0.25) {
-                                if (state.upgrades && state.upgrades.cctv_guard) {
-                                    toast("📹 CCTV & Papan Peringatan mencegah pelanggan nakal kabur tanpa bayar!");
-                                } else {
-                                    const loss = Math.min(state.saldo, 10000);
-                                    state.saldo = state.saldo - loss;
-                                    playSfx("error");
-                                    spawnFloatPop(`🚨 Ngeloyor -${rp(loss)}!`, "#ef4444");
-                                    toast(`🚨 Pelanggan nakal kabur tanpa bayar saat jam ramai (-${rp(loss)})! Pasang CCTV di Mesin Kasir untuk mencegahnya!`, "bad");
-                                    saveGame(); updateHud();
-                                }
-                            }
-                        }
-                    }
                 }
+            }
 
-                const tSec = now * 0.001;
-                pakHaji.position.y = Math.sin(tSec * 2.4) * 0.015;
-                if (pakHaji.userData.arms) {
-                    const distHaji = Math.hypot(runtime.camPos.x - (-6.5), runtime.camPos.z - (-12.5));
-                    pakHaji.userData.arms[1].rotation.x = distHaji < 5.5 ? -1.2 + Math.sin(tSec * 7) * 0.35 : Math.sin(tSec * 1.8) * 0.08;
-                }
+            const tSec = now * 0.001;
+            pakHaji.position.y = Math.sin(tSec * 2.4) * 0.015;
+            if (pakHaji.userData.arms) {
+                const distHaji = Math.hypot(runtime.camPos.x - (-6.5), runtime.camPos.z - (-12.5));
+                pakHaji.userData.arms[1].rotation.x = distHaji < 5.5 ? -1.2 + Math.sin(tSec * 7) * 0.35 : Math.sin(tSec * 1.8) * 0.08;
+            }
 
                 // Driver Ojol Online + Motor Ojol 3D (Aktif setelah beli Tablet Order Online di Level 25)
                 const hasOnlineTablet = Boolean(state.upgrades && state.upgrades.tablet_online);
@@ -16135,260 +16351,260 @@
                     }
                 }
 
-                // Animasi 3D Mas Udin (Karyawan Kebersihan)
-                if (state.upgrades && state.upgrades.cleaner) {
-                    cleanerNpc.visible = true;
-                    const cl = runtime.cleaner;
-                    cleanerHeldDirtyGrp.visible = cl.carrying === "dirty";
-                    cleanerHeldCleanGrp.visible = cl.carrying === "clean";
+            // Animasi 3D Mas Udin (Karyawan Kebersihan)
+            if (state.upgrades && state.upgrades.cleaner) {
+                cleanerNpc.visible = true;
+                const cl = runtime.cleaner;
+                cleanerHeldDirtyGrp.visible = cl.carrying === "dirty";
+                cleanerHeldCleanGrp.visible = cl.carrying === "clean";
 
-                    if (cl.waypoints.length > 0) {
-                        const wp = cl.waypoints[0];
-                        const cdx = wp.x - cleanerNpc.position.x, cdz = wp.z - cleanerNpc.position.z;
-                        const cdist = Math.hypot(cdx, cdz);
-                        if (cdist > 0.14) {
-                            const spd = 2.45;
-                            cleanerNpc.position.x += (cdx / cdist) * dt * spd;
-                            cleanerNpc.position.z += (cdz / cdist) * dt * spd;
-                            cleanerNpc.rotation.y = Math.atan2(cdx, cdz);
-                            cl.walkCycle += dt * 10;
-                            cleanerNpc.position.y = Math.abs(Math.sin(cl.walkCycle)) * 0.032;
-                            animateCharacterWalk(cleanerNpc, cl.walkCycle, true);
-                            if (cl.carrying && cleanerNpc.userData.arms) {
-                                cleanerNpc.userData.arms[0].rotation.x = -0.88;
-                                cleanerNpc.userData.arms[1].rotation.x = -0.88;
-                            }
-                        } else {
-                            cleanerNpc.position.set(wp.x, 0, wp.z);
-                            cl.waypoints.shift();
-                            if (cl.waypoints.length === 0) {
-                                animateCharacterWalk(cleanerNpc, 0, false);
-                                if (cl.state === "to_table") {
-                                    cl.state = "picking";
-                                    cl.timer = 0.85;
-                                } else if (cl.state === "to_sink") {
-                                    cl.state = "washing";
-                                    cl.timer = state.upgrades.wastafel_pro ? 0.9 : 1.7;
-                                } else if (cl.state === "to_rack") {
-                                    cl.state = "placing";
-                                    cl.timer = 0.75;
-                                } else if (cl.state === "to_standby") {
-                                    cl.state = "idle";
-                                    cleanerNpc.rotation.y = -0.35;
-                                }
-                            }
-                        }
-                    } else if (cl.state === "idle") {
-                        cleanerNpc.position.y = Math.sin(tSec * 2.5) * 0.014;
-                        animateCharacterWalk(cleanerNpc, 0, false);
-                        const dirtyTbl = DINING_TABLES.find(t => t.dirty && !t.occupant);
-                        if (dirtyTbl) {
-                            cl.targetTable = dirtyTbl;
-                            cl.state = "to_table";
-                            const wps = [];
-                            if (cleanerNpc.position.z > -0.9) {
-                                wps.push({ x: 2.92, z: 0.22 }, { x: 2.92, z: -1.65 });
-                            }
-                            if (dirtyTbl.idx === 2) {
-                                wps.push({ x: 0.4, z: -1.82 }, { x: -2.55, z: -1.85 }, { x: -2.65, z: -2.25 });
-                            } else if (dirtyTbl.idx === 1) {
-                                wps.push({ x: 4.05, z: -1.30 });
-                            } else {
-                                wps.push({ x: dirtyTbl.x, z: dirtyTbl.z + 0.68 });
-                            }
-                            cl.waypoints = wps;
-                        } else if (runtime.miePotInSink) {
-                            cl.targetTable = null;
-                            cl.state = "to_sink";
-                            const wps = [];
-                            if (cleanerNpc.position.z < 0.2) {
-                                wps.push({ x: 2.92, z: -1.22 }, { x: 2.92, z: 0.22 });
-                            }
-                            wps.push({ x: 2.92, z: 2.12 }, { x: 1.95, z: 2.12 });
-                            cl.waypoints = wps;
-                        }
-                    } else if (cl.state === "picking") {
-                        const tbl = cl.targetTable;
-                        if (tbl) cleanerNpc.rotation.y = Math.atan2(tbl.x - cleanerNpc.position.x, tbl.z - cleanerNpc.position.z);
-                        if (cleanerNpc.userData.arms) {
-                            cleanerNpc.userData.arms[0].rotation.x = -0.95 + Math.sin(tSec * 9) * 0.2;
-                            cleanerNpc.userData.arms[1].rotation.x = -0.95 - Math.sin(tSec * 9) * 0.2;
-                        }
-                        cl.timer -= dt;
-                        if (cl.timer <= 0) {
-                            if (tbl && tbl.dirty && !tbl.occupant) {
-                                tbl.dirty = false;
-                                tbl.messGrp.visible = false;
-                                runtime.tableDirty = countDirtyTables() > 0;
-                                cl.carrying = "dirty";
-                                playSfx("pickup");
-                                cl.state = "to_sink";
-                                const wps = [];
-                                if (tbl.idx === 2) wps.push({ x: -2.55, z: -1.85 }, { x: 0.4, z: -1.82 });
-                                wps.push(
-                                    { x: 2.92, z: -1.55 },
-                                    { x: 2.92, z: 0.22 },
-                                    { x: 2.92, z: 2.12 },
-                                    { x: 1.95, z: 2.12 }
-                                );
-                                cl.waypoints = wps;
-                                updateHud();
-                            } else {
-                                cl.targetTable = null;
-                                cl.carrying = null;
-                                cl.state = "to_standby";
-                                cl.waypoints = [{ x: 2.92, z: -1.22 }];
-                            }
-                        }
-                    } else if (cl.state === "washing") {
-                        cleanerNpc.rotation.y = 0;
-                        if (cleanerNpc.userData.arms) {
-                            cleanerNpc.userData.arms[0].rotation.x = -0.92 + Math.sin(tSec * 13) * 0.24;
-                            cleanerNpc.userData.arms[1].rotation.x = -0.92 - Math.sin(tSec * 13) * 0.24;
-                        }
-                        cl.timer -= dt;
-                        if (cl.timer <= 0) {
-                            if (runtime.miePotInSink) {
-                                runtime.miePotInSink = false;
-                                runtime.miePotDirty = false;
-                            }
-                            playSfx("clean");
-                            if (cl.carrying === "dirty") {
-                                cl.carrying = "clean";
-                                cl.state = "to_rack";
-                                cl.waypoints = [{ x: 0.85, z: 2.12 }];
-                            } else {
-                                cl.carrying = null;
-                                cl.state = "to_standby";
-                                cl.waypoints = [{ x: 2.92, z: 2.12 }, { x: 2.92, z: 0.22 }, { x: 2.92, z: -1.22 }];
-                            }
-                            syncWarungPrepVisuals();
-                            updateHud();
-                        }
-                    } else if (cl.state === "placing") {
-                        cleanerNpc.rotation.y = 0;
-                        if (cleanerNpc.userData.arms) {
-                            cleanerNpc.userData.arms[0].rotation.x = -0.95;
-                            cleanerNpc.userData.arms[1].rotation.x = -0.95;
-                        }
-                        cl.timer -= dt;
-                        if (cl.timer <= 0) {
-                            cl.carrying = null;
-                            runtime.cleanPlatesOnRack = Math.min(6, runtime.cleanPlatesOnRack + 1);
-                            runtime.cleanGlassesOnRack = Math.min(6, runtime.cleanGlassesOnRack + 1);
-                            syncDishRackVisuals();
-                            syncWarungPrepVisuals();
-                            state.missions.cleaned += 1;
-                            checkMissionRewards();
-                            playSfx("clean");
-                            toast("🧹 Mas Udin selesai mencuci & menaruh piring + gelas bersih kembali ke Rak!");
-                            saveGame(); updateHud();
-                            const nextDirty = DINING_TABLES.find(t => t.dirty && !t.occupant);
-                            if (nextDirty) {
-                                cl.targetTable = nextDirty;
-                                cl.state = "to_table";
-                                const wps = [{ x: 2.92, z: 2.12 }, { x: 2.92, z: 0.22 }, { x: 2.92, z: -1.65 }];
-                                if (nextDirty.idx === 2) {
-                                    wps.push({ x: 0.4, z: -1.82 }, { x: -2.55, z: -1.85 }, { x: -2.65, z: -2.25 });
-                                } else if (nextDirty.idx === 1) {
-                                    wps.push({ x: 4.05, z: -1.30 });
-                                } else {
-                                    wps.push({ x: nextDirty.x, z: nextDirty.z + 0.68 });
-                                }
-                                cl.waypoints = wps;
-                            } else {
-                                cl.targetTable = null;
-                                cl.state = "to_standby";
-                                cl.waypoints = [{ x: 2.92, z: 2.12 }, { x: 2.92, z: 0.22 }, { x: 2.92, z: -1.22 }];
-                            }
-                        }
-                    }
-                }
-
-                // Animasi Pelanggan Makan di 4 Meja Teras
-                const dTag = document.getElementById("diningTag");
-                let nearestDiner = null, nearestDist = 16;
-                for (let i = runtime.diningCustomers.length - 1; i >= 0; i--) {
-                    const dc = runtime.diningCustomers[i];
-                    const tbl = dc.table;
-                    if (dc.phase === "to_table") {
-                        const dx = tbl.seatX - dc.mesh.position.x, dz = tbl.seatZ - dc.mesh.position.z;
-                        const dist = Math.hypot(dx, dz);
-                        if (dist > 0.16) {
-                            dc.mesh.position.x += (dx / dist) * dt * 2.1;
-                            dc.mesh.position.z += (dz / dist) * dt * 2.1;
-                            dc.mesh.rotation.y = Math.atan2(dx, dz);
-                            dc.walkCycle += dt * 9;
-                            dc.mesh.position.y = Math.abs(Math.sin(dc.walkCycle)) * 0.03;
-                            animateCharacterWalk(dc.mesh, dc.walkCycle, true);
-                        } else {
-                            dc.phase = "eating";
-                            dc.mesh.position.set(tbl.seatX, -0.34, tbl.seatZ);
-                            dc.mesh.rotation.y = tbl.seatRot;
-                            setCharacterSeated(dc.mesh, true);
-                            if (tbl.eatingMealGrp) {
-                                tbl.eatingMealGrp.visible = true;
-                                if (tbl.eatFood) tbl.eatFood.scale.set(1.05, 0.55, 1.05);
-                                if (tbl.eatDrinkLiquid) {
-                                    const isKopi = dc.order && dc.order.includes("kopi");
-                                    tbl.eatDrinkLiquid.material.color.setHex(isKopi ? 0x29140a : 0xb45309);
-                                    tbl.eatDrinkLiquid.scale.y = 1.0;
-                                }
-                            }
+                if (cl.waypoints.length > 0) {
+                    const wp = cl.waypoints[0];
+                    const cdx = wp.x - cleanerNpc.position.x, cdz = wp.z - cleanerNpc.position.z;
+                    const cdist = Math.hypot(cdx, cdz);
+                    if (cdist > 0.14) {
+                        const spd = 2.45;
+                        cleanerNpc.position.x += (cdx / cdist) * dt * spd;
+                        cleanerNpc.position.z += (cdz / cdist) * dt * spd;
+                        cleanerNpc.rotation.y = Math.atan2(cdx, cdz);
+                        cl.walkCycle += dt * 10;
+                        cleanerNpc.position.y = Math.abs(Math.sin(cl.walkCycle)) * 0.032;
+                        animateCharacterWalk(cleanerNpc, cl.walkCycle, true);
+                        if (cl.carrying && cleanerNpc.userData.arms) {
+                            cleanerNpc.userData.arms[0].rotation.x = -0.88;
+                            cleanerNpc.userData.arms[1].rotation.x = -0.88;
                         }
                     } else {
-                        dc.eatTimer -= dt;
-                        const remainRatio = Math.max(0.18, Math.min(1, dc.eatTimer / (dc.maxEatTimer || 11)));
-                        dc.mesh.position.y = -0.34 + Math.sin(tSec * 4.5 + i) * 0.012;
-                        if (dc.mesh.userData.legs) {
-                            dc.mesh.userData.legs[0].rotation.x = -1.42;
-                            dc.mesh.userData.legs[1].rotation.x = -1.42;
+                        cleanerNpc.position.set(wp.x, 0, wp.z);
+                        cl.waypoints.shift();
+                        if (cl.waypoints.length === 0) {
+                            animateCharacterWalk(cleanerNpc, 0, false);
+                            if (cl.state === "to_table") {
+                                cl.state = "picking";
+                                cl.timer = 0.85;
+                            } else if (cl.state === "to_sink") {
+                                cl.state = "washing";
+                                cl.timer = state.upgrades.wastafel_pro ? 0.9 : 1.7;
+                            } else if (cl.state === "to_rack") {
+                                cl.state = "placing";
+                                cl.timer = 0.75;
+                            } else if (cl.state === "to_standby") {
+                                cl.state = "idle";
+                                cleanerNpc.rotation.y = -0.35;
+                            }
                         }
-                        if (dc.mesh.userData.arms) {
-                            dc.mesh.userData.arms[0].rotation.x = -0.75 + Math.sin(tSec * 2.2 + i) * 0.05;
-                            dc.mesh.userData.arms[1].rotation.x = -1.02 + Math.sin(tSec * 5.2 + i) * 0.42;
+                    }
+                } else if (cl.state === "idle") {
+                    cleanerNpc.position.y = Math.sin(tSec * 2.5) * 0.014;
+                    animateCharacterWalk(cleanerNpc, 0, false);
+                    const dirtyTbl = DINING_TABLES.find(t => t.dirty && !t.occupant);
+                    if (dirtyTbl) {
+                        cl.targetTable = dirtyTbl;
+                        cl.state = "to_table";
+                        const wps = [];
+                        if (cleanerNpc.position.z > -0.9) {
+                            wps.push({ x: 2.92, z: 0.22 }, { x: 2.92, z: -1.65 });
                         }
-                        if (tbl.eatFood) {
-                            tbl.eatFood.scale.set(1.05 * (0.45 + 0.55 * remainRatio), 0.55 * remainRatio, 1.05 * (0.45 + 0.55 * remainRatio));
+                        if (dirtyTbl.idx === 2) {
+                            wps.push({ x: 0.4, z: -1.82 }, { x: -2.55, z: -1.85 }, { x: -2.65, z: -2.25 });
+                        } else if (dirtyTbl.idx === 1) {
+                            wps.push({ x: 4.05, z: -1.30 });
+                        } else {
+                            wps.push({ x: dirtyTbl.x, z: dirtyTbl.z + 0.68 });
                         }
-                        if (tbl.eatDrinkLiquid) tbl.eatDrinkLiquid.scale.y = remainRatio;
-                        const distCam = camera.position.distanceTo(dc.mesh.position);
-                        if (distCam < nearestDist) { nearestDist = distCam; nearestDiner = dc; }
-
-                        if (dc.eatTimer <= 0) {
-                            tbl.occupant = null;
-                            tbl.dirty = true;
-                            if (tbl.eatingMealGrp) tbl.eatingMealGrp.visible = false;
-                            tbl.messGrp.visible = true;
-                            runtime.tableDirty = true;
-                            setCharacterSeated(dc.mesh, false);
-                            runtime.departingCustomers.push({
-                                mesh: dc.mesh,
-                                dir: Math.random() < 0.5 ? -1 : 1,
-                                phase: "to_road",
-                                walkCycle: 0
-                            });
-                            runtime.diningCustomers.splice(i, 1);
-                            toast(`🍽️ ${dc.name} selesai makan di ${tbl.name}! Bereskan piring kotor & cuci di dapur.`);
+                        cl.waypoints = wps;
+                    } else if (runtime.miePotInSink) {
+                        cl.targetTable = null;
+                        cl.state = "to_sink";
+                        const wps = [];
+                        if (cleanerNpc.position.z < 0.2) {
+                            wps.push({ x: 2.92, z: -1.22 }, { x: 2.92, z: 0.22 });
+                        }
+                        wps.push({ x: 2.92, z: 2.12 }, { x: 1.95, z: 2.12 });
+                        cl.waypoints = wps;
+                    }
+                } else if (cl.state === "picking") {
+                    const tbl = cl.targetTable;
+                    if (tbl) cleanerNpc.rotation.y = Math.atan2(tbl.x - cleanerNpc.position.x, tbl.z - cleanerNpc.position.z);
+                    if (cleanerNpc.userData.arms) {
+                        cleanerNpc.userData.arms[0].rotation.x = -0.95 + Math.sin(tSec * 9) * 0.2;
+                        cleanerNpc.userData.arms[1].rotation.x = -0.95 - Math.sin(tSec * 9) * 0.2;
+                    }
+                    cl.timer -= dt;
+                    if (cl.timer <= 0) {
+                        if (tbl && tbl.dirty && !tbl.occupant) {
+                            tbl.dirty = false;
+                            tbl.messGrp.visible = false;
+                            runtime.tableDirty = countDirtyTables() > 0;
+                            cl.carrying = "dirty";
+                            playSfx("pickup");
+                            cl.state = "to_sink";
+                            const wps = [];
+                            if (tbl.idx === 2) wps.push({ x: -2.55, z: -1.85 }, { x: 0.4, z: -1.82 });
+                            wps.push(
+                                { x: 2.92, z: -1.55 },
+                                { x: 2.92, z: 0.22 },
+                                { x: 2.92, z: 2.12 },
+                                { x: 1.95, z: 2.12 }
+                            );
+                            cl.waypoints = wps;
                             updateHud();
+                        } else {
+                            cl.targetTable = null;
+                            cl.carrying = null;
+                            cl.state = "to_standby";
+                            cl.waypoints = [{ x: 2.92, z: -1.22 }];
+                        }
+                    }
+                } else if (cl.state === "washing") {
+                    cleanerNpc.rotation.y = 0;
+                    if (cleanerNpc.userData.arms) {
+                        cleanerNpc.userData.arms[0].rotation.x = -0.92 + Math.sin(tSec * 13) * 0.24;
+                        cleanerNpc.userData.arms[1].rotation.x = -0.92 - Math.sin(tSec * 13) * 0.24;
+                    }
+                    cl.timer -= dt;
+                    if (cl.timer <= 0) {
+                        if (runtime.miePotInSink) {
+                            runtime.miePotInSink = false;
+                            runtime.miePotDirty = false;
+                        }
+                        playSfx("clean");
+                        if (cl.carrying === "dirty") {
+                            cl.carrying = "clean";
+                            cl.state = "to_rack";
+                            cl.waypoints = [{ x: 0.85, z: 2.12 }];
+                        } else {
+                            cl.carrying = null;
+                            cl.state = "to_standby";
+                            cl.waypoints = [{ x: 2.92, z: 2.12 }, { x: 2.92, z: 0.22 }, { x: 2.92, z: -1.22 }];
+                        }
+                        syncWarungPrepVisuals();
+                        updateHud();
+                    }
+                } else if (cl.state === "placing") {
+                    cleanerNpc.rotation.y = 0;
+                    if (cleanerNpc.userData.arms) {
+                        cleanerNpc.userData.arms[0].rotation.x = -0.95;
+                        cleanerNpc.userData.arms[1].rotation.x = -0.95;
+                    }
+                    cl.timer -= dt;
+                    if (cl.timer <= 0) {
+                        cl.carrying = null;
+                        runtime.cleanPlatesOnRack = Math.min(6, runtime.cleanPlatesOnRack + 1);
+                        runtime.cleanGlassesOnRack = Math.min(6, runtime.cleanGlassesOnRack + 1);
+                        syncDishRackVisuals();
+                        syncWarungPrepVisuals();
+                        state.missions.cleaned += 1;
+                        checkMissionRewards();
+                        playSfx("clean");
+                        toast("🧹 Mas Udin selesai mencuci & menaruh piring + gelas bersih kembali ke Rak!");
+                        saveGame(); updateHud();
+                        const nextDirty = DINING_TABLES.find(t => t.dirty && !t.occupant);
+                        if (nextDirty) {
+                            cl.targetTable = nextDirty;
+                            cl.state = "to_table";
+                            const wps = [{ x: 2.92, z: 2.12 }, { x: 2.92, z: 0.22 }, { x: 2.92, z: -1.65 }];
+                            if (nextDirty.idx === 2) {
+                                wps.push({ x: 0.4, z: -1.82 }, { x: -2.55, z: -1.85 }, { x: -2.65, z: -2.25 });
+                            } else if (nextDirty.idx === 1) {
+                                wps.push({ x: 4.05, z: -1.30 });
+                            } else {
+                                wps.push({ x: nextDirty.x, z: nextDirty.z + 0.68 });
+                            }
+                            cl.waypoints = wps;
+                        } else {
+                            cl.targetTable = null;
+                            cl.state = "to_standby";
+                            cl.waypoints = [{ x: 2.92, z: 2.12 }, { x: 2.92, z: 0.22 }, { x: 2.92, z: -1.22 }];
                         }
                     }
                 }
-                if (nearestDiner) {
-                    const dPos = nearestDiner.mesh.position.clone();
-                    dPos.y += 1.88;
-                    dPos.project(camera);
-                    if (dPos.z < 1) {
-                        const sx = Math.max(125, Math.min(window.innerWidth - 125, (dPos.x * 0.5 + 0.5) * window.innerWidth));
-                        const sy = Math.max(90, Math.min(window.innerHeight - 80, (-dPos.y * 0.5 + 0.5) * window.innerHeight));
-                        const pct = Math.max(0, Math.min(100, Math.round((1 - nearestDiner.eatTimer / (nearestDiner.maxEatTimer || 11)) * 100)));
-                        const menuTxt = (nearestDiner.order && nearestDiner.order.length > 0)
-                            ? nearestDiner.order.map(id => `${ITEMS[id]?.icon || "🍽️"} ${ITEMS[id]?.name || id}`).join(" + ")
-                            : "🍽️ Hidangan Warung";
-                        dTag.classList.remove("hidden");
-                        dTag.style.left = sx + "px";
-                        dTag.style.top = sy + "px";
-                        dTag.innerHTML = `
+            }
+
+            // Animasi Pelanggan Makan di 4 Meja Teras
+            const dTag = document.getElementById("diningTag");
+            let nearestDiner = null, nearestDist = 16;
+            for (let i = runtime.diningCustomers.length - 1; i >= 0; i--) {
+                const dc = runtime.diningCustomers[i];
+                const tbl = dc.table;
+                if (dc.phase === "to_table") {
+                    const dx = tbl.seatX - dc.mesh.position.x, dz = tbl.seatZ - dc.mesh.position.z;
+                    const dist = Math.hypot(dx, dz);
+                    if (dist > 0.16) {
+                        dc.mesh.position.x += (dx / dist) * dt * 2.1;
+                        dc.mesh.position.z += (dz / dist) * dt * 2.1;
+                        dc.mesh.rotation.y = Math.atan2(dx, dz);
+                        dc.walkCycle += dt * 9;
+                        dc.mesh.position.y = Math.abs(Math.sin(dc.walkCycle)) * 0.03;
+                        animateCharacterWalk(dc.mesh, dc.walkCycle, true);
+                    } else {
+                        dc.phase = "eating";
+                        dc.mesh.position.set(tbl.seatX, -0.34, tbl.seatZ);
+                        dc.mesh.rotation.y = tbl.seatRot;
+                        setCharacterSeated(dc.mesh, true);
+                        if (tbl.eatingMealGrp) {
+                            tbl.eatingMealGrp.visible = true;
+                            if (tbl.eatFood) tbl.eatFood.scale.set(1.05, 0.55, 1.05);
+                            if (tbl.eatDrinkLiquid) {
+                                const isKopi = dc.order && dc.order.includes("kopi");
+                                tbl.eatDrinkLiquid.material.color.setHex(isKopi ? 0x29140a : 0xb45309);
+                                tbl.eatDrinkLiquid.scale.y = 1.0;
+                            }
+                        }
+                    }
+                } else {
+                    dc.eatTimer -= dt;
+                    const remainRatio = Math.max(0.18, Math.min(1, dc.eatTimer / (dc.maxEatTimer || 11)));
+                    dc.mesh.position.y = -0.34 + Math.sin(tSec * 4.5 + i) * 0.012;
+                    if (dc.mesh.userData.legs) {
+                        dc.mesh.userData.legs[0].rotation.x = -1.42;
+                        dc.mesh.userData.legs[1].rotation.x = -1.42;
+                    }
+                    if (dc.mesh.userData.arms) {
+                        dc.mesh.userData.arms[0].rotation.x = -0.75 + Math.sin(tSec * 2.2 + i) * 0.05;
+                        dc.mesh.userData.arms[1].rotation.x = -1.02 + Math.sin(tSec * 5.2 + i) * 0.42;
+                    }
+                    if (tbl.eatFood) {
+                        tbl.eatFood.scale.set(1.05 * (0.45 + 0.55 * remainRatio), 0.55 * remainRatio, 1.05 * (0.45 + 0.55 * remainRatio));
+                    }
+                    if (tbl.eatDrinkLiquid) tbl.eatDrinkLiquid.scale.y = remainRatio;
+                    const distCam = camera.position.distanceTo(dc.mesh.position);
+                    if (distCam < nearestDist) { nearestDist = distCam; nearestDiner = dc; }
+
+                    if (dc.eatTimer <= 0) {
+                        tbl.occupant = null;
+                        tbl.dirty = true;
+                        if (tbl.eatingMealGrp) tbl.eatingMealGrp.visible = false;
+                        tbl.messGrp.visible = true;
+                        runtime.tableDirty = true;
+                        setCharacterSeated(dc.mesh, false);
+                        runtime.departingCustomers.push({
+                            mesh: dc.mesh,
+                            dir: Math.random() < 0.5 ? -1 : 1,
+                            phase: "to_road",
+                            walkCycle: 0
+                        });
+                        runtime.diningCustomers.splice(i, 1);
+                        toast(`🍽️ ${dc.name} selesai makan di ${tbl.name}! Bereskan piring kotor & cuci di dapur.`);
+                        updateHud();
+                    }
+                }
+            }
+            if (nearestDiner) {
+                const dPos = nearestDiner.mesh.position.clone();
+                dPos.y += 1.88;
+                dPos.project(camera);
+                if (dPos.z < 1) {
+                    const sx = Math.max(125, Math.min(window.innerWidth - 125, (dPos.x * 0.5 + 0.5) * window.innerWidth));
+                    const sy = Math.max(90, Math.min(window.innerHeight - 80, (-dPos.y * 0.5 + 0.5) * window.innerHeight));
+                    const pct = Math.max(0, Math.min(100, Math.round((1 - nearestDiner.eatTimer / (nearestDiner.maxEatTimer || 11)) * 100)));
+                    const menuTxt = (nearestDiner.order && nearestDiner.order.length > 0)
+                        ? nearestDiner.order.map(id => `${ITEMS[id]?.icon || "🍽️"} ${ITEMS[id]?.name || id}`).join(" + ")
+                        : "🍽️ Hidangan Warung";
+                    dTag.classList.remove("hidden");
+                    dTag.style.left = sx + "px";
+                    dTag.style.top = sy + "px";
+                    dTag.innerHTML = `
                         <div class="dc-head">
                             <span class="dc-name">🍽️ ${nearestDiner.name}</span>
                             <span class="dc-badge">Meja ${nearestDiner.table.idx + 1}</span>
@@ -16399,140 +16615,140 @@
                             <span class="dc-time">${Math.ceil(nearestDiner.eatTimer)} dtk</span>
                         </div>
                     `;
-                    } else dTag.classList.add("hidden");
+                } else dTag.classList.add("hidden");
+            } else {
+                dTag.classList.add("hidden");
+            }
+
+            // Animasi Pelanggan Pulang
+            for (let i = runtime.departingCustomers.length - 1; i >= 0; i--) {
+                const dc = runtime.departingCustomers[i];
+                dc.walkCycle += dt * 10;
+                animateCharacterWalk(dc.mesh, dc.walkCycle, true);
+                dc.mesh.position.y = Math.abs(Math.sin(dc.walkCycle)) * 0.035;
+                if (dc.phase === "to_road") {
+                    dc.mesh.rotation.y = Math.PI;
+                    dc.mesh.position.z -= dt * 2.2;
+                    if (dc.mesh.position.z <= -4.5) dc.phase = "along_road";
                 } else {
-                    dTag.classList.add("hidden");
-                }
-
-                // Animasi Pelanggan Pulang
-                for (let i = runtime.departingCustomers.length - 1; i >= 0; i--) {
-                    const dc = runtime.departingCustomers[i];
-                    dc.walkCycle += dt * 10;
-                    animateCharacterWalk(dc.mesh, dc.walkCycle, true);
-                    dc.mesh.position.y = Math.abs(Math.sin(dc.walkCycle)) * 0.035;
-                    if (dc.phase === "to_road") {
-                        dc.mesh.rotation.y = Math.PI;
-                        dc.mesh.position.z -= dt * 2.2;
-                        if (dc.mesh.position.z <= -4.5) dc.phase = "along_road";
-                    } else {
-                        dc.mesh.rotation.y = dc.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-                        dc.mesh.position.x += dc.dir * dt * 2.4;
-                        if (Math.abs(dc.mesh.position.x) > 18) {
-                            customerRoot.remove(dc.mesh);
-                            runtime.departingCustomers.splice(i, 1);
-                        }
+                    dc.mesh.rotation.y = dc.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+                    dc.mesh.position.x += dc.dir * dt * 2.4;
+                    if (Math.abs(dc.mesh.position.x) > 18) {
+                        customerRoot.remove(dc.mesh);
+                        runtime.departingCustomers.splice(i, 1);
                     }
                 }
+            }
 
-                // Antrean Pelanggan
-                if (runtime.warungOpen && !runtime.tutorialActive && runtime.activeCustomer && state.minute < 1260) {
-                    runtime.queueSpawnTimer -= dt;
-                    if (runtime.queueSpawnTimer <= 0) {
-                        spawnQueuedCustomer();
-                        runtime.queueSpawnTimer = runtime.crowdPhase === "ramai"
-                            ? (5.5 + Math.random() * 4.0)
-                            : runtime.crowdPhase === "normal"
-                                ? (10.0 + Math.random() * 6.0)
-                                : (18.0 + Math.random() * 8.0);
-                    }
+            // Antrean Pelanggan
+            if (runtime.warungOpen && !runtime.tutorialActive && runtime.activeCustomer && state.minute < 1260) {
+                runtime.queueSpawnTimer -= dt;
+                if (runtime.queueSpawnTimer <= 0) {
+                    spawnQueuedCustomer();
+                    runtime.queueSpawnTimer = runtime.crowdPhase === "ramai"
+                        ? (5.5 + Math.random() * 4.0)
+                        : runtime.crowdPhase === "normal"
+                            ? (10.0 + Math.random() * 6.0)
+                            : (18.0 + Math.random() * 8.0);
                 }
-                for (let i = runtime.customerQueue.length - 1; i >= 0; i--) {
-                    const q = runtime.customerQueue[i];
-                    const sp = q.spot;
-                    if (!q.arrived) {
-                        const dx = sp.x - q.mesh.position.x, dz = sp.z - q.mesh.position.z;
-                        const dist = Math.hypot(dx, dz);
-                        if (dist > 0.14) {
-                            q.mesh.position.x += (dx / dist) * dt * 2.0;
-                            q.mesh.position.z += (dz / dist) * dt * 2.0;
-                            q.mesh.rotation.y = Math.atan2(dx, dz);
-                            q.walkCycle += dt * 9;
-                            q.mesh.position.y = Math.abs(Math.sin(q.walkCycle)) * 0.03;
-                            animateCharacterWalk(q.mesh, q.walkCycle, true);
-                        } else {
-                            q.arrived = true;
-                            q.mesh.rotation.y = 0;
-                            if (sp.type === "sit") {
-                                q.mesh.position.set(sp.x, -0.34, sp.z);
-                                setCharacterSeated(q.mesh, true);
-                            } else {
-                                q.mesh.position.set(sp.x, 0, sp.z);
-                                animateCharacterWalk(q.mesh, 0, false);
-                            }
-                        }
+            }
+            for (let i = runtime.customerQueue.length - 1; i >= 0; i--) {
+                const q = runtime.customerQueue[i];
+                const sp = q.spot;
+                if (!q.arrived) {
+                    const dx = sp.x - q.mesh.position.x, dz = sp.z - q.mesh.position.z;
+                    const dist = Math.hypot(dx, dz);
+                    if (dist > 0.14) {
+                        q.mesh.position.x += (dx / dist) * dt * 2.0;
+                        q.mesh.position.z += (dz / dist) * dt * 2.0;
+                        q.mesh.rotation.y = Math.atan2(dx, dz);
+                        q.walkCycle += dt * 9;
+                        q.mesh.position.y = Math.abs(Math.sin(q.walkCycle)) * 0.03;
+                        animateCharacterWalk(q.mesh, q.walkCycle, true);
                     } else {
-                        q.waitTimer -= dt * getPatienceDrainMultiplier();
-                        const impatientQ = q.waitTimer < 30;
+                        q.arrived = true;
+                        q.mesh.rotation.y = 0;
                         if (sp.type === "sit") {
-                            q.mesh.position.y = -0.34 + Math.sin(tSec * (impatientQ ? 6.5 : 2.4) + i) * 0.008;
-                            q.mesh.rotation.y = Math.sin(tSec * (impatientQ ? 4.5 : 1.1) + i) * (impatientQ ? 0.14 : 0.08);
+                            q.mesh.position.set(sp.x, -0.34, sp.z);
+                            setCharacterSeated(q.mesh, true);
                         } else {
-                            q.mesh.position.y = Math.sin(tSec * (impatientQ ? 6.5 : 2.6) + i) * 0.012;
-                            q.mesh.rotation.y = Math.sin(tSec * (impatientQ ? 4.5 : 1.3) + i) * (impatientQ ? 0.14 : 0.07);
-                        }
-                        if (q.waitTimer <= 0) {
-                            if (sp) sp.occupant = null;
-                            setCharacterSeated(q.mesh, false);
-                            playSfx("error");
-                            state.reputasi = Math.max(1.0, Math.round((state.reputasi - 0.08) * 100) / 100);
-                            spawnFloatPop("😠 Antrean Pergi -0.08", "#f87171");
-                            toast(`😠 ${q.prof.name} kelamaan mengantre & pergi! Rating -0.08`, "bad");
-                            runtime.departingCustomers.push({
-                                mesh: q.mesh,
-                                dir: Math.random() < 0.5 ? -1 : 1,
-                                phase: "to_road",
-                                walkCycle: 0
-                            });
-                            runtime.customerQueue.splice(i, 1);
-                            saveGame(); updateHud();
-                        }
-                    }
-                }
-
-                // Pelanggan Aktif & Kartu Melayang
-                if (!runtime.activeCustomer) {
-                    const readyForCustomers = runtime.warungOpen && state.minute < 1260 && !runtime.tutorialActive;
-                    if (readyForCustomers) {
-                        if (runtime.customerQueue.length > 0) {
-                            promoteNextQueuedCustomer();
-                        } else {
-                            runtime.spawnTimer -= dt;
-                            if (runtime.spawnTimer <= 0) spawnCustomer();
+                            q.mesh.position.set(sp.x, 0, sp.z);
+                            animateCharacterWalk(q.mesh, 0, false);
                         }
                     }
                 } else {
-                    const c = runtime.activeCustomer;
-                    const tx = c.targetX !== undefined ? c.targetX : -0.35;
-                    const tz = c.targetZ !== undefined ? c.targetZ : -0.86;
-                    const cdx = tx - c.mesh.position.x, cdz = tz - c.mesh.position.z;
-                    const cdist = Math.hypot(cdx, cdz);
-                    if (cdist > 0.12) {
-                        c.mesh.position.x += (cdx / cdist) * dt * 2.2;
-                        c.mesh.position.z += (cdz / cdist) * dt * 2.2;
-                        c.mesh.rotation.y = Math.atan2(cdx, cdz);
-                        c.walkCycle += dt * 10;
-                        c.mesh.position.y = Math.abs(Math.sin(c.walkCycle)) * 0.035;
-                        animateCharacterWalk(c.mesh, c.walkCycle, true);
+                    q.waitTimer -= dt * getPatienceDrainMultiplier();
+                    const impatientQ = q.waitTimer < 30;
+                    if (sp.type === "sit") {
+                        q.mesh.position.y = -0.34 + Math.sin(tSec * (impatientQ ? 6.5 : 2.4) + i) * 0.008;
+                        q.mesh.rotation.y = Math.sin(tSec * (impatientQ ? 4.5 : 1.1) + i) * (impatientQ ? 0.14 : 0.08);
                     } else {
-                        c.mesh.position.x = tx;
-                        c.mesh.position.z = tz;
-                        const impatient = c.patience < c.maxPatience * 0.30;
-                        c.mesh.position.y = Math.sin(tSec * (impatient ? 9 : 2.8)) * (impatient ? 0.025 : 0.012);
-                        c.mesh.rotation.y = impatient ? Math.sin(tSec * 7) * 0.14 : Math.sin(tSec * 1.4) * 0.05;
-                        animateCharacterWalk(c.mesh, 0, false);
-                        if (!runtime.tutorialActive) {
-                            c.patience -= dt * getPatienceDrainMultiplier();
+                        q.mesh.position.y = Math.sin(tSec * (impatientQ ? 6.5 : 2.6) + i) * 0.012;
+                        q.mesh.rotation.y = Math.sin(tSec * (impatientQ ? 4.5 : 1.3) + i) * (impatientQ ? 0.14 : 0.07);
+                    }
+                    if (q.waitTimer <= 0) {
+                        if (sp) sp.occupant = null;
+                        setCharacterSeated(q.mesh, false);
+                        playSfx("error");
+                        state.reputasi = Math.max(1.0, Math.round((state.reputasi - 0.08) * 100) / 100);
+                        spawnFloatPop("😠 Antrean Pergi -0.08", "#f87171");
+                        toast(`😠 ${q.prof.name} kelamaan mengantre & pergi! Rating -0.08`, "bad");
+                        runtime.departingCustomers.push({
+                            mesh: q.mesh,
+                            dir: Math.random() < 0.5 ? -1 : 1,
+                            phase: "to_road",
+                            walkCycle: 0
+                        });
+                        runtime.customerQueue.splice(i, 1);
+                        saveGame(); updateHud();
+                    }
+                }
+            }
 
-                            // Kasir Otomatis (Pak Budi): otomatis melayani pembayaran & pesanan di meja kasir saat stok tersedia!
-                            if (state.upgrades && state.upgrades.auto_cashier && runtime.warungOpen) {
-                                runtime.budiTimer += dt;
-                                if (runtime.budiTimer >= 3.2) {
-                                    runtime.budiTimer = 0;
-                                    const ord = c.order || [];
-                                    const needRice = ord.includes("nasi_putih");
-                                    const needMie = ord.includes("indomie");
-                                    const reqLauks = ord.filter(id => ITEMS[id] && ITEMS[id].isLauk);
-                                    const reqDrink = ord.find(id => id === "teh_manis" || id === "esteh" || id === "kopi") || null;
+            // Pelanggan Aktif & Kartu Melayang
+            if (!runtime.activeCustomer) {
+                const readyForCustomers = runtime.warungOpen && state.minute < 1260 && !runtime.tutorialActive;
+                if (readyForCustomers) {
+                    if (runtime.customerQueue.length > 0) {
+                        promoteNextQueuedCustomer();
+                    } else {
+                        runtime.spawnTimer -= dt;
+                        if (runtime.spawnTimer <= 0) spawnCustomer();
+                    }
+                }
+            } else {
+                const c = runtime.activeCustomer;
+                const tx = c.targetX !== undefined ? c.targetX : -0.35;
+                const tz = c.targetZ !== undefined ? c.targetZ : -0.86;
+                const cdx = tx - c.mesh.position.x, cdz = tz - c.mesh.position.z;
+                const cdist = Math.hypot(cdx, cdz);
+                if (cdist > 0.12) {
+                    c.mesh.position.x += (cdx / cdist) * dt * 2.2;
+                    c.mesh.position.z += (cdz / cdist) * dt * 2.2;
+                    c.mesh.rotation.y = Math.atan2(cdx, cdz);
+                    c.walkCycle += dt * 10;
+                    c.mesh.position.y = Math.abs(Math.sin(c.walkCycle)) * 0.035;
+                    animateCharacterWalk(c.mesh, c.walkCycle, true);
+                } else {
+                    c.mesh.position.x = tx;
+                    c.mesh.position.z = tz;
+                    const impatient = c.patience < c.maxPatience * 0.30;
+                    c.mesh.position.y = Math.sin(tSec * (impatient ? 9 : 2.8)) * (impatient ? 0.025 : 0.012);
+                    c.mesh.rotation.y = impatient ? Math.sin(tSec * 7) * 0.14 : Math.sin(tSec * 1.4) * 0.05;
+                    animateCharacterWalk(c.mesh, 0, false);
+                    if (!runtime.tutorialActive) {
+                        c.patience -= dt * getPatienceDrainMultiplier();
+
+                        // Kasir Otomatis (Pak Budi): otomatis melayani pembayaran & pesanan di meja kasir saat stok tersedia!
+                        if (state.upgrades && state.upgrades.auto_cashier && runtime.warungOpen) {
+                            runtime.budiTimer += dt;
+                            if (runtime.budiTimer >= 3.2) {
+                                runtime.budiTimer = 0;
+                                const ord = c.order || [];
+                                const needRice = ord.includes("nasi_putih");
+                                const needMie = ord.includes("indomie");
+                                const reqLauks = ord.filter(id => ITEMS[id] && ITEMS[id].isLauk);
+                                const reqDrink = ord.find(id => id === "teh_manis" || id === "esteh" || id === "kopi") || null;
 
                                     const needFoodBox = Boolean(c.isTakeaway && (needRice || needMie || reqLauks.length > 0));
                                     const needDrinkCup = Boolean(c.isTakeaway && reqDrink);
@@ -16555,45 +16771,45 @@
                                         if (needDrinkCup) state.raw.gelas_plastik = Math.max(0, state.raw.gelas_plastik - 1);
                                         if (needPlasticBag) state.raw.kantong_plastik = Math.max(0, state.raw.kantong_plastik - 1);
                                         if (needRice) state.stock.nasi = Math.max(0, state.stock.nasi - 1);
-                                        if (needMie) state.raw.mie = Math.max(0, state.raw.mie - 1);
-                                        reqLauks.forEach(l => { state.stock[l] = Math.max(0, (state.stock[l] || 0) - 1); });
-                                        if (reqDrink) {
-                                            runtime.kettleQuota = Math.max(0, runtime.kettleQuota - 1);
-                                            state.kettleQuota = runtime.kettleQuota;
-                                            if (reqDrink === "kopi") state.raw.kopi = Math.max(0, state.raw.kopi - 1);
-                                            else {
-                                                if (state.teaHalfUsed) state.teaHalfUsed = false;
-                                                else { state.raw.teh = Math.max(0, state.raw.teh - 1); state.teaHalfUsed = true; }
-                                                state.raw.gula = Math.max(0, state.raw.gula - 1);
-                                                if (reqDrink === "esteh") state.raw.es = Math.max(0, state.raw.es - 1);
-                                            }
+                                    if (needMie) state.raw.mie = Math.max(0, state.raw.mie - 1);
+                                    reqLauks.forEach(l => { state.stock[l] = Math.max(0, (state.stock[l] || 0) - 1); });
+                                    if (reqDrink) {
+                                        runtime.kettleQuota = Math.max(0, runtime.kettleQuota - 1);
+                                        state.kettleQuota = runtime.kettleQuota;
+                                        if (reqDrink === "kopi") state.raw.kopi = Math.max(0, state.raw.kopi - 1);
+                                        else {
+                                            if (state.teaHalfUsed) state.teaHalfUsed = false;
+                                            else { state.raw.teh = Math.max(0, state.raw.teh - 1); state.teaHalfUsed = true; }
+                                            state.raw.gula = Math.max(0, state.raw.gula - 1);
+                                            if (reqDrink === "esteh") state.raw.es = Math.max(0, state.raw.es - 1);
                                         }
-                                        let autoTotal = 0;
-                                        ord.forEach(id => { autoTotal += (ITEMS[id] ? ITEMS[id].price : 0); });
-                                        let autoTip = 0;
-                                        if (state.upgrades.tv_tabung && Math.random() < 0.35) {
-                                            autoTip = (2 + Math.floor(Math.random() * 4)) * 1000;
-                                            autoTotal += autoTip;
-                                        }
-                                        state.saldo += autoTotal;
-                                        runtime.revenueToday += autoTotal;
-                                        state.revenueToday = runtime.revenueToday;
-                                        state.monthlyRevenue = (state.monthlyRevenue || 0) + autoTotal;
-                                        runtime.servedToday++;
-                                        state.missions.served++;
+                                    }
+                                    let autoTotal = 0;
+                                    ord.forEach(id => { autoTotal += (ITEMS[id] ? ITEMS[id].price : 0); });
+                                    let autoTip = 0;
+                                    if (state.upgrades.tv_tabung && Math.random() < 0.35) {
+                                        autoTip = (2 + Math.floor(Math.random() * 4)) * 1000;
+                                        autoTotal += autoTip;
+                                    }
+                                    state.saldo += autoTotal;
+                                    runtime.revenueToday += autoTotal;
+                                    state.revenueToday = runtime.revenueToday;
+                                    state.monthlyRevenue = (state.monthlyRevenue || 0) + autoTotal;
+                                    runtime.servedToday++;
+                                    state.missions.served++;
                                         state.reputasi = Math.min(5.0, Math.round((state.reputasi + 0.05) * 100) / 100);
                                         const autoMoodRatio = c.maxPatience > 0 ? (c.patience / c.maxPatience) : 1;
                                         gainXp(autoMoodRatio > 0.45 ? 25 : 15);
                                         playSfx("cash");
-                                        spawnFloatPop(`🧑‍💼 Pak Budi +${rp(autoTotal)}${autoTip > 0 ? ` (📺 Tip)` : ""}`, "#4ade80");
-                                        toast(`🧑‍💼 Pak Budi otomatis melayani ${c.name} (${formatOrderText(ord)}) • +${rp(autoTotal)}!`);
+                                    spawnFloatPop(`🧑‍💼 Pak Budi +${rp(autoTotal)}${autoTip > 0 ? ` (📺 Tip)` : ""}`, "#4ade80");
+                                    toast(`🧑‍💼 Pak Budi otomatis melayani ${c.name} (${formatOrderText(ord)}) • +${rp(autoTotal)}!`);
                                         const wentToDine = c.isTakeaway ? false : sendCustomerToDineOutside();
                                         if (!wentToDine) sendCustomerWalkingAway(true);
-                                        runtime.spawnTimer = getNextSpawnDelay();
-                                        checkMissionRewards(); syncWarungPrepVisuals(); saveGame(); updateHud();
-                                    }
+                                    runtime.spawnTimer = getNextSpawnDelay();
+                                    checkMissionRewards(); syncWarungPrepVisuals(); saveGame(); updateHud();
                                 }
                             }
+                        }
 
                             if (runtime.activeCustomer && c.patience <= 0) {
                                 playSfx("error");
@@ -16606,15 +16822,15 @@
                                 runtime.spawnTimer = getNextSpawnDelay();
                                 saveGame(); updateHud();
                             }
-                        }
                     }
+                }
 
-                    if (runtime.activeCustomer) {
-                        const pos = c.mesh.position.clone();
-                        pos.y += 2.04;
-                        const distToCust = camera.position.distanceTo(c.mesh.position);
-                        pos.project(camera);
-                        const tag = document.getElementById("customerTag");
+                if (runtime.activeCustomer) {
+                    const pos = c.mesh.position.clone();
+                    pos.y += 2.04;
+                    const distToCust = camera.position.distanceTo(c.mesh.position);
+                    pos.project(camera);
+                    const tag = document.getElementById("customerTag");
                         if (pos.z < 1 && distToCust < 15) {
                             const padEdge = window.innerWidth < 640 ? 115 : 155;
                             const sx = Math.max(padEdge, Math.min(window.innerWidth - padEdge, (pos.x * 0.5 + 0.5) * window.innerWidth));
@@ -16723,10 +16939,10 @@
               </div>
               ${angryNote}
             `;
-                            }
-                        } else tag.classList.add("hidden");
-                    }
+                        }
+                    } else tag.classList.add("hidden");
                 }
+            }
 
                 // Animasi halus ayunan Pintu Belakang Warung (engsel di z=2.34, mengayun ke luar belakang -0.56*PI agar jalur ke jalan depan lega!)
                 if (typeof backDoorPivot !== "undefined") {
@@ -16741,12 +16957,12 @@
                         knifePivot.position.set(-0.02 + Math.sin(tSec * 5) * 0.04, 0.055 + chopWave * 0.10, -0.01);
                         knifePivot.rotation.set(0, -0.25, -0.15 + chopWave * 0.45);
                         if (typeof rawLaukCrateVisuals !== "undefined") {
-                            const hasRawLauk = (state.raw?.lauk || 0) > 0;
-                            Object.keys(rawLaukCrateVisuals).forEach(k => {
-                                if (rawLaukCrateVisuals[k]) rawLaukCrateVisuals[k].visible = hasRawLauk;
-                            });
-                        }
-                        if (typeof talenanFoodMesh !== "undefined") {
+                const hasRawLauk = (state.raw?.lauk || 0) > 0;
+                Object.keys(rawLaukCrateVisuals).forEach(k => {
+                    if (rawLaukCrateVisuals[k]) rawLaukCrateVisuals[k].visible = hasRawLauk;
+                });
+            }
+            if (typeof talenanFoodMesh !== "undefined") {
                             talenanFoodMesh.visible = true;
                             talenanFoodMesh.scale.set(1 + (1 - chopWave) * 0.08, 0.85 + chopWave * 0.15, 1);
                         }
