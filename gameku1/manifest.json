@@ -1,0 +1,21 @@
+{
+  "name": "Warung Simulator 3D - Makan, Sembako & Sukses!",
+  "short_name": "Warung 3D",
+  "description": "Game 3D Warung Makan & Sembako Simulator Indonesia — Masak, Racik, & Layani Pelanggan di PC & Android!",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "id-ID",
+  "categories": ["games", "simulation"],
+  "icons": [
+    {
+      "src": "icon-warung.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

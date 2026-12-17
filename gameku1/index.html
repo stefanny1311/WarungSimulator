@@ -1,12 +1,22 @@
-<!-- KODE LENGKAP WARUNG SIMULATOR 3D (index.html) - Tekan Ctrl+A lalu Ctrl+C di Word untuk menyalin semua kode ke index.html -->
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="google-adsense-account" content="ca-pub-4626501946259699" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="icon-warung.svg" />
+    <link rel="apple-touch-icon" href="icon-warung.svg" />
     <title>Warung Simulator 3D - Makan, Sembako &amp; Sukses!</title>
     <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4626501946259699"
+        crossorigin="anonymous"></script>
     <style>
         :root {
             --panel-bg: rgba(24, 30, 38, 0.86);
@@ -30,7 +40,11 @@
         body {
             width: 100%;
             height: 100%;
+            height: 100dvh;
             overflow: hidden;
+            overscroll-behavior: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background: #0f172a;
             color: #f8fafc;
@@ -43,6 +57,7 @@
             height: 100%;
             display: block;
             cursor: grab;
+            touch-action: none;
         }
 
         #sceneCanvas:active {
@@ -624,18 +639,27 @@
 
         .tutorial-hud .tut-live-desc {
             font-size: 11px !important;
-            line-height: 1.3 !important;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            line-height: 1.35 !important;
+            display: block;
+            overflow: visible;
         }
 
         .mini-step-guide {
             top: 158px !important;
             right: 16px !important;
             width: 280px !important;
+        }
+
+        /* Optimasi FPS Kompositor Browser: matikan live backdrop-filter blur di atas kanvas WebGL 3D */
+        #gameHud *,
+        .tutorial-hud,
+        .mini-step-guide,
+        .online-order-card,
+        .interact-prompt,
+        .floating-card,
+        .dining-card {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
         }
 
         /* 4. RETICLE TENGAH & KARTU INTERAKSI MELAYANG + PROGRESS RING */
@@ -2146,6 +2170,745 @@
                 font-size: 8px;
             }
         }
+
+        /* ================= VERSI ANDROID & RESOLUSI HP (PORTRAIT & LANDSCAPE) ================= */
+        .mobile-controls-wrap {
+            display: none;
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 26;
+        }
+
+        body.mobile-mode .mobile-controls-wrap {
+            display: block;
+        }
+
+        body.mobile-mode .keyguide-box {
+            display: none !important;
+        }
+
+        body.mobile-mode #btnPauseMenu,
+        body.mobile-mode #btnMobFullscreen {
+            display: inline-flex !important;
+        }
+
+        #btnMobFullscreen {
+            display: none;
+        }
+
+        /* Joystick Analog 360 Derajat (Jempol Kiri) */
+        .mob-joy-zone {
+            position: absolute;
+            left: max(16px, calc(env(safe-area-inset-left, 0px) + 12px));
+            bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.82) 100%);
+            border: 2px solid rgba(148, 163, 184, 0.36);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.14);
+            pointer-events: auto;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mob-joy-zone::before {
+            content: "▲";
+            position: absolute;
+            top: 7px;
+            font-size: 9px;
+            color: rgba(226, 232, 240, 0.38);
+        }
+
+        .mob-joy-zone::after {
+            content: "▼";
+            position: absolute;
+            bottom: 7px;
+            font-size: 9px;
+            color: rgba(226, 232, 240, 0.38);
+        }
+
+        .mob-joy-knob {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 32%, #4ade80, #16a34a);
+            border: 2px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+            pointer-events: none;
+            transition: transform 0.04s linear;
+        }
+
+        /* Cluster Tombol Aksi (Jempol Kanan) */
+        .mob-action-pad {
+            position: absolute;
+            right: max(14px, calc(env(safe-area-inset-right, 0px) + 12px));
+            bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            pointer-events: auto;
+            touch-action: none;
+        }
+
+        .mob-sub-actions {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .mob-main-row {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+        }
+
+        .mob-btn {
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            background: rgba(15, 23, 42, 0.86);
+            color: #f8fafc;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+            touch-action: none;
+            padding: 0;
+        }
+
+        .mob-btn:active {
+            transform: scale(0.92);
+        }
+
+        .mob-btn.primary {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
+            border: 2.5px solid rgba(148, 163, 184, 0.55);
+        }
+
+        .mob-btn.primary.ready {
+            background: linear-gradient(180deg, #22c55e, #15803d);
+            border-color: #bbf7d0;
+            color: #052e16;
+            box-shadow: 0 0 18px rgba(74, 222, 128, 0.65), 0 6px 18px rgba(0, 0, 0, 0.5);
+        }
+
+        .mob-btn.primary .mb-ico {
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        .mob-btn.primary .mb-lbl {
+            font-size: 9.5px;
+            margin-top: 2px;
+            max-width: 62px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .mob-btn.sec {
+            width: 46px;
+            height: 46px;
+            font-size: 10px;
+        }
+
+        .mob-btn.sec .mb-ico {
+            font-size: 15px;
+            line-height: 1;
+        }
+
+        .mob-btn.sec .mb-lbl {
+            font-size: 8px;
+            margin-top: 1px;
+            color: #cbd5e1;
+        }
+
+        .mob-btn.sec.active-sprint {
+            background: rgba(245, 158, 11, 0.92);
+            border-color: #fef08a;
+            color: #0f172a;
+        }
+
+        .mob-btn.sec.active-sprint .mb-lbl {
+            color: #0f172a;
+        }
+
+        .mob-btn.sec.danger-tint {
+            border-color: rgba(248, 113, 113, 0.55);
+        }
+
+        .android-menu-btn {
+            background: linear-gradient(180deg, #16a34a, #15803d);
+            border: 2px solid #86efac;
+            color: #ffffff;
+            border-radius: 9px;
+            padding: 7px 13px;
+            font-weight: 800;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+        }
+
+        /* Penyesuaian HUD saat Mode HP / Android Aktif */
+        body.mobile-mode .modal-body {
+            touch-action: pan-y;
+        }
+
+        body.mobile-mode .act-btn {
+            min-height: 36px;
+            padding: 8px 12px;
+        }
+
+        /* 1. HP / ANDROID MODE LANDSCAPE (Misal 800x360, 844x390, 915x412) */
+        @media (max-width: 980px) and (max-height: 540px) {
+            .main-menu-screen {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-around !important;
+                padding: 8px max(16px, env(safe-area-inset-right, 12px)) 8px max(16px, env(safe-area-inset-left, 12px)) !important;
+                gap: 12px;
+                overflow-y: auto;
+            }
+
+            .menu-left-column {
+                width: auto !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 14px;
+                margin-top: 0 !important;
+            }
+
+            .warung-logo-svg {
+                width: min(215px, 30vw) !important;
+                margin-bottom: 0 !important;
+            }
+
+            .wood-board {
+                width: min(350px, 50vw) !important;
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px !important;
+                padding: 8px !important;
+            }
+
+            .wood-btn {
+                padding: 6px 8px !important;
+                font-size: 11px !important;
+            }
+
+            .wood-btn .w-sub {
+                display: none !important;
+            }
+
+            .menu-bottom-bar {
+                width: auto !important;
+                flex-direction: column !important;
+                align-items: flex-end !important;
+                gap: 6px !important;
+            }
+
+            .menu-version-info {
+                display: none !important;
+            }
+
+            .update-wood-card {
+                padding: 6px 10px !important;
+                max-width: 185px !important;
+            }
+
+            .hud-top-left {
+                top: 6px !important;
+                left: max(8px, env(safe-area-inset-left, 8px)) !important;
+                width: 182px !important;
+                padding: 6px 8px !important;
+                border-radius: 10px !important;
+            }
+
+            .avatar-portrait {
+                width: 28px !important;
+                height: 28px !important;
+            }
+
+            .avatar-portrait svg {
+                width: 28px !important;
+                height: 28px !important;
+            }
+
+            .profile-top-row {
+                padding-bottom: 4px !important;
+                margin-bottom: 4px !important;
+                gap: 6px !important;
+            }
+
+            .player-name {
+                font-size: 11.5px !important;
+            }
+
+            .loc-chip {
+                display: none !important;
+            }
+
+            .day-weather-row {
+                font-size: 9.5px !important;
+            }
+
+            .stat-kv {
+                font-size: 10px !important;
+                margin-bottom: 2px !important;
+            }
+
+            .saldo-v {
+                font-size: 12px !important;
+            }
+
+            .xp-footer {
+                margin-top: 3px !important;
+                font-size: 9px !important;
+            }
+
+            .hud-mini-chips {
+                margin-top: 4px !important;
+                gap: 3px !important;
+            }
+
+            /* Pindahkan Minimap ke samping kanan kartu profil atas agar tidak bertabrakan dengan Joystick Kiri Bawah! */
+            body.mobile-mode .hud-bottom-left {
+                top: 6px !important;
+                bottom: auto !important;
+                left: calc(max(8px, env(safe-area-inset-left, 8px)) + 188px) !important;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+            }
+
+            body.mobile-mode .minimap-wrap {
+                width: 58px !important;
+                height: 58px !important;
+            }
+
+            body.mobile-mode .minimap-wrap canvas {
+                width: 58px !important;
+                height: 58px !important;
+            }
+
+            body.mobile-mode .stamina-pill {
+                width: 78px !important;
+                height: 14px !important;
+            }
+
+            body.mobile-mode .stamina-text {
+                font-size: 7.5px !important;
+            }
+
+            .hud-top-center {
+                top: 6px !important;
+                bottom: auto !important;
+                left: 53% !important;
+                gap: 4px !important;
+            }
+
+            .top-shortcut-pill {
+                padding: 4px 8px !important;
+                font-size: 10px !important;
+            }
+
+            .hud-top-right {
+                top: 6px !important;
+                right: max(8px, env(safe-area-inset-right, 8px)) !important;
+                width: 196px !important;
+                max-height: 125px !important;
+            }
+
+            .misi-gold-header {
+                padding: 5px 9px !important;
+                font-size: 10px !important;
+            }
+
+            .tutorial-hud,
+            .mini-step-guide {
+                top: 40px !important;
+                right: max(8px, env(safe-area-inset-right, 8px)) !important;
+                width: 208px !important;
+                max-width: 208px !important;
+                padding: 6px 8px !important;
+            }
+
+            .tutorial-hud .tut-live-title {
+                font-size: 10.5px !important;
+            }
+
+            .tutorial-hud .tut-live-desc {
+                font-size: 9.5px !important;
+                line-height: 1.25 !important;
+            }
+
+            .online-order-card {
+                top: 40px !important;
+                left: max(8px, env(safe-area-inset-left, 8px)) !important;
+                width: 190px !important;
+                transform: scale(0.88);
+                transform-origin: top left;
+            }
+
+            .mob-joy-zone {
+                width: 98px !important;
+                height: 98px !important;
+                bottom: 10px !important;
+            }
+
+            .mob-joy-knob {
+                width: 40px !important;
+                height: 40px !important;
+            }
+
+            .mob-action-pad {
+                bottom: 10px !important;
+                gap: 5px !important;
+            }
+
+            .mob-btn.primary {
+                width: 62px !important;
+                height: 62px !important;
+            }
+
+            .mob-btn.sec {
+                width: 40px !important;
+                height: 40px !important;
+            }
+
+            .interact-prompt {
+                top: auto !important;
+                bottom: 10px !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                max-width: calc(100vw - 290px) !important;
+                white-space: normal !important;
+                padding: 5px 10px !important;
+            }
+
+            .interact-prompt .prompt-text strong {
+                font-size: 11px !important;
+            }
+
+            .interact-prompt .prompt-text small {
+                font-size: 9.5px !important;
+                white-space: normal !important;
+            }
+
+            .hud-bottom-center {
+                bottom: 58px !important;
+            }
+
+            .floating-card {
+                min-width: 200px !important;
+                max-width: 255px !important;
+                padding: 6px 8px !important;
+            }
+
+            .modal-box {
+                max-height: 94dvh !important;
+                max-width: min(580px, 94vw) !important;
+            }
+
+            .modal-head {
+                padding: 9px 14px !important;
+            }
+
+            .modal-body {
+                padding: 10px 14px !important;
+            }
+        }
+
+        .main-menu-screen::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 2. HP / ANDROID MODE PORTRAIT (Misal 360x640, 397x690, 412x915) */
+        @media (max-width: 620px) and (orientation: portrait) {
+            .main-menu-screen {
+                padding: max(12px, env(safe-area-inset-top, 10px)) 14px max(12px, env(safe-area-inset-bottom, 10px)) !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                gap: 8px;
+                overflow-y: auto;
+                scrollbar-width: none;
+                background: linear-gradient(180deg, rgba(12, 16, 26, 0.76) 0%, rgba(15, 23, 42, 0.34) 48%, rgba(12, 16, 26, 0.86) 100%) !important;
+            }
+
+            .menu-left-column {
+                width: 100% !important;
+                margin-top: 0 !important;
+                gap: 4px;
+            }
+
+            .warung-logo-svg {
+                width: min(215px, 60vw) !important;
+                margin-bottom: 4px !important;
+            }
+
+            .wood-board {
+                width: min(326px, 90vw) !important;
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                gap: 7px !important;
+                padding: 10px !important;
+            }
+
+            .wood-btn {
+                padding: 8px 9px !important;
+                font-size: 11.5px !important;
+                gap: 7px !important;
+            }
+
+            .wood-btn.highlight-start,
+            .wood-btn.continue-slot {
+                grid-column: 1 / -1;
+                padding: 9px 12px !important;
+                font-size: 13px !important;
+            }
+
+            .menu-bottom-bar {
+                width: min(326px, 90vw) !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                text-align: center;
+                gap: 7px !important;
+            }
+
+            .menu-version-info {
+                order: 2;
+                font-size: 10px !important;
+                line-height: 1.35 !important;
+                opacity: 0.88;
+            }
+
+            .menu-right-widgets {
+                order: 1;
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                gap: 7px !important;
+                width: 100%;
+                align-items: stretch !important;
+            }
+
+            .android-menu-btn,
+            .lang-wood-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 8px 6px !important;
+                font-size: 10.5px !important;
+                gap: 5px !important;
+                white-space: nowrap;
+            }
+
+            .update-wood-card {
+                grid-column: 1 / -1;
+                width: 100% !important;
+                max-width: none !important;
+                padding: 7px 11px !important;
+                justify-content: center;
+            }
+
+            .moon-badge {
+                width: 30px !important;
+                height: 30px !important;
+                font-size: 16px !important;
+            }
+
+            .upd-title {
+                font-size: 10.5px !important;
+            }
+
+            .upd-desc {
+                font-size: 11px !important;
+            }
+
+            .hud-top-center {
+                top: max(6px, env(safe-area-inset-top, 6px)) !important;
+                bottom: auto !important;
+                left: 50% !important;
+                width: 96vw;
+                justify-content: center;
+                gap: 5px !important;
+            }
+
+            .top-shortcut-pill {
+                padding: 4px 9px !important;
+                font-size: 10px !important;
+            }
+
+            .hud-top-left {
+                top: calc(max(6px, env(safe-area-inset-top, 6px)) + 30px) !important;
+                left: 8px !important;
+                width: calc(53vw - 10px) !important;
+                padding: 7px 8px !important;
+                border-radius: 11px !important;
+            }
+
+            .avatar-portrait {
+                width: 28px !important;
+                height: 28px !important;
+            }
+
+            .avatar-portrait svg {
+                width: 28px !important;
+                height: 28px !important;
+            }
+
+            .loc-chip {
+                display: none !important;
+            }
+
+            .player-name {
+                font-size: 11.5px !important;
+            }
+
+            .day-weather-row {
+                font-size: 9.5px !important;
+            }
+
+            .stat-kv {
+                font-size: 10px !important;
+            }
+
+            .saldo-v {
+                font-size: 11.5px !important;
+            }
+
+            .xp-footer {
+                font-size: 8.5px !important;
+            }
+
+            .hud-top-right {
+                top: calc(max(6px, env(safe-area-inset-top, 6px)) + 30px) !important;
+                right: 8px !important;
+                width: calc(47vw - 10px) !important;
+            }
+
+            .misi-gold-header {
+                padding: 6px 8px !important;
+                font-size: 10px !important;
+            }
+
+            .tutorial-hud,
+            .mini-step-guide {
+                top: calc(max(6px, env(safe-area-inset-top, 6px)) + 66px) !important;
+                right: 8px !important;
+                width: min(200px, 50vw) !important;
+                max-width: 50vw !important;
+                padding: 6px 8px !important;
+            }
+
+            .tutorial-hud .tut-live-title {
+                font-size: 10.5px !important;
+            }
+
+            .tutorial-hud .tut-live-desc {
+                font-size: 9.5px !important;
+            }
+
+            /* Pindahkan Minimap ke bawah kartu profil kiri agar tidak tertutup Joystick Kiri Bawah! */
+            body.mobile-mode .hud-bottom-left {
+                top: calc(max(6px, env(safe-area-inset-top, 6px)) + 162px) !important;
+                bottom: auto !important;
+                left: 8px !important;
+            }
+
+            body.mobile-mode .minimap-wrap {
+                width: 64px !important;
+                height: 64px !important;
+            }
+
+            body.mobile-mode .minimap-wrap canvas {
+                width: 64px !important;
+                height: 64px !important;
+            }
+
+            body.mobile-mode .stamina-pill {
+                width: 96px !important;
+                height: 15px !important;
+            }
+
+            body.mobile-mode .stamina-text {
+                font-size: 8px !important;
+            }
+
+            .interact-prompt {
+                top: auto !important;
+                bottom: 154px !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                max-width: calc(100vw - 20px) !important;
+                width: max-content;
+                white-space: normal !important;
+                padding: 6px 10px !important;
+            }
+
+            .interact-prompt .prompt-text small {
+                white-space: normal !important;
+                display: block;
+            }
+
+            .hud-bottom-center {
+                bottom: 210px !important;
+                max-width: 94vw;
+            }
+
+            .held-pill {
+                font-size: 11px !important;
+                padding: 5px 10px !important;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .floating-card {
+                min-width: 195px !important;
+                max-width: 88vw !important;
+                padding: 7px 9px !important;
+            }
+
+            .online-order-card {
+                top: calc(max(6px, env(safe-area-inset-top, 6px)) + 252px) !important;
+                left: 8px !important;
+                width: min(195px, 52vw) !important;
+            }
+
+            .kasir-tabs {
+                grid-template-columns: 1fr 1fr !important;
+            }
+
+            .modal-box {
+                max-width: 96vw !important;
+                max-height: 90dvh !important;
+            }
+
+            .modal-head {
+                padding: 11px 13px !important;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .modal-head h3 {
+                font-size: 14px !important;
+            }
+
+            .modal-body {
+                padding: 11px 12px !important;
+            }
+        }
     </style>
 </head>
 
@@ -2228,20 +2991,25 @@
 
         <div class="menu-bottom-bar">
             <div class="menu-version-info">
-                <div><strong>v1.2.0 • Akhir Pekan</strong> <span id="menuActiveAccount" style="color:#fde047"></span>
+                <div><strong>v1.3.0 • Warung Nusantara HD</strong> <span id="menuActiveAccount"
+                        style="color:#fde047"></span>
                 </div>
-                <div>🖱️ [Mouse / Keyboard] • [Gamepad Supported]</div>
+                <div id="menuInputStatus">🖱️ [Mouse / Keyboard] • 📱 [Android Touch] • 🎮 [Gamepad Supported]</div>
             </div>
             <div class="menu-right-widgets">
+                <button class="android-menu-btn" id="btnMenuAndroidFs" title="Mode HP Android &amp; Layar Penuh">
+                    <span>📱</span>
+                    <span id="lblAndroidFs">MODE HP / LAYAR PENUH</span>
+                </button>
                 <button class="lang-wood-btn" id="btnMenuLang">
-                    <span class="id-flag"></span>
+                    <span class="id-flag" id="langFlagBadge"></span>
                     <span id="langBtnLabel">PILIH BAHASA</span>
                 </button>
                 <div class="update-wood-card" id="btnMenuUpdateInfo">
                     <div class="moon-badge">🌙</div>
                     <div>
-                        <div class="upd-title">UPDATE TERBARU:</div>
-                        <div class="upd-desc">Mode Malam &amp; Resep Baru!</div>
+                        <div class="upd-title" id="lblUpdTitle">UPDATE TERBARU:</div>
+                        <div class="upd-desc" id="lblUpdDesc">Mode Malam &amp; Resep Baru!</div>
                     </div>
                 </div>
             </div>
@@ -2310,8 +3078,9 @@
         <!-- ATAS TENGAH: SHORTCUT PILLS -->
         <div class="hud-top-center interactive-ui">
             <button class="top-shortcut-pill" id="btnPointerLock">🔒 [~] Kunci Mouse (FPS)</button>
-            <button class="top-shortcut-pill" id="btnOpenGuide">📖 [Tab] Panduan</button>
-            <button class="top-shortcut-pill" id="btnPauseMenu">⚙️ [Esc] Menu Utama</button>
+            <button class="top-shortcut-pill" id="btnOpenGuide">📖 Panduan</button>
+            <button class="top-shortcut-pill" id="btnMobFullscreen">⛶ Layar Penuh</button>
+            <button class="top-shortcut-pill" id="btnPauseMenu">⚙️ Menu</button>
         </div>
 
         <!-- KANAN ATAS: MISI WARUNG (BISA DILIPAT AGAR LAYAR LEGA) -->
@@ -2395,6 +3164,37 @@
                 <div class="k-cap" data-turn="right">▶</div>
             </div>
             <div class="keyguide-lbl">Gerak - Kamera</div>
+        </div>
+        <!-- KONTROL SENTUH ANDROID / HP (JOYSTICK ANALOG 360 + CLUSTER TOMBOL AKSI) -->
+        <div class="mobile-controls-wrap" id="mobileControlsWrap">
+            <div class="mob-joy-zone" id="mobJoyZone">
+                <div class="mob-joy-knob" id="mobJoyKnob"></div>
+            </div>
+            <div class="mob-action-pad" id="mobActionPad">
+                <div class="mob-sub-actions">
+                    <button class="mob-btn sec danger-tint" id="btnMobDiscard" type="button"
+                        title="Buang ke Tempat Sampah / Tolak Kasbon [R]">
+                        <span class="mb-ico">🗑️</span>
+                        <span class="mb-lbl">Buang</span>
+                    </button>
+                    <button class="mob-btn sec" id="btnMobClear" type="button"
+                        title="Kosongkan / Kembalikan Tangan [X]">
+                        <span class="mb-ico">✖</span>
+                        <span class="mb-lbl">Lepas</span>
+                    </button>
+                </div>
+                <div class="mob-main-row">
+                    <button class="mob-btn sec" id="btnMobSprint" type="button" title="Lari Cepat">
+                        <span class="mb-ico">🏃</span>
+                        <span class="mb-lbl">Lari</span>
+                    </button>
+                    <button class="mob-btn primary" id="btnMobInteract" type="button"
+                        title="Interaksi / Ambil / Masak / Sajikan [E]">
+                        <span class="mb-ico" id="mobInteractIco">✋</span>
+                        <span class="mb-lbl" id="mobInteractLbl">Aksi</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -3004,22 +3804,120 @@
         // =========================================================
         // 3. DUNIA 3D LOW-POLY STYLIZED KAMPUNG INDONESIA
         // =========================================================
+        // HD: semua tekstur kanvas dicatat agar bisa diberi anisotropic filtering maksimal setelah renderer dibuat
+        const __hdTextures = [];
+        let __maxAniso = 0;
         function makeTex(w, h, fn) {
             const c = document.createElement("canvas");
             c.width = w; c.height = h;
             fn(c.getContext("2d"), w, h);
             const t = new THREE.CanvasTexture(c);
+            if (__maxAniso) t.anisotropy = __maxAniso;
+            else __hdTextures.push(t);
             t.needsUpdate = true;
             return t;
         }
 
-        const woodTex = makeTex(256, 256, (ctx, w, h) => {
-            ctx.fillStyle = "#85522d"; ctx.fillRect(0, 0, w, h);
-            for (let i = 0; i < 55; i++) {
-                ctx.fillStyle = i % 2 === 0 ? "rgba(55,26,8,0.16)" : "rgba(210,145,85,0.12)";
-                ctx.fillRect(0, (i * 17) % h, w, 4);
+        const woodTex = makeTex(512, 512, (ctx, w, h) => {
+            const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
+            baseGrad.addColorStop(0, "#8f5932");
+            baseGrad.addColorStop(0.5, "#7e4d29");
+            baseGrad.addColorStop(1, "#89542e");
+            ctx.fillStyle = baseGrad;
+            ctx.fillRect(0, 0, w, h);
+            // Serat kayu halus berlapis HD + sambungan papan kayu
+            for (let i = 0; i < 140; i++) {
+                const y = (i * 11) % h;
+                ctx.fillStyle = i % 3 === 0 ? "rgba(48,22,7,0.16)" : i % 3 === 1 ? "rgba(218,158,98,0.11)" : "rgba(68,34,12,0.09)";
+                ctx.fillRect(0, y, w, 2 + (i % 3));
+            }
+            ctx.fillStyle = "rgba(38,16,5,0.28)";
+            [128, 256, 384].forEach(py => {
+                ctx.fillRect(0, py, w, 2);
+                ctx.fillStyle = "rgba(235,182,124,0.12)";
+                ctx.fillRect(0, py + 2, w, 1.5);
+                ctx.fillStyle = "rgba(38,16,5,0.28)";
+            });
+            // Mata kayu halus natural
+            [[110, 74, 24, 7], [370, 196, 28, 8], [210, 322, 22, 6], [420, 446, 26, 7]].forEach(([kx, ky, rx, ry]) => {
+                ctx.strokeStyle = "rgba(52,24,8,0.22)";
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.ellipse(kx, ky, rx, ry, 0.05, 0, Math.PI * 2); ctx.stroke();
+            });
+        });
+        woodTex.wrapS = THREE.RepeatWrapping;
+        woodTex.wrapT = THREE.RepeatWrapping;
+
+        // Tekstur HD Keramik Lantai Warung (512x512, nat bersih & kilau keramik hangat)
+        const floorTileTex = makeTex(512, 512, (ctx, w, h) => {
+            ctx.fillStyle = "#78716c";
+            ctx.fillRect(0, 0, w, h);
+            const cells = 4, step = w / cells, pad = 3;
+            for (let gy = 0; gy < cells; gy++) {
+                for (let gx = 0; gx < cells; gx++) {
+                    const tx = gx * step + pad, ty = gy * step + pad, tw = step - pad * 2;
+                    const tg = ctx.createLinearGradient(tx, ty, tx + tw, ty + tw);
+                    const warmShift = (gx + gy) % 2 === 0;
+                    tg.addColorStop(0, warmShift ? "#dfd8ce" : "#d9d1c6");
+                    tg.addColorStop(1, warmShift ? "#cbc2b5" : "#c5bcb0");
+                    ctx.fillStyle = tg;
+                    ctx.fillRect(tx, ty, tw, tw);
+                    // Bevel highlight tipis di tepi keramik
+                    ctx.strokeStyle = "rgba(255,255,255,0.34)";
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(tx + 1, ty + 1, tw - 2, tw - 2);
+                    // Corak marmer halus samar
+                    ctx.strokeStyle = "rgba(120,113,108,0.10)";
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(tx + 14, ty + tw * 0.35);
+                    ctx.quadraticCurveTo(tx + tw * 0.5, ty + tw * 0.55, tx + tw - 12, ty + tw * 0.42);
+                    ctx.stroke();
+                }
             }
         });
+        floorTileTex.wrapS = THREE.RepeatWrapping;
+        floorTileTex.wrapT = THREE.RepeatWrapping;
+        floorTileTex.repeat.set(6, 4);
+
+        // Tekstur HD Aspal Jalan Raya (512x512 micro-grain realistis)
+        const asphaltTex = makeTex(512, 512, (ctx, w, h) => {
+            ctx.fillStyle = "#3f4652";
+            ctx.fillRect(0, 0, w, h);
+            for (let i = 0; i < 2400; i++) {
+                const ax = (i * 73) % w;
+                const ay = (i * 137 + Math.floor(i / 7) * 19) % h;
+                ctx.fillStyle = i % 3 === 0 ? "rgba(255,255,255,0.06)" : "rgba(15,23,42,0.18)";
+                ctx.fillRect(ax, ay, 2, 2);
+            }
+            // Jejak ban halus di dua lajur jalan
+            ctx.fillStyle = "rgba(15,23,42,0.10)";
+            ctx.fillRect(0, h * 0.22, w, h * 0.14);
+            ctx.fillRect(0, h * 0.64, w, h * 0.14);
+        });
+        asphaltTex.wrapS = THREE.RepeatWrapping;
+        asphaltTex.wrapT = THREE.RepeatWrapping;
+        asphaltTex.repeat.set(20, 2);
+
+        // Tekstur HD Dinding Plester Krem Hangat + Lis Bawah Dapur
+        const wallPlasterTex = makeTex(512, 512, (ctx, w, h) => {
+            const wg = ctx.createLinearGradient(0, 0, 0, h);
+            wg.addColorStop(0, "#e7e2d8");
+            wg.addColorStop(0.76, "#dcd5c9");
+            wg.addColorStop(0.77, "#85522d");
+            wg.addColorStop(0.79, "#c7bfb2");
+            wg.addColorStop(1, "#bfb6a8");
+            ctx.fillStyle = wg;
+            ctx.fillRect(0, 0, w, h);
+            for (let i = 0; i < 900; i++) {
+                const px = (i * 97) % w, py = (i * 53) % h;
+                ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.08)" : "rgba(87,83,78,0.05)";
+                ctx.fillRect(px, py, 3, 3);
+            }
+        });
+        wallPlasterTex.wrapS = THREE.RepeatWrapping;
+        wallPlasterTex.wrapT = THREE.RepeatWrapping;
+        wallPlasterTex.repeat.set(3, 1);
 
         const roofSignTex = makeTex(640, 180, (ctx, w, h) => {
             ctx.fillStyle = "#f2e5c8"; ctx.fillRect(0, 0, w, h);
@@ -3176,13 +4074,17 @@
         }
 
         const canvas3d = document.getElementById("sceneCanvas");
-        const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true });
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, powerPreference: "high-performance" });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        // Optimasi 60 FPS: batasi pixelRatio maks 1.15x agar tidak berat di layar laptop HiDPI namun tetap tajam dengan MSAA + tekstur 512px
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.15));
         renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.shadowMap.type = THREE.PCFShadowMap;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.05;
+        renderer.toneMappingExposure = 1.08;
+        __maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1);
+        __hdTextures.forEach(t => { t.anisotropy = __maxAniso; t.needsUpdate = true; });
+        __hdTextures.length = 0;
 
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x93c5fd);
@@ -3197,9 +4099,19 @@
         const sunLight = new THREE.DirectionalLight(0xfff5e4, 1.15);
         sunLight.position.set(16, 26, -14);
         sunLight.castShadow = true;
+        // Shadow map 1024x1024 PCF ringan & stabil 60 FPS
         sunLight.shadow.mapSize.width = 1024;
         sunLight.shadow.mapSize.height = 1024;
+        sunLight.shadow.camera.left = -11;
+        sunLight.shadow.camera.right = 11;
+        sunLight.shadow.camera.top = 11;
+        sunLight.shadow.camera.bottom = -11;
+        sunLight.shadow.camera.near = 1;
+        sunLight.shadow.camera.far = 70;
+        sunLight.shadow.bias = -0.0005;
+        sunLight.shadow.normalBias = 0.02;
         scene.add(sunLight);
+        scene.add(sunLight.target);
 
         const indoorLight = new THREE.PointLight(0xffedd5, 0.65, 9);
         indoorLight.position.set(-0.4, 2.6, 1.0);
@@ -3269,12 +4181,12 @@
         rainSystem.visible = false;
         scene.add(rainSystem);
 
-        // LAMPU GANTUNG WARUNG + LAMPION TERAS HANGAT (OTOMATIS MENYALA SAAT SENJA, MALAM, & HUJAN!)
+        // LAMPU GANTUNG WARUNG + LAMPION TERAS HANGAT (DIGESER KE z=-1.82 AGAR TIDAK TEMBUS ROLLING DOOR z=-1.35!)
         const warmLampBulbMat = new THREE.MeshBasicMaterial({ color: 0x64748b });
         const hangingLampsGrp = new THREE.Group();
-        [[-0.4, 2.75, 1.0], [-2.1, 2.72, -1.35], [1.4, 2.72, -1.35]].forEach(([lx, ly, lz]) => {
-            const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 6), new THREE.MeshLambertMaterial({ color: 0x1e293b }));
-            cord.position.set(lx, ly + 0.22, lz);
+        [[-0.4, 2.75, 1.0], [-2.1, 2.70, -1.82], [1.4, 2.70, -1.82]].forEach(([lx, ly, lz]) => {
+            const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.64, 6), new THREE.MeshLambertMaterial({ color: 0x1e293b }));
+            cord.position.set(lx, ly + 0.34, lz);
             const shade = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.12, 10), new THREE.MeshLambertMaterial({ color: 0x15803d }));
             shade.position.set(lx, ly + 0.04, lz);
             const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), warmLampBulbMat);
@@ -3332,7 +4244,7 @@
         const wokSmokeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.45 });
         for (let i = 0; i < 5; i++) {
             const puff = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 6), wokSmokeMat.clone());
-            puff.position.set(-1.56, 1.25 + i * 0.14, 3.08);
+            puff.position.set(-2.04, 1.25 + i * 0.14, 3.08);
             puff.visible = false;
             scene.add(puff);
             wokSmokePuffs.push({ mesh: puff, phase: i * 0.2 });
@@ -3364,17 +4276,24 @@
         grassFar.rotation.x = -Math.PI / 2; grassFar.position.set(0, 0.006, -26);
         scene.add(grassFar);
 
-        const floorWarung = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 5.2), new THREE.MeshLambertMaterial({ color: 0x948d83 }));
+        const floorWarung = new THREE.Mesh(
+            new THREE.PlaneGeometry(8.0, 5.2),
+            new THREE.MeshLambertMaterial({ map: floorTileTex })
+        );
         floorWarung.rotation.x = -Math.PI / 2; floorWarung.position.set(0, 0.015, 1.2);
+        floorWarung.receiveShadow = true;
         scene.add(floorWarung);
 
         // Jalan Aspal + Trotoar Pinggir Jalan (Curbs)
-        const mainRoad = new THREE.Mesh(new THREE.PlaneGeometry(100, 6.0), new THREE.MeshLambertMaterial({ color: 0x525864 }));
+        const mainRoad = new THREE.Mesh(
+            new THREE.PlaneGeometry(100, 6.0),
+            new THREE.MeshLambertMaterial({ map: asphaltTex })
+        );
         mainRoad.rotation.x = -Math.PI / 2; mainRoad.position.set(0, 0.02, -7.4);
         mainRoad.receiveShadow = true;
         scene.add(mainRoad);
 
-        const curbMat = new THREE.MeshLambertMaterial({ color: 0xa8a29e });
+        const curbMat = new THREE.MeshLambertMaterial({ color: 0xb5afa8 });
         const curbSouth = new THREE.Mesh(new THREE.BoxGeometry(100, 0.12, 0.45), curbMat);
         curbSouth.position.set(0, 0.06, -4.25);
         const curbNorth = new THREE.Mesh(new THREE.BoxGeometry(100, 0.12, 0.45), curbMat);
@@ -3403,7 +4322,7 @@
         scene.add(new THREE.Line(wireGeo, new THREE.LineBasicMaterial({ color: 0x334155 })));
 
         // BANGUNAN WARUNG UTAMA (DIPERLUAS AGAR LEGA & TIDAK MEPET!) + JENDELA SAMPING + KRAT BOTOL
-        const wallMat = new THREE.MeshLambertMaterial({ color: 0xd6d1c7 });
+        const wallMat = new THREE.MeshLambertMaterial({ map: wallPlasterTex });
         const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.26, 3.4, 5.2), wallMat);
         leftWall.position.set(-3.9, 1.7, 1.2); leftWall.castShadow = true;
         addCollider(-4.15, -3.65, -1.4, 3.8);
@@ -3421,9 +4340,10 @@
         rightWallLintel.position.set(3.9, 2.825, 1.85); rightWallLintel.castShadow = true;
 
         const backDoorCollider = { minX: 3.65, maxX: 4.15, minZ: 1.30, maxZ: 2.40, disabled: false };
-        colliders.push(backDoorCollider);
+        const backDoorOpenLeafCollider = { minX: 3.92, maxX: 4.88, minZ: 2.22, maxZ: 2.52, disabled: true };
+        colliders.push(backDoorCollider, backDoorOpenLeafCollider);
 
-        // 3D PINTU BELAKANG WARUNG (KUSEN KAYU + DAUN PINTU ENGSEL + GAGANG + JALAN SETAPAK KELUAR!)
+        // 3D PINTU BELAKANG WARUNG (KUSEN KAYU + DAUN PINTU ENGSEL DI BELAKANG z=2.34 AGAR TIDAK MENGHALANGI JALAN KE DEPAN!)
         const backDoorFrameGrp = new THREE.Group();
         const bdFrameMat = new THREE.MeshLambertMaterial({ color: 0x5c3a21 });
         const bdJambF = new THREE.Mesh(new THREE.BoxGeometry(0.30, 2.26, 0.08), bdFrameMat);
@@ -3446,22 +4366,22 @@
         backDoorFrameGrp.add(bdJambF, bdJambB, bdTopBar, bdSign);
         scene.add(backDoorFrameGrp);
 
-        // Daun pintu berengsel di z = 1.35 (ayun keluar saat dibuka!)
+        // Daun pintu berengsel di kusen belakang z = 2.34 (mengayun ke luar belakang agar jalan ke depan lega & tidak tembus!)
         const backDoorPivot = new THREE.Group();
-        backDoorPivot.position.set(3.9, 0, 1.36);
+        backDoorPivot.position.set(3.9, 0, 2.34);
         const bdLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.18, 0.98), new THREE.MeshLambertMaterial({ color: 0x92400e }));
-        bdLeaf.position.set(0, 1.09, 0.49); bdLeaf.castShadow = true;
+        bdLeaf.position.set(0, 1.09, -0.49);
         const bdPanel = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.82, 0.72), new THREE.MeshLambertMaterial({ color: 0x78350f }));
-        bdPanel.position.set(0, 1.50, 0.49);
+        bdPanel.position.set(0, 1.50, -0.49);
         const bdPanelLow = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.72, 0.72), new THREE.MeshLambertMaterial({ color: 0x78350f }));
-        bdPanelLow.position.set(0, 0.58, 0.49);
+        bdPanelLow.position.set(0, 0.58, -0.49);
         const bdHandleIn = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.04, 0.14), new THREE.MeshLambertMaterial({ color: 0xfacc15 }));
-        bdHandleIn.position.set(0, 1.04, 0.84);
+        bdHandleIn.position.set(0, 1.04, -0.84);
         backDoorPivot.add(bdLeaf, bdPanel, bdPanelLow, bdHandleIn);
         scene.add(backDoorPivot);
 
-        const backDoorHit = new THREE.Mesh(new THREE.BoxGeometry(0.45, 2.2, 1.05), new THREE.MeshBasicMaterial({ visible: false }));
-        backDoorHit.position.set(0, 1.1, 0.50);
+        const backDoorHit = new THREE.Mesh(new THREE.BoxGeometry(0.76, 2.24, 1.12), new THREE.MeshBasicMaterial({ visible: false }));
+        backDoorHit.position.set(3.9, 1.12, 1.85);
         backDoorHit.userData.highlightMesh = bdLeaf;
         registerInteractable(backDoorHit, {
             type: "toggle_back_door", keyCap: "[E]",
@@ -3471,7 +4391,7 @@
                 ? "🚪 Pintu Belakang TERBUKA — lewat sini untuk belanja pagi ke Toko Sembako! Tekan [E] untuk menutup."
                 : "🚪 Pintu Belakang TERTUTUP — tekan [E] untuk membuka akses keluar belanja pagi tanpa buka warung dulu!"
         });
-        backDoorPivot.add(backDoorHit);
+        backDoorFrameGrp.add(backDoorHit);
 
         // Batu pijakan jalan setapak di luar Pintu Belakang menuju jalan depan
         const stepStoneMat = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
@@ -3498,11 +4418,20 @@
         });
 
         const greenDoorMat = new THREE.MeshLambertMaterial({ color: 0x1e5631 });
-        const doorL = new THREE.Mesh(new THREE.BoxGeometry(0.38, 3.1, 0.2), greenDoorMat);
-        doorL.position.set(-3.65, 1.55, -1.35);
-        const doorR = new THREE.Mesh(new THREE.BoxGeometry(0.38, 3.1, 0.2), greenDoorMat);
-        doorR.position.set(3.65, 1.55, -1.35);
-        scene.add(doorL, doorR);
+        const doorL = new THREE.Mesh(new THREE.BoxGeometry(0.38, 3.42, 0.22), greenDoorMat);
+        doorL.position.set(-3.65, 1.71, -1.35);
+        const doorR = new THREE.Mesh(new THREE.BoxGeometry(0.38, 3.42, 0.22), greenDoorMat);
+        doorR.position.set(3.65, 1.71, -1.35);
+        // Rumah gulungan atas Rolling Door agar menyatu rapat ke atap tanpa celah!
+        const shutterHood = new THREE.Mesh(new THREE.BoxGeometry(7.68, 0.36, 0.24), greenDoorMat);
+        shutterHood.position.set(0, 3.24, -1.35);
+        scene.add(doorL, doorR, shutterHood);
+        addCollider(-3.90, -3.44, -1.48, -1.22);
+        addCollider(3.44, 3.90, -1.48, -1.22);
+
+        // COLLIDER PINTU DEPAN (ROLLING SHUTTER): Saat Warung TUTUP tidak bisa ditembus!
+        const frontShutterCollider = { minX: -3.50, maxX: 3.50, minZ: -1.48, maxZ: -1.22, disabled: false };
+        colliders.push(frontShutterCollider);
 
         // ROLLING SHUTTER KAYU & PAPAN BUKA / TUTUP WARUNG INTERAKTIF
         const shutterTex = makeTex(256, 256, (ctx, w, h) => {
@@ -3520,7 +4449,6 @@
         );
         warungShutter.scale.y = 0.08;
         warungShutter.position.set(0, 2.98, -1.35);
-        warungShutter.castShadow = true;
         scene.add(warungShutter);
 
         const signClosedTex = makeTex(256, 128, (ctx, w, h) => {
@@ -3544,8 +4472,8 @@
         openSignMesh.position.set(2.05, 2.02, -0.35);
         openSignMesh.userData.highlightMesh = openSignMesh;
         scene.add(openSignMesh);
-        const signChainL = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.55, 6), new THREE.MeshBasicMaterial({ color: 0x334155 }));
-        signChainL.position.set(1.79, 2.45, -0.35);
+        const signChainL = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 1.24, 6), new THREE.MeshBasicMaterial({ color: 0x334155 }));
+        signChainL.position.set(1.79, 2.80, -0.35);
         const signChainR = signChainL.clone(); signChainR.position.x = 2.31;
         scene.add(signChainL, signChainR);
         registerInteractable(openSignMesh, {
@@ -3578,7 +4506,7 @@
         });
 
         // COUNTER KAYU WARUNG DENGAN KOLONG TERBUKA + RAK BESI 2 TINGKAT UNTUK BAHAN LAUK MENTAH!
-        const counterMat = new THREE.MeshLambertMaterial({ map: woodTex });
+        const counterMat = new THREE.MeshPhongMaterial({ map: woodTex, shininess: 16 });
         const counterWoodDark = new THREE.MeshLambertMaterial({ color: 0x6e4323 });
         const counterInnerMat = new THREE.MeshLambertMaterial({ color: 0x8a5a32 });
         const counterTop = new THREE.Mesh(new THREE.BoxGeometry(5.85, 0.1, 1.16), counterMat);
@@ -3744,8 +4672,8 @@
         etalaseGroup.position.set(-2.68, 1.03, 0.14);
         scene.add(etalaseGroup);
 
-        const aluMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.55, roughness: 0.32 });
-        const glassMat = new THREE.MeshPhongMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.26 });
+        const aluMat = new THREE.MeshStandardMaterial({ color: 0xdbe4ee, metalness: 0.68, roughness: 0.26 });
+        const glassMat = new THREE.MeshPhongMaterial({ color: 0xe0f2fe, specular: 0xffffff, shininess: 140, transparent: true, opacity: 0.28 });
         const glassBox = new THREE.Mesh(new THREE.BoxGeometry(1.46, 0.76, 0.64), glassMat);
         glassBox.position.set(0, 0.38, 0);
         etalaseGroup.add(glassBox);
@@ -5464,6 +6392,12 @@
                 const mieStrips = Math.ceil(Math.min(3, (raw.mie || 0) / 3.4));
                 mieSachetGroups.forEach((g, idx) => { g.visible = idx < mieStrips; });
             }
+            if (typeof sachetBeam !== "undefined") {
+                const showSachetBar = (raw.kopi || 0) > 0 || (raw.mie || 0) > 0;
+                sachetBeam.visible = showSachetBar;
+                sachetRodL.visible = showSachetBar;
+                sachetRodR.visible = showSachetBar;
+            }
             if (typeof rackUnpackHit !== "undefined") {
                 rackUnpackHit.visible = hasBagItems();
             }
@@ -5852,11 +6786,11 @@
             return { grp, hit };
         }
 
-        // Batang Kayu Gantungan Sachet di Atas Meja Kasir (Menempel ke Plafon agar Sachet Tidak Melayang!)
+        // Batang Kayu Gantungan Sachet di Atas Meja Kasir (Menempel Rapat ke Plafon!)
         const sachetBeam = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.07, 0.07), counterMat);
         sachetBeam.position.set(-0.28, 2.83, -0.32);
-        const sachetRodL = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.48, 8), aluMat);
-        sachetRodL.position.set(-1.75, 3.05, -0.32);
+        const sachetRodL = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.62, 8), aluMat);
+        sachetRodL.position.set(-1.75, 3.14, -0.32);
         const sachetRodR = sachetRodL.clone();
         sachetRodR.position.x = 1.18;
         scene.add(sachetBeam, sachetRodL, sachetRodR);
@@ -7818,9 +8752,24 @@
             ctx.restore();
             return true;
         }
+        let handsLogicalW = window.innerWidth;
+        let handsLogicalH = Math.floor(window.innerHeight * 0.58);
+        let handsDpr = 1;
+        let handsScale = 1;
+        let handsWasEmpty = false;
         function resizeHands() {
-            handsCanvas.width = window.innerWidth;
-            handsCanvas.height = Math.floor(window.innerHeight * 0.58);
+            const vw = window.innerWidth, vh = window.innerHeight;
+            handsScale = (vw < 780 || vh < 520) ? 1.38 : 1;
+            handsDpr = 1;
+            handsWasEmpty = false;
+            handsLogicalW = Math.floor(vw * handsScale);
+            handsLogicalH = Math.floor(vh * 0.58 * handsScale);
+            handsCanvas.width = vw;
+            handsCanvas.height = Math.floor(vh * 0.58);
+            if (handsCanvas.style) {
+                handsCanvas.style.width = vw + "px";
+                handsCanvas.style.height = Math.floor(vh * 0.58) + "px";
+            }
         }
         resizeHands();
 
@@ -7908,9 +8857,32 @@
         }
 
         function drawFirstPersonHands() {
-            const w = handsCanvas.width, h = handsCanvas.height;
+            const hasHandContent = !runtime.inMenu && Boolean(
+                runtime.handActionAnim ||
+                runtime.leftHand ||
+                runtime.rightPlate.length > 0 ||
+                runtime.holdingEmptyPlate ||
+                runtime.dirtyDishesCount > 0 ||
+                runtime.cleanDishesCount > 0 ||
+                runtime.prepTool ||
+                runtime.holdingStyrofoam ||
+                runtime.holdingPlasticCup ||
+                runtime.holdingTakeawayWrap ||
+                runtime.holdingOnlineBag ||
+                runtime.heldPrepDrink
+            );
+            if (!hasHandContent) {
+                if (!handsWasEmpty) {
+                    if (hctx.setTransform) hctx.setTransform(1, 0, 0, 1, 0, 0);
+                    hctx.clearRect(0, 0, handsCanvas.width, handsCanvas.height);
+                    handsWasEmpty = true;
+                }
+                return;
+            }
+            handsWasEmpty = false;
+            const w = handsLogicalW, h = handsLogicalH;
+            if (hctx.setTransform) hctx.setTransform(1 / handsScale, 0, 0, 1 / handsScale, 0, 0);
             hctx.clearRect(0, 0, w, h);
-            if (runtime.inMenu) return;
 
             const bobX = Math.cos(runtime.bobPhase) * 4.5;
             const bobY = Math.abs(Math.sin(runtime.bobPhase)) * 5.5;
@@ -8608,9 +9580,11 @@
         // =========================================================
         const mmCanvas = document.getElementById("minimapCanvas");
         const mctx = mmCanvas.getContext("2d");
+        mmCanvas.width = 150;
+        mmCanvas.height = 150;
 
         function drawMinimap() {
-            const w = mmCanvas.width, h = mmCanvas.height;
+            const w = 150, h = 150;
             mctx.clearRect(0, 0, w, h);
             const cx = w / 2, cy = h / 2, scale = 3.2;
             function toMap(wx, wz) { return [cx + (wx - runtime.camPos.x) * scale, cy + (wz - runtime.camPos.z) * scale]; }
@@ -8844,6 +9818,10 @@
             if (info.type === "toggle_back_door") {
                 runtime.backDoorOpen = !runtime.backDoorOpen;
                 backDoorCollider.disabled = runtime.backDoorOpen;
+                backDoorOpenLeafCollider.disabled = !runtime.backDoorOpen;
+                if (!runtime.backDoorOpen && runtime.camPos.x > 3.35 && runtime.camPos.x < 4.45 && runtime.camPos.z > 1.02 && runtime.camPos.z < 2.68) {
+                    runtime.camPos.x = runtime.camPos.x >= 3.9 ? 4.48 : 3.32;
+                }
                 playSfx("pickup");
                 toast(runtime.backDoorOpen
                     ? "🚪 Pintu Belakang dibuka! Kamu bisa keluar lewat sini untuk belanja bahan pagi di Toko Sembako."
@@ -8866,7 +9844,7 @@
                     if (!state.unpackedOnce && (state.day === 1)) missingPrep.push("Belanja & Tata Bahan");
                     if (state.riceStale) missingPrep.push("Buang Nasi Basi di Magic Com");
                     else if ((state.stock.nasi || 0) <= 0) missingPrep.push("Masak Nasi di Magic Com (15/15)");
-                    if ((runtime.kettleQuota || 0) <= 0) missingPrep.push("Rebus Air Panas di Ceret (10/10)");
+                    if ((runtime.kettleQuota || 0) <= 0) missingPrep.push("Rebus Air Panas di Ceret (5/5)");
                     if (!hasAnyLaukReady()) missingPrep.push("Masak Lauk di Wajan ke Etalase");
                     if (missingPrep.length > 0) {
                         playSfx("error");
@@ -8874,6 +9852,7 @@
                     }
                     if (state.minute < 420) state.minute = 420; // Mulai jam buka layanan pukul 07:00 pagi
                     runtime.warungOpen = true;
+                    frontShutterCollider.disabled = true;
                     runtime.spawnTimer = runtime.tutorialActive ? 0.8 : 3.5;
                     playSfx("clean");
                     syncWarungPrepVisuals();
@@ -8890,6 +9869,10 @@
                         return toast(`⚠️ Selesaikan pesanan terakhir (${runtime.activeCustomer.name}) dulu sebelum menutup warung!`, "warn");
                     }
                     runtime.warungOpen = false;
+                    frontShutterCollider.disabled = false;
+                    if (runtime.camPos.x > -3.78 && runtime.camPos.x < 3.78 && runtime.camPos.z > -1.78 && runtime.camPos.z < -0.92) {
+                        runtime.camPos.z = -0.88;
+                    }
                     playSfx("pickup");
                     syncWarungPrepVisuals();
                     while (runtime.customerQueue.length > 0) {
@@ -9702,6 +10685,24 @@
                         });
                         return;
                     }
+                    // Seduh Teh (2 detik aduk otomatis): jika sudah ada Gula -> Teh Manis; jika lupa Gula -> Teh Tanpa Gula!
+                    startTimedAction("🍵 Menuang Air Panas & Mengaduk Teh Otomatis (2 dtk)...", 2.0, () => {
+                        runtime.handActionAnim = null;
+                        runtime.drinkBrewedType = runtime.drinkHasSugar ? "teh_manis" : "teh_tawar";
+                        if (runtime.drinkHasSugar) runtime.prepBrewed = true;
+                        state.missions.restocked += 1;
+                        playSfx("clean");
+                        syncWarungPrepVisuals();
+                        toast(runtime.drinkHasSugar
+                            ? "🍵 Teh Manis selesai diaduk! Tekan [E] untuk ambil Teh Manis, ATAU tambahkan Es Batu dari Kulkas Es untuk Es Teh!"
+                            : "⚠️ Teh terseduh tanpa gula! Tambahkan Gula Pasir dulu agar tidak ditolak sebagai pesanan kurang bahan.");
+                        checkMissionRewards(); saveGame(); updateHud();
+                        if (runtime.tutorialActive) syncTutorialProgress(false);
+                    });
+                    return;
+                }
+                if (runtime.prepTool === "ice") {
+                    playSfx("error");
                     return toast("⚠️ Urutan salah: Seduh Teh + Gula dengan Air Panas dulu sampai menjadi Teh Manis, baru tambahkan Es Batu!", "warn");
                 }
                 // Tangan kosong (tidak membawa bahan prep) -> Bisa langsung AMBIL gelas racikan dari tatakan untuk dipinggirkan ke Meja Saji atau dibuang [R]!
@@ -9774,7 +10775,7 @@
                     playSfx("error");
                     if (item.isLauk) {
                         return toast((state.raw?.lauk || 0) > 0
-                            ? `⚪ ${item.name} di Etalase habis (0)! Ambil bahan di bawah meja counter lalu potong di Talenan (bahan: ${state.raw.lauk} porsi).`
+                            ? `⚪ ${item.name} di Etalase habis (0)! Masak dulu di Wajan Lauk dapur (bahan: ${state.raw.lauk} porsi).`
                             : `⚪ ${item.name} & bahan lauk habis! Beli Paket Lauk & Gorengan (Rp 35.000) di Toko Sembako Terdekat!`, "bad");
                     }
                     return toast(`Stok ${item.name} habis!`, "warn");
@@ -9782,6 +10783,33 @@
 
                 runtime.handPickupBounce = 1.0;
                 if (item.hand === "left") {
+                    // Jika sedang memegang Styrofoam Takeaway (atau pelanggan aktif Takeaway & stok Gelas Plastik ada) -> Kemas ke Gelas Plastik Bertutup (-1 Gelas Plastik)!
+                    if (runtime.holdingStyrofoam || (runtime.activeCustomer && runtime.activeCustomer.isTakeaway)) {
+                        if (runtime.holdingPlasticCup) {
+                            playSfx("error");
+                            return toast("🥤 Tangan kiri sudah memegang Gelas Plastik minuman! Satukan ke Kantong Plastik di Rak Kemasan [E].", "warn");
+                        }
+                        if ((state.raw?.gelas_plastik || 0) < 1) {
+                            playSfx("error");
+                            return toast("⚠️ Stok Gelas Plastik habis! Beli dulu di Toko Sembako.", "bad");
+                        }
+                        state.raw.gelas_plastik = Math.max(0, (state.raw.gelas_plastik || 0) - 1);
+                        runtime.drinkHasGlass = false;
+                        runtime.drinkBrewedType = null;
+                        runtime.drinkType = null;
+                        runtime.drinkHasSugar = false;
+                        runtime.drinkHasTea = false;
+                        runtime.drinkHasKopi = false;
+                        runtime.drinkStage = 0;
+                        runtime.cleanGlassesOnRack = Math.min(6, runtime.cleanGlassesOnRack + 1);
+                        syncDishRackVisuals();
+                        runtime.holdingPlasticCup = finishedDrink;
+                        playSfx("pickup");
+                        syncWarungPrepVisuals();
+                        toast(`🥤 ${ITEMS[finishedDrink].name} dikemas ke Gelas Plastik + Tutup & Sedotan (Sisa: ${state.raw.gelas_plastik})! Satukan ke Kantong Plastik di Rak Kemasan [E].`);
+                        saveGame(); updateHud();
+                        return;
+                    }
                     if (runtime.leftHand) {
                         playSfx("error");
                         return toast("Tangan kiri sudah memegang minuman! Sajikan atau buang di Tempat Sampah [R] dulu.", "warn");
@@ -9816,7 +10844,7 @@
                     }
                     if (runtime.rightPlate.length === 0 && !runtime.holdingEmptyPlate) {
                         playSfx("error");
-                        return toast(`🍽️ Urutan salah: Ambil Piring Bersih dulu di Rak Piring (atau Styrofoam untuk Takeaway) sebelum mengambil ${item.name}!`, "warn");
+                        return toast(`🍽️ Urutan salah: Ambil Piring Bersih dulu di Rak Piring (atau Kertas Bungkus untuk Takeaway) sebelum mengambil ${item.name}!`, "warn");
                     }
                     if (runtime.rightPlate.includes("indomie")) {
                         playSfx("error");
@@ -9854,6 +10882,7 @@
                     playSfx("error");
                     return toast(`🗑️ ${runtime.prepTool === "stale_lauk" ? (runtime.staleLaukName || "Lauk") : "Nasi"} Basi tidak boleh disajikan ke pelanggan! Buang ke Tempat Sampah dengan tombol [R]!`, "bad");
                 }
+                // Validasi Khusus Pelanggan Minta TAKEAWAY (BUNGKUS) vs Makan di Tempat (Dine-in)!
                 if (cust.isTakeaway) {
                     if (!runtime.holdingTakeawayWrap) {
                         if (runtime.rightPlate.length > 0 || runtime.holdingEmptyPlate) {
@@ -9870,6 +10899,7 @@
                     const wrap = runtime.holdingTakeawayWrap;
                     const wrapItems = [...(wrap.items || [])];
                     if (runtime.leftHand) {
+                        // Jika pemain bawa minuman di tangan kiri bersamaan dengan bungkus, ikut hitung otomatis!
                         wrapItems.push(runtime.leftHand);
                     }
                     const wrongInWrap = wrapItems.filter(id => !cust.order.includes(id));
@@ -9888,6 +10918,7 @@
                         playSfx("error");
                         return toast(`⚠️ Bungkusan belum lengkap! Masih kurang: ${missingInWrap.map(x => ITEMS[x]?.name || x).join(" & ")}.`, "warn");
                     }
+                    // Takeaway Tepat & Lengkap!
                     runtime.handAnimPush = 1.0;
                     playSfx("cash");
                     let total = 0;
@@ -9926,29 +10957,31 @@
                         if (runtime.activeMiniGuide === "takeaway") runtime.activeMiniGuide = null;
                     }
                     spawnFloatPop(`🛍️ +${rp(total)} • +${xpEarned} EXP`, "#38bdf8");
-                    toast(`🛍️ Pesanan Takeaway untuk ${cust.name} selesai! +${rp(total)} (+${xpEarned} EXP) • Pelanggan pulang membawa bungkusan!`);
+                    toast(`🛍️ Pesanan Bungkus untuk ${cust.name} selesai! +${rp(total)} (+${xpEarned} EXP) • Pelanggan pulang membawa bungkusan!`);
                     sendCustomerWalkingAway(true);
                     runtime.spawnTimer = getNextSpawnDelay();
                     checkMissionRewards(); saveGame(); updateHud();
                     return;
-                } else if (runtime.holdingTakeawayWrap || runtime.holdingStyrofoam || runtime.holdingPlasticCup) {
+                } else if (runtime.holdingTakeawayWrap) {
                     playSfx("error");
                     return toast("🍽️ Pelanggan ini makan di tempat (pakai piring), bukan dibungkus!", "warn");
                 }
-
                 const evalRes = evaluateOrderSubmission(cust.order);
                 if (evalRes.status === "empty") {
                     playSfx("error");
                     return toast(`📋 ${cust.name} memesan: ${formatOrderText(cust.order)}`, "warn");
                 }
+                // Bagian 8A: Pesanan Kurang Bahan (misal Nasi tanpa lauk atau Teh tanpa gula / kurang es / pasangan belum dibawa)
                 if (evalRes.status === "incomplete") {
                     playSfx("error");
                     return toast(evalRes.msg || "⚠️ Pesanan belum lengkap!", "warn");
                 }
+                // Pesanan sudah mencakup semua item yang diminta, namun ada item tambahan berlebih (misal Nasi Putih pada pesanan lauk saja) — peringatkan jelas tanpa penalti!
                 if (evalRes.status === "extra") {
                     playSfx("error");
                     return toast(evalRes.msg || "⚠️ Ada item tambahan yang tidak dipesan di tanganmu!", "warn");
                 }
+                // Bagian 8B: Pesanan Salah Menu -> Pelanggan menolak kecewa, tidak bayar, Reputasi -0.2 bintang, Penalti -20 EXP!
                 if (evalRes.status === "wrong") {
                     playSfx("error");
                     runtime.combo = 0;
@@ -9961,25 +10994,29 @@
                     return;
                 }
 
-                // Pesanan Makan di Tempat Tepat & Lengkap!
+                // Pesanan Tepat & Lengkap!
                 runtime.handAnimPush = 1.0;
                 playSfx("cash");
+
                 let total = 0;
                 cust.order.forEach(id => { total += (ITEMS[id] ? ITEMS[id].price : 0); });
                 let eventBonus = 0;
                 if (state.dailyEvent === "hujan_berkah") {
-                    cust.order.forEach(id => { if (id === "indomie" || id === "kopi" || id === "teh_manis") eventBonus += 2000; });
+                    cust.order.forEach(id => {
+                        if (id === "indomie" || id === "kopi" || id === "teh_manis") eventBonus += 2000;
+                    });
                 } else if (state.dailyEvent === "jam_istirahat" && cust.order.includes("nasi_putih")) {
                     eventBonus += 2000;
                 }
                 total += eventBonus;
                 let tipAmt = 0;
                 if (state.upgrades && state.upgrades.tv_tabung && Math.random() < 0.35) {
-                    tipAmt = (2 + Math.floor(Math.random() * 4)) * 1000;
+                    tipAmt = (2 + Math.floor(Math.random() * 4)) * 1000; // Rp 2.000 - Rp 5.000 tip dari TV Tabung!
                     total += tipAmt;
                 }
                 runtime.combo = (runtime.combo || 0) + 1;
                 const quote = cust.quotes[Math.floor(Math.random() * cust.quotes.length)];
+
                 state.saldo += total;
                 runtime.revenueToday += total;
                 state.revenueToday = runtime.revenueToday;
@@ -10101,12 +11138,13 @@
                     selectSlot(3, true);
                     playSfx("pickup");
                     syncWarungPrepVisuals();
+                    const hasLauk = runtime.rightPlate.some(x => ITEMS[x] && ITEMS[x].isLauk);
                     toast(`🍚 +1 Porsi Nasi Putih diambil (Sisa Magic Com: ${state.stock.nasi}/${maxCap})! Siap disajikan ke pelanggan!`);
                     saveGame(); updateHud();
                     if (runtime.tutorialActive) syncTutorialProgress(false);
                     return;
                 }
-                // Magic Com 0/15 -> Ambil beras dari Karung -> Masukkan ke Magic Com -> Isi air dari Galon -> Tekan [E] Masak Nasi (8 dtk)!
+                // Modul 3: Magic Com 0/15 -> Ambil beras dari Karung -> Masukkan ke Magic Com -> Isi air dari Galon -> Tekan [E] Masak Nasi (8 dtk)!
                 if (runtime.riceStage === 0) {
                     if (runtime.prepTool !== "rice_cup") {
                         playSfx("error");
@@ -10119,7 +11157,7 @@
                         playSfx("error");
                         return toast("⚪ Beras habis! Beli di Toko Sembako Terdekat.", "bad");
                     }
-                    state.raw.beras -= 1;
+                    state.raw.beras -= 1; // 1,5 kg beras per 1x masak Magic Com (15 porsi)
                     runtime.prepTool = null;
                     runtime.riceStage = 1;
                     playSfx("pour");
@@ -10132,34 +11170,34 @@
                 if (runtime.riceStage === 1) {
                     if (runtime.prepTool !== "gallon_water" && runtime.prepTool !== "cold_water") {
                         playSfx("error");
-                        return toast(`💧 Magic Com sudah ada Beras! Ambil Air dari Galon Air (${getGallonPct()}%) lalu tuang ke Magic Com!`, "warn");
+                        return toast((state.raw?.galon || 0) >= 10
+                            ? `💧 Beras sudah di Magic Com! Ambil Air dari Galon Air (${getGallonPct()}%) lalu tuang ke sini!`
+                            : "⚠️ Galon Air 0%! Beli Galon Air Isi Ulang (Rp 6.000) di Toko Sembako Terdekat untuk menanak nasi!", "warn");
                     }
-                    if ((state.raw?.galon || 0) < 4) {
+                    if ((state.raw?.galon || 0) < 10) {
                         runtime.prepTool = null;
                         playSfx("error");
-                        return toast("⚠️ Air Galon habis! Beli Galon Air Isi Ulang (Rp 6.000) di Toko Sembako Terdekat!", "bad");
+                        return toast("⚠️ Galon Air 0%! Beli Galon Air baru (Rp 6.000) di Toko Sembako Terdekat!", "bad");
                     }
-                    state.raw.galon = Math.max(0, state.raw.galon - 4);
+                    state.raw.galon = Math.max(0, state.raw.galon - 10); // 2 Liter Air Galon
                     runtime.prepTool = null;
                     runtime.riceStage = 2;
                     playSfx("pour");
                     syncWarungPrepVisuals();
-                    toast("💧 Air masuk & beras dibilas! Sekarang tekan [E] pada Magic Com untuk menekan tombol COOK (8 detik)!");
+                    toast(`💧 2 Liter Air Galon diisi ke Magic Com (Sisa Galon: ${getGallonPct()}%)! Sekarang tekan [E] untuk Masak Nasi (8 detik)!`);
                     saveGame(); updateHud();
                     if (runtime.tutorialActive) syncTutorialProgress(false);
                     return;
                 }
-                if (runtime.riceStage === 2) {
-                    runtime.riceStage = 3;
-                    runtime.riceCooking = true;
-                    runtime.riceTimer = state.upgrades && state.upgrades.magic_com_pro ? 4.5 : 8.0;
-                    playSfx("pickup");
-                    syncWarungPrepVisuals();
-                    toast(`🔴 Tombol COOK ditekan! Menanak nasi di Magic Com (${runtime.riceTimer} detik) sampai lampu berpindah ke WARM...`);
-                    updateHud();
-                    if (runtime.tutorialActive) syncTutorialProgress(false);
-                    return;
-                }
+                // Stage 2 -> Tekan [E] Masak Nasi (8 detik)!
+                runtime.riceStage = 3;
+                runtime.riceCooking = true;
+                runtime.riceTimer = state.upgrades.magic_com_pro ? 5.0 : 8.0; // Modul 3: Progress bar 8 detik!
+                playSfx("pickup");
+                syncWarungPrepVisuals();
+                toast(`🔴 Magic Com dinyalakan! Menanak nasi (${runtime.riceTimer} detik) → otomatis Warm (${maxCap}/${maxCap} porsi)!`);
+                saveGame(); updateHud();
+                if (runtime.tutorialActive) syncTutorialProgress(false);
                 return;
             }
 
@@ -10346,7 +11384,6 @@
                 runtime.talenanFlashTimer = 4.5;
                 return toast("⚠️ Potong & racik bahan terlebih dahulu di Talenan Meja Racik!", "bad");
             }
-
             if (info.type === "staff_npc") {
                 playSfx("pickup");
                 return toast(info.title.includes("Sari")
@@ -10389,6 +11426,33 @@
                         });
                         runtime.rightPlate = [];
                         runtime.cleanPlatesOnRack = Math.min(6, runtime.cleanPlatesOnRack + 1);
+                    }
+                    // Jika sedang memegang Styrofoam Takeaway (atau pelanggan aktif Takeaway & stok Gelas Plastik ada) -> Kemas ke Gelas Plastik Bertutup (-1 Gelas Plastik)!
+                    if (runtime.holdingStyrofoam || (runtime.activeCustomer && runtime.activeCustomer.isTakeaway)) {
+                        if (runtime.holdingPlasticCup) {
+                            playSfx("error");
+                            return toast("🥤 Tangan kiri sudah memegang Gelas Plastik minuman! Satukan ke Kantong Plastik di Rak Kemasan [E].", "warn");
+                        }
+                        if ((state.raw?.gelas_plastik || 0) < 1) {
+                            playSfx("error");
+                            return toast("⚠️ Stok Gelas Plastik habis! Beli dulu di Toko Sembako.", "bad");
+                        }
+                        state.raw.gelas_plastik = Math.max(0, (state.raw.gelas_plastik || 0) - 1);
+                        runtime.drinkHasGlass = false;
+                        runtime.drinkBrewedType = null;
+                        runtime.drinkType = null;
+                        runtime.drinkHasSugar = false;
+                        runtime.drinkHasTea = false;
+                        runtime.drinkHasKopi = false;
+                        runtime.drinkStage = 0;
+                        runtime.cleanGlassesOnRack = Math.min(6, runtime.cleanGlassesOnRack + 1);
+                        syncDishRackVisuals();
+                        runtime.holdingPlasticCup = finishedDrink;
+                        playSfx("pickup");
+                        syncWarungPrepVisuals();
+                        toast(`🥤 ${ITEMS[finishedDrink].name} dikemas ke Gelas Plastik + Tutup & Sedotan (Sisa: ${state.raw.gelas_plastik})! Satukan ke Kantong Plastik di Rak Kemasan [E].`);
+                        saveGame(); updateHud();
+                        return;
                     }
                     if (runtime.leftHand) {
                         oj.packedItems.push(runtime.leftHand);
@@ -11279,77 +12343,149 @@
           </div>
           <button class="act-btn" style="padding:11px;font-size:13.5px" onclick="confirmNewGameModal()">▶ Buka Warung Hari ke-1 Sekarang!</button>`;
             } else if (mode === "load_game") {
-                head.textContent = "📁 Load Game & Daftar Akun Juragan";
-                const acc = loadAccounts();
-                const rows = Object.keys(acc).map(u => {
+                head.textContent = lang === "en" ? "📁 Load Game & Saved Accounts" : "📁 Load Game & Daftar Akun Juragan";
+                const acc = getAccounts();
+                const keys = Object.keys(acc);
+                const rows = keys.map(u => {
                     const sv = acc[u].save || defaultState();
                     const isCurr = u === currentUser;
+                    const safeU = u.replace(/'/g, "\\'");
                     return `
-            <div class="shop-card" style="${isCurr ? 'border-color:#fde047' : ''}">
+            <div class="shop-card" style="${isCurr ? 'border-color:#fde047;background:rgba(250,204,21,0.08)' : ''}">
               <div>
-                <strong>👤 ${u} ${isCurr ? '(Aktif)' : ''}</strong>
-                <small>Hari ${sv.day} • Saldo ${rp(sv.saldo)} • Level ${sv.level}</small>
+                <strong>👤 ${u} ${isCurr ? (lang === "en" ? '(Active)' : '(Aktif)') : ''}</strong>
+                <small>${lang === "en" ? "Day" : "Hari"} ${sv.day || 1} • ${rp(sv.saldo || 0)} • Lv.${sv.level || 1} • ⭐ ${(sv.reputasi || 5).toFixed(1)}</small>
               </div>
-              <button class="act-btn" onclick="switchAccountAndPlay('${u}')">Load &amp; Main</button>
+              <div style="display:flex;gap:6px;align-items:center">
+                <button class="act-btn" onclick="switchAccountAndPlay('${safeU}')">${lang === "en" ? "Load & Play" : "Load &amp; Main"}</button>
+                ${!isCurr && keys.length > 1 ? `<button class="act-btn" style="background:#7f1d1d;color:#fecaca" onclick="deleteAccountSave('${safeU}')">🗑️</button>` : ""}
+              </div>
             </div>`;
                 }).join("");
                 body.innerHTML = rows + `
           <div class="shop-card">
             <div style="width:100%">
-              <strong style="margin-bottom:8px">➕ Login / Buat Profil Akun Lain</strong>
-              <input type="text" id="inpSwitchUser" class="form-input" placeholder="Masukkan Username..." style="margin-bottom:8px" />
-              <input type="password" id="inpSwitchPass" class="form-input" placeholder="Kata Sandi (jika ada)..." style="margin-bottom:8px" />
-              <button class="act-btn" onclick="loginFromLoadModal()">Masuk Akun</button>
+              <strong style="margin-bottom:8px">${lang === "en" ? "➕ Login / Create Another Profile" : "➕ Login / Buat Profil Akun Lain"}</strong>
+              <input type="text" id="inpSwitchUser" class="form-input" placeholder="${lang === "en" ? "Enter Username..." : "Masukkan Username..."}" style="margin-bottom:8px" />
+              <input type="password" id="inpSwitchPass" class="form-input" placeholder="${lang === "en" ? "Password (optional)..." : "Kata Sandi (jika ada)..."}" style="margin-bottom:8px" />
+              <button class="act-btn" onclick="loginFromLoadModal()">${lang === "en" ? "Sign In / Create" : "Masuk Akun"}</button>
             </div>
           </div>`;
             } else if (mode === "settings") {
-                head.textContent = "⚙️ Pengaturan Permainan";
+                const sens = Number(runtime.camSensitivity || 1.0);
+                const sensLbl = sens < 0.85 ? (lang === "en" ? "Low (0.7x)" : "Rendah (0.7x)") : sens > 1.2 ? (lang === "en" ? "High (1.4x)" : "Tinggi (1.4x)") : (lang === "en" ? "Normal (1.0x)" : "Normal (1.0x)");
+                head.textContent = lang === "en" ? "⚙️ Game Settings" : "⚙️ Pengaturan Permainan";
                 body.innerHTML = `
           <div class="shop-card">
-            <div><strong>🔊 Efek Suara Interaksi</strong><small>Suara tuang es teh, gorengan, dan kasir</small></div>
-            <button class="act-btn" onclick="soundEnabled=!soundEnabled; openModal('settings');">${soundEnabled ? "Aktif (Klik Mute)" : "Mati (Klik Nyalakan)"}</button>
+            <div><strong>🔊 ${lang === "en" ? "Sound Effects" : "Efek Suara Interaksi"}</strong><small>${lang === "en" ? "Cooking, pouring drinks, & cash register SFX" : "Suara tuang es teh, gorengan, dan kasir"}</small></div>
+            <button class="act-btn" onclick="soundEnabled=!soundEnabled; openModal('settings');">${soundEnabled ? (lang === "en" ? "ON (Mute)" : "Aktif (Klik Mute)") : (lang === "en" ? "OFF (Unmute)" : "Mati (Klik Nyalakan)")}</button>
           </div>
           <div class="shop-card">
-            <div><strong>🌙 Suasana Mode Malam / Senja</strong><small>Nyalakan lampu bohlam hangat &amp; langit senja</small></div>
-            <button class="act-btn" onclick="toggleNightMode()">${runtime.forceNight ? "Aktif (Klik Matikan)" : "Mati (Klik Aktifkan)"}</button>
+            <div><strong>🌙 ${lang === "en" ? "Night / Evening Ambience" : "Suasana Mode Malam / Senja"}</strong><small>${lang === "en" ? "Warm hanging lamps & evening sky" : "Nyalakan lampu bohlam hangat &amp; langit senja"}</small></div>
+            <button class="act-btn" onclick="toggleNightMode()">${runtime.forceNight ? (lang === "en" ? "ON (Turn Off)" : "Aktif (Klik Matikan)") : (lang === "en" ? "OFF (Turn On)" : "Mati (Klik Aktifkan)")}</button>
           </div>
           <div class="shop-card">
-            <div><strong>🖥️ Mode Layar Penuh (Fullscreen)</strong><small>Mainkan Warung Simulator satu layar penuh</small></div>
-            <button class="act-btn" onclick="toggleFullScreen()">Toggle Fullscreen</button>
+            <div><strong>🎯 ${lang === "en" ? "Camera Sensitivity" : "Sensitivitas Kamera"}</strong><small>${lang === "en" ? "Adjust mouse, touch swipe, & gamepad look speed" : "Atur kecepatan putar kamera Mouse, HP &amp; Gamepad"}</small></div>
+            <button class="act-btn" onclick="cycleCameraSensitivity()">${sensLbl}</button>
+          </div>
+          <div class="shop-card">
+            <div><strong>📱 ${lang === "en" ? "Android / Touch Controls" : "Kontrol Layar Sentuh (Android / HP)"}</strong><small>${lang === "en" ? "Show 360° analog joystick & touch action buttons" : "Tampilkan Joystick Analog 360° &amp; tombol aksi di layar"}</small></div>
+            <button class="act-btn" onclick="toggleMobileTouchMode()">${isMobileTouchActive() ? (lang === "en" ? "ON (Turn Off)" : "Aktif (Klik Matikan)") : (lang === "en" ? "OFF (Turn On)" : "Mati (Klik Aktifkan)")}</button>
+          </div>
+          <div class="shop-card">
+            <div><strong>🖥️ ${lang === "en" ? "Fullscreen & Landscape Mode" : "Mode Layar Penuh &amp; Landscape"}</strong><small>${lang === "en" ? "Play full screen (auto-landscape on phones)" : "Mainkan satu layar penuh (otomatis landscape di HP)"}</small></div>
+            <button class="act-btn" onclick="enterAndroidFullscreen(false)">${document.fullscreenElement ? (lang === "en" ? "Exit Fullscreen" : "Keluar Layar Penuh") : (lang === "en" ? "Fullscreen" : "Layar Penuh")}</button>
+          </div>
+          <div class="shop-card">
+            <div><strong>🎓 ${lang === "en" ? "Replay Day-1 Tutorial" : "Ulangi Tutorial Hari Pertama"}</strong><small>${lang === "en" ? "Practice shopping, cooking, & serving from step 1" : "Latihan belanja, memasak, &amp; melayani dari awal"}</small></div>
+            <button class="act-btn" onclick="document.getElementById('modalOverlay').classList.add('hidden'); startGameplay(false, true);">${lang === "en" ? "Start Tutorial" : "Mulai Tutorial"}</button>
           </div>`;
+            } else if (mode === "mobile_mode") {
+                const mobOn = isMobileTouchActive();
+                const isFs = Boolean(document.fullscreenElement);
+                head.textContent = lang === "en" ? "📱 Android / Mobile & Fullscreen Mode" : "📱 Mode HP Android & Layar Penuh";
+                body.innerHTML = `
+          <div class="shop-card" style="border-color:${mobOn ? '#4ade80' : 'rgba(148,163,184,0.25)'};background:${mobOn ? 'rgba(34,197,94,0.10)' : 'rgba(255,255,255,0.03)'}">
+            <div>
+              <strong>🕹️ ${lang === "en" ? "Touch Controls (360° Joystick + Action Pad)" : "Kontrol Layar Sentuh (Joystick 360° + Tombol Aksi)"}</strong>
+              <small>${mobOn ? (lang === "en" ? "ACTIVE — Virtual joystick & touch buttons will appear in-game." : "AKTIF — Joystick kiri & tombol aksi kanan tampil saat bermain.") : (lang === "en" ? "OFF — Enable if playing on a phone/tablet or touchscreen." : "NONAKTIF — Aktifkan jika bermain di HP / tablet layar sentuh.")}</small>
+            </div>
+            <button class="act-btn" onclick="toggleMobileTouchMode(true)">${mobOn ? (lang === "en" ? "Turn OFF" : "Matikan") : (lang === "en" ? "Turn ON" : "Aktifkan")}</button>
+          </div>
+          <div class="shop-card">
+            <div>
+              <strong>⛶ ${lang === "en" ? "Fullscreen & Auto-Landscape" : "Layar Penuh & Putar Landscape"}</strong>
+              <small>${lang === "en" ? "Hide browser bars for a full mobile game experience." : "Sembunyikan bar browser agar layar HP luas & lega."}</small>
+            </div>
+            <button class="act-btn" onclick="enterAndroidFullscreen(false)">${isFs ? (lang === "en" ? "Exit Fullscreen" : "Keluar Fullscreen") : (lang === "en" ? "Enter Fullscreen" : "Masuk Layar Penuh")}</button>
+          </div>
+          <div class="shop-card">
+            <div>
+              <strong>📲 ${lang === "en" ? "Install as Android App (PWA)" : "Install ke Layar Utama HP (Seperti APK)"}</strong>
+              <small>${deferredPwaPrompt ? (lang === "en" ? "Ready to install on your Android home screen!" : "Siap di-install langsung ke Layar Utama HP Android!") : (lang === "en" ? "Open in Chrome Android → Menu (⋮) → Add to Home Screen." : "Di Chrome Android: klik ikon (⋮) di pojok kanan atas → pilih 'Tambahkan ke Layar Utama'.")}</small>
+            </div>
+            <button class="act-btn" onclick="enterAndroidFullscreen(true)">${deferredPwaPrompt ? "📲 Install" : (lang === "en" ? "Fullscreen Now" : "Buka Layar Penuh")}</button>
+          </div>
+          <button class="act-btn" style="padding:10px" onclick="document.getElementById('modalOverlay').classList.add('hidden'); startGameplay(false);">▶ ${lang === "en" ? "Play Now!" : "Langsung Main Sekarang!"}</button>`;
+            } else if (mode === "exit_confirm") {
+                saveGame();
+                head.textContent = lang === "en" ? "↪ Exit Warung Simulator" : "↪ Keluar dari Warung Simulator";
+                body.innerHTML = `
+          <div class="shop-card" style="border-color:#4ade80;background:rgba(34,197,94,0.10)">
+            <div>
+              <strong>💾 ${lang === "en" ? "Progress Saved Automatically!" : "Progres Tersimpan Otomatis!"}</strong>
+              <small>👤 ${currentUser} • ${lang === "en" ? "Day" : "Hari"} ${state.day} • Lv.${state.level} • ${lang === "en" ? "Balance" : "Saldo"} ${rp(state.saldo)} • ⭐ ${state.reputasi.toFixed(2)}</small>
+            </div>
+            <span style="color:#4ade80;font-weight:900;font-size:12px">✓ AMAN</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="act-btn" style="padding:10px" onclick="document.getElementById('modalOverlay').classList.add('hidden');">▶ ${lang === "en" ? "Back to Menu" : "Kembali ke Menu"}</button>
+            <button class="act-btn" style="padding:10px;background:#0284c7;color:#fff" onclick="openModal('load_game')">📁 ${lang === "en" ? "Switch Account" : "Ganti Akun"}</button>
+          </div>
+          <button class="act-btn" style="padding:10px;background:#b91c1c;color:#fff" onclick="confirmExitGame()">↪ ${lang === "en" ? "Save & Close Game" : "Simpan &amp; Keluar Game"}</button>`;
             } else if (mode === "prestasi") {
-                head.textContent = "🏆 Prestasi & Papan Peringkat Juragan";
+                const upCount = Object.values(state.upgrades || {}).filter(Boolean).length;
                 const ach = [
                     { t: "Juragan Pemula", d: "Membuka warung di Hari Pertama", ok: true },
-                    { t: "Koki Ayam Spesial", d: "Mencapai Level 2 & membuka Resep Ayam Goreng", ok: state.level >= 2 },
-                    { t: "Raja Kulakan Grosir", d: "Belanja langsung ke Agen Grosir Pak Haji di seberang jalan", ok: Boolean(state.missions.exploredGrosir) },
-                    { t: "Juragan Kaya Kampung", d: "Mengumpulkan Saldo di atas Rp 250.000", ok: state.saldo >= 250000 }
+                    { t: "Raja Kulakan Grosir", d: "Belanja langsung ke Toko Sembako Pak Haji", ok: Boolean(state.missions?.exploredGrosir || state.unpackedOnce) },
+                    { t: "Koki Warung Handal", d: "Mencapai Warung Level 5", ok: (state.level || 1) >= 5 },
+                    { t: "Juragan Takeaway", d: "Mencapai Level 10 & membuka layanan Takeaway", ok: (state.level || 1) >= 10 },
+                    { t: "Mitra Ojol Online", d: "Mencapai Level 25 & membuka Tablet Order Online", ok: (state.level || 1) >= 25 },
+                    { t: "Juragan Kaya Kampung", d: "Mengumpulkan Saldo di atas Rp 250.000", ok: (state.saldo || 0) >= 250000 },
+                    { t: "Bos Besar Warung", d: "Memiliki minimal 3 Upgrade Peralatan / Staf", ok: upCount >= 3 },
+                    { t: "Warung Bintang Lima", d: "Menjaga Reputasi Warung ≥ 4.80 ★", ok: (state.reputasi || 0) >= 4.8 }
                 ];
+                const doneAch = ach.filter(a => a.ok).length;
+                head.textContent = `🏆 ${lang === "en" ? "Achievements & Leaderboard" : "Prestasi & Papan Peringkat"} (${doneAch}/${ach.length})`;
                 const acc = getAccounts();
                 const lb = [
-                    { name: "Hj. Sulastri", saldo: 420000, level: 4 },
-                    { name: "Warteg Bahari", saldo: 275000, level: 3 },
-                    { name: "Kang Ujang", saldo: 185000, level: 2 }
+                    { name: "Hj. Sulastri", saldo: 420000, level: 12 },
+                    { name: "Warteg Bahari", saldo: 275000, level: 8 },
+                    { name: "Kang Ujang", saldo: 185000, level: 5 }
                 ];
                 Object.keys(acc).forEach(u => {
                     const sv = acc[u].save || defaultState();
-                    lb.push({ name: u + (u === currentUser ? " (Kamu)" : ""), saldo: sv.saldo, level: sv.level });
+                    lb.push({ name: u + (u === currentUser ? (lang === "en" ? " (You)" : " (Kamu)") : ""), saldo: sv.saldo || 0, level: sv.level || 1 });
                 });
                 lb.sort((a, b) => b.saldo - a.saldo);
                 body.innerHTML = ach.map(a => `
-          <div class="shop-card">
+          <div class="shop-card" style="${a.ok ? 'border-color:rgba(74,222,128,0.45);background:rgba(34,197,94,0.08)' : ''}">
             <div><strong>${a.ok ? "🏅" : "🔒"} ${a.t}</strong><small>${a.d}</small></div>
-            <span style="color:${a.ok ? '#4ade80' : '#94a3b8'};font-weight:700;font-size:12px">${a.ok ? "Tercapai" : "Belum"}</span>
+            <span style="color:${a.ok ? '#4ade80' : '#94a3b8'};font-weight:700;font-size:12px">${a.ok ? "✓ Tercapai" : "Belum"}</span>
           </div>
-        `).join("") + `<h4 style="color:#fde047;margin-top:8px">Peringkat Saldo Juragan Kampung</h4>` + lb.slice(0, 5).map((r, i) => `
+        `).join("") + `<h4 style="color:#fde047;margin-top:8px">🏆 ${lang === "en" ? "Village Balance Leaderboard" : "Peringkat Saldo Juragan Kampung"}</h4>` + lb.slice(0, 6).map((r, i) => `
           <div class="shop-card"><strong>#${i + 1} ${r.name} (Lv.${r.level})</strong><strong style="color:#4ade80">${rp(r.saldo)}</strong></div>
         `).join("");
             } else if (mode === "update_notes") {
-                head.textContent = "🌙 Update Terbaru v1.2.0 • Akhir Pekan";
+                head.textContent = "🌙 Update Terbaru v1.3.0 • Warung Nusantara HD";
                 body.innerHTML = `
-          <div class="shop-card"><div><strong>🍳 Wajan Penggorengan &amp; Orderan Ojol Online</strong><small>Masak gorengan dadakan langsung di wajan dapur belakang, dan layani pesanan aplikasi ke Bang Dedi (Ojol) di teras luar untuk bayaran dobel Rp 18.000!</small></div></div>
-          <div class="shop-card"><div><strong>🏪 Eksplorasi Kampung Low-Poly &amp; Efek Suara</strong><small>Jalan bebas ke Agen Grosir Pak Haji (Diskon 25%), efek highlight objek 3D, pelanggan berjalan pulang dengan dialog, dan suara interaksi aktif!</small></div></div>
-          <button class="act-btn" style="padding:10px" onclick="document.getElementById('modalOverlay').classList.add('hidden');">Siap Main!</button>`;
+          <div class="shop-card" style="border-color:#f59e0b;background:rgba(245,158,11,0.08)"><div><strong>🌙 Mode Malam Dinamis, Hujan &amp; 4 Resep Lauk Baru</strong><small>Nikmati siklus Pagi → Siang → Senja → Malam + Cuaca Hujan! Potong &amp; racik 4 lauk di Talenan (Ayam Goreng, Telur Dadar/Balado, Bakwan &amp; Tempe, Orek &amp; Sayur Tumis) dengan suhu hangat realistis di Etalase.</small></div></div>
+          <div class="shop-card" style="border-color:#38bdf8;background:rgba(56,189,248,0.08)"><div><strong>🛍️ Takeaway Level 10 &amp; 📱 Tablet Ojol Level 25</strong><small>Bungkus pesanan pakai Styrofoam, Gelas Plastik, &amp; Kantong Plastik mulai Lv.10, serta buka Tablet Order Online (GoFood/GrabFood) dengan Driver Ojol bermotor mulai Lv.25!</small></div></div>
+          <div class="shop-card" style="border-color:#4ade80;background:rgba(34,197,94,0.08)"><div><strong>📱 Versi Android / HP &amp; 🎮 Dukungan Gamepad</strong><small>Main lancar di resolusi HP (Portrait &amp; Landscape) dengan Joystick Analog 360° Multi-Touch, tombol aksi sentuh, Pintu Belakang belanja pagi, serta dukungan Gamepad!</small></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="act-btn" style="padding:10px;background:#312e81;color:#fde047" onclick="toggleNightMode(); openModal('update_notes');">🌙 ${runtime.forceNight ? "Matikan Mode Malam" : "Coba Mode Malam"}</button>
+            <button class="act-btn" style="padding:10px" onclick="document.getElementById('modalOverlay').classList.add('hidden');">▶ Siap Main!</button>
+          </div>`;
             } else {
                 const gTab = runtime.guideTab || "dasar";
                 head.textContent = "📖 Buku Panduan Juragan Warung [Tab]";
@@ -11625,23 +12761,23 @@
             }
             const sc = SHOP_CATALOG[key];
             if (!sc) return;
-            const price = getShopPrice(sc.cost);
-            if (getUsedBagSlots() + 1 > getMaxBagSlots()) {
+            const effCost = getShopPrice(sc.cost);
+            if (getUsedBagSlots() >= getMaxBagSlots()) {
                 playSfx("error");
-                return toast(`🎒 Tas belanja penuh (${getUsedBagSlots()}/${getMaxBagSlots()} slot)! Tata bahan ke Rak Penyimpanan dulu atau beli Motor Bebek!`, "warn");
+                return toast(`🎒 Tas belanja penuh (${getUsedBagSlots()}/${getMaxBagSlots()} slot)! Tata dulu di Rak Warung atau beli Motor Bebek (20 slot)!`, "warn");
             }
-            if (state.saldo < price) {
+            if (state.saldo < effCost) {
                 playSfx("error");
-                return toast(`Saldo tidak cukup untuk membeli ${sc.name} (${rp(price)})!`, "warn");
+                return toast("Saldo kas tidak cukup untuk membeli bahan ini!", "bad");
             }
-            if (!state.bag) state.bag = { beras: 0, galon: 0, gula: 0, teh: 0, kopi: 0, mie: 0, lauk: 0, es: 0, styrofoam: 0, gelas_plastik: 0, kantong_plastik: 0 };
-            state.saldo -= price;
-            runtime.expenseToday = (runtime.expenseToday || 0) + price;
+            if (!state.bag) state.bag = { beras: 0, galon: 0, gula: 0, teh: 0, kopi: 0, mie: 0, lauk: 0, es: 0 };
+            state.saldo -= effCost;
+            runtime.expenseToday = (runtime.expenseToday || 0) + effCost;
             state.expenseToday = runtime.expenseToday;
-            state.bag[key] = (state.bag[key] || 0) + (sc.addUnits || 1);
+            state.bag[key] = (state.bag[key] || 0) + sc.addUnits;
+            state.missions.exploredGrosir = 1;
             playSfx("cash");
-            saveGame(); updateHud();
-            openModal("grosir");
+            saveGame(); updateHud(); openModal("grosir");
             toast(`🛒 ${sc.icon} ${sc.name} dibeli! Kembali ke warung & tata di Rak Penyimpanan Bahan [E]!`);
             if (runtime.tutorialActive) syncTutorialProgress(false);
         };
@@ -11844,9 +12980,317 @@
                 ctx.fillStyle = "#334155"; ctx.font = "bold 10px Segoe UI"; ctx.textAlign = "center";
                 ctx.fillText("GULA", sb.x + 36, sb.y + 58);
                 // Kantong teh celup
+                ctx.fillStyle = "#d97706"; ctx.strokeStyle = "#92400e"; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.roundRect(sb.x + 76, sb.y + 34, 34, 42, 5); ctx.fill(); ctx.stroke();
+                ctx.strokeStyle = "#f8fafc"; ctx.beginPath(); ctx.moveTo(sb.x + 93, sb.y + 34); ctx.lineTo(sb.x + 93, sb.y + 16); ctx.stroke();
+                ctx.fillStyle = "#ef4444"; ctx.fillRect(sb.x + 87, sb.y + 10, 12, 10);
+
+                // Animasi gula & teh jatuh ke teko (step 1 busy)
+                if (c.stepIdx === 1 && c.busy) {
+                    ctx.fillStyle = "#ffffff";
+                    for (let g = 0; g < 10; g++) {
+                        const gy = 100 + ((p * 140 + g * 15) % 130);
+                        ctx.fillRect(236 + (g % 4) * 8, gy, 4, 4);
+                    }
+                }
+
+                // --- 3. TEKO KACA ES TEH DI TENGAH ---
+                const tx = 205, ty = 108, tw = 90, th = 148;
+                ctx.fillStyle = "rgba(240, 249, 255, 0.22)";
+                ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, [6, 6, 16, 16]); ctx.fill();
+
+                // Cairan teh di dalam teko
+                if (totalFill > 0.01) {
+                    const lh = th * totalFill;
+                    const ly = ty + th - lh;
+                    const tGrad = ctx.createLinearGradient(tx, ly, tx, ty + th);
+                    tGrad.addColorStop(0, c.stepIdx >= 3 ? "rgba(217,119,36,0.92)" : "rgba(146,64,14,0.95)");
+                    tGrad.addColorStop(1, "rgba(120,53,15,0.96)");
+                    ctx.fillStyle = tGrad;
+                    ctx.beginPath(); ctx.roundRect(tx + 4, ly, tw - 8, lh - 4, [2, 2, 12, 12]); ctx.fill();
+                }
+
+                // Gula & kantong teh di dalam teko
+                if (hasSugarTea) {
+                    ctx.fillStyle = "rgba(255,255,255,0.75)";
+                    ctx.fillRect(tx + 14, ty + th - 12, tw - 28, 6);
+                    ctx.fillStyle = "#b45309";
+                    ctx.beginPath(); ctx.roundRect(tx + 34, ty + th - 48, 22, 28, 4); ctx.fill();
+                    ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 1.5;
+                    ctx.beginPath(); ctx.moveTo(tx + 45, ty + th - 48); ctx.lineTo(tx + 62, ty - 4); ctx.stroke();
+                }
+
+                // Es batu mengapung di dalam teko
+                if (hasIce) {
+                    const iceTop = ty + th - th * Math.max(0.7, totalFill) + 4;
+                    [[12, 0], [36, 4], [56, -2], [24, 18], [48, 16]].forEach(([ix, iy], k) => {
+                        const bob = Math.sin(nowSec * 4 + k) * 2;
+                        ctx.fillStyle = "rgba(224, 242, 254, 0.85)"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5;
+                        ctx.beginPath(); ctx.roundRect(tx + ix, iceTop + iy + bob, 18, 16, 4); ctx.fill(); ctx.stroke();
+                    });
+                }
+
+                // Bingkai & gagang teko kaca
+                ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, [6, 6, 16, 16]); ctx.stroke();
+                ctx.beginPath(); ctx.arc(tx + tw, ty + 62, 22, -Math.PI * 0.45, Math.PI * 0.45); ctx.stroke();
+
+                // --- 4. TEKO AIR BIASA (KANAN ATAS) ---
+                const wb = boxes.cold_water;
+                ctx.save();
+                if (c.stepIdx === 3 && c.busy) {
+                    ctx.translate(310, 82);
+                    ctx.rotate(-0.55 * Math.sin(p * Math.PI));
+                } else {
+                    ctx.translate(wb.x + 62, wb.y + 52);
+                }
+                ctx.fillStyle = "#38bdf8"; ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(-28, -32, 56, 64, 10); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = "#ffffff"; ctx.font = "bold 10px Segoe UI"; ctx.textAlign = "center";
+                ctx.fillText("AIR BIASA", 0, 5);
+                ctx.restore();
+                if (c.stepIdx === 3 && c.busy) {
+                    ctx.strokeStyle = "rgba(125, 211, 252, 0.9)"; ctx.lineWidth = 7;
+                    ctx.beginPath(); ctx.moveTo(278, 86); ctx.lineTo(256, 232 - totalFill * 115); ctx.stroke();
+                }
+
+                // --- 5. MANGKOK ES BATU (KANAN BAWAH) ---
+                const ib = boxes.ice;
+                ctx.fillStyle = "#0ea5e9"; ctx.strokeStyle = "#bae6fd"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(ib.x + 62, ib.y + 62, 42, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+                [[36, 44], [54, 38], [72, 45], [46, 52], [64, 52]].forEach(([dx, dy]) => {
+                    ctx.fillStyle = "rgba(240, 249, 255, 0.9)";
+                    ctx.beginPath(); ctx.roundRect(ib.x + dx, ib.y + dy, 16, 14, 3); ctx.fill();
+                });
+                if (c.stepIdx === 4 && c.busy) {
+                    // Es batu melompat masuk ke teko!
+                    const ix = 390 - p * 140;
+                    const iy = 180 - Math.sin(p * Math.PI) * 110;
+                    ctx.fillStyle = "#e0f2fe";
+                    ctx.beginPath(); ctx.roundRect(ix, iy, 18, 16, 4); ctx.fill();
+                }
+            } else if (c.dishId === "kopi") {
+                const boiled = c.stepIdx >= 1 || (c.stepIdx === 0 && c.busy);
+                const hasPow = c.stepIdx >= 2 || (c.stepIdx === 1 && c.busy && p > 0.35);
+                const fill = c.stepIdx >= 3 ? 0.82 : (c.stepIdx === 2 && c.busy ? 0.82 * p : 0);
+
+                // Ceret & Kompor kiri
+                const kb = boxes.kettle;
+                ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.roundRect(kb.x + 8, kb.y + 98, 112, 26, 6); ctx.fill();
+                if (boiled) {
+                    for (let f = 0; f < 5; f++) {
+                        ctx.fillStyle = f % 2 === 0 ? "#38bdf8" : "#f59e0b";
+                        ctx.beginPath(); ctx.ellipse(kb.x + 30 + f * 17, kb.y + 92, 6, 8 + Math.sin(nowSec * 16 + f) * 3, 0, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+                ctx.save();
+                if (c.stepIdx === 2 && c.busy) { ctx.translate(205, 92); ctx.rotate(0.55 * Math.sin(p * Math.PI)); }
+                else { ctx.translate(kb.x + 64, kb.y + 66); }
+                ctx.fillStyle = "#cbd5e1"; ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(-34, -24, 68, 52, 16); ctx.fill(); ctx.stroke();
+                ctx.restore();
+                if (c.stepIdx === 2 && c.busy) {
+                    ctx.strokeStyle = "rgba(224,242,254,0.85)"; ctx.lineWidth = 6;
+                    ctx.beginPath(); ctx.moveTo(238, 96); ctx.lineTo(250, 224); ctx.stroke();
+                }
+
+                // Gelas Kopi Tengah
+                const tx = 208, ty = 136, tw = 84, th = 112;
+                ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, [6, 6, 20, 20]); ctx.fill(); ctx.stroke();
+                if (hasPow) { ctx.fillStyle = "#3b1f10"; ctx.fillRect(tx + 10, ty + th - 16, tw - 20, 10); }
+                if (fill > 0.01) {
+                    const lh = th * fill;
+                    ctx.fillStyle = "#29140a";
+                    ctx.beginPath(); ctx.roundRect(tx + 5, ty + th - lh, tw - 10, lh - 5, [2, 2, 16, 16]); ctx.fill();
+                }
+
+                // Toples Kopi & Gula Kanan
+                const jb = boxes.coffee_jar;
+                ctx.fillStyle = "#451a03"; ctx.strokeStyle = "#d97706"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(jb.x + 24, jb.y + 26, 80, 88, 12); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = "#fde047"; ctx.font = "bold 12px Segoe UI"; ctx.textAlign = "center";
+                ctx.fillText("KOPI & GULA", jb.x + 64, jb.y + 74);
+                if (c.stepIdx === 1 && c.busy) {
+                    ctx.fillStyle = "#451a03";
+                    for (let g = 0; g < 10; g++) ctx.fillRect(234 + (g % 4) * 8, 110 + ((p * 130 + g * 14) % 110), 5, 5);
+                }
+            } else {
+                // INDOMIE GORENG VISUAL WORKBENCH
+                const boiled = c.stepIdx >= 1 || (c.stepIdx === 0 && c.busy);
+                const hasBumbu = c.stepIdx >= 2 || (c.stepIdx === 1 && c.busy && p > 0.35);
+                const mieBoiling = c.stepIdx === 2 && c.busy;
+                const mieDone = c.stepIdx >= 4 || (c.stepIdx === 3 && c.busy && p > 0.35);
+
+                // Panci di Kompor Kiri
+                const pb = boxes.pot;
+                ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.roundRect(pb.x + 12, pb.y + 98, 114, 26, 6); ctx.fill();
+                if (boiled) {
+                    for (let f = 0; f < 5; f++) {
+                        ctx.fillStyle = "#38bdf8";
+                        ctx.beginPath(); ctx.ellipse(pb.x + 32 + f * 18, pb.y + 92, 6, 8 + Math.sin(nowSec * 16 + f) * 3, 0, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+                ctx.fillStyle = "#94a3b8"; ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(pb.x + 20, pb.y + 42, 98, 54, [4, 4, 14, 14]); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = mieBoiling || c.stepIdx === 3 ? "#facc15" : "#38bdf8";
+                ctx.fillRect(pb.x + 26, pb.y + 48, 86, 12);
+
+                // Mie Mentah Kiri Atas
+                const mb = boxes.raw_mie;
+                ctx.fillStyle = "#fef08a"; ctx.strokeStyle = "#ca8a04"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(mb.x + 16, mb.y + 20, 88, 56, 8); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = "#854d0e"; ctx.font = "bold 11px Segoe UI"; ctx.textAlign = "center";
+                ctx.fillText("MIE MENTAH", mb.x + 60, mb.y + 52);
+
+                // Piring & Bumbu Kanan
+                const pl = boxes.plate_bumbu;
+                ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.ellipse(pl.x + 73, pl.y + 84, 62, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                if (hasBumbu && !mieDone) {
+                    ctx.fillStyle = "#b45309";
+                    ctx.beginPath(); ctx.ellipse(pl.x + 62, pl.y + 82, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = "#dc2626";
+                    ctx.beginPath(); ctx.ellipse(pl.x + 86, pl.y + 86, 11, 6, 0, 0, Math.PI * 2); ctx.fill();
+                }
+                if (mieDone) {
+                    ctx.fillStyle = "#eab308";
+                    ctx.beginPath(); ctx.ellipse(pl.x + 73, pl.y + 80, 44, 22, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = "#ffffff";
+                    ctx.beginPath(); ctx.ellipse(pl.x + 78, pl.y + 72, 16, 10, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = "#f97316";
+                    ctx.beginPath(); ctx.arc(pl.x + 80, pl.y + 72, 6, 0, Math.PI * 2); ctx.fill();
+                }
             }
+
+            // Label kecil di bawah tiap objek
+            ctx.font = "bold 11px Segoe UI";
+            ctx.textAlign = "center";
+            Object.values(boxes).forEach(b => {
+                ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+                ctx.beginPath(); ctx.roundRect(b.x + 4, b.y + b.h - 20, b.w - 8, 18, 6); ctx.fill();
+                ctx.fillStyle = "#f8fafc";
+                ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h - 7);
+            });
+
             craftAnimRaf = requestAnimationFrame(drawCraftWorkbench);
         }
+
+        function renderCraftModal() {
+            const c = runtime.activeCraft;
+            if (!c) return;
+            const proc = CRAFT_PROCESSES[c.dishId];
+            const rec = RAW_RECIPES[c.dishId];
+            const it = ITEMS[c.dishId];
+            const ov = document.getElementById("modalOverlay");
+            const head = document.getElementById("modalHeading");
+            const body = document.getElementById("modalBody");
+            ov.classList.remove("hidden");
+            head.textContent = proc.title;
+
+            const curStep = proc.steps[c.stepIdx] || proc.steps[proc.steps.length - 1];
+            body.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cbd5e1;margin-bottom:6px">
+                    <span>👉 <b style="color:#fde047">${curStep.hint}</b></span>
+                    <span style="color:#4ade80;font-weight:800">${Math.min(c.stepIdx + 1, proc.steps.length)}/${proc.steps.length}</span>
+                </div>
+                <canvas id="craftCanvas" width="500" height="295" style="width:100%;height:auto;border-radius:12px;border:2px solid rgba(250,204,21,0.45);cursor:pointer;display:block"></canvas>
+                <div class="craft-prog-track"><div class="craft-prog-fill" id="craftProgFill" style="width:${c.busy ? "15%" : "0%"}"></div></div>
+                <div style="font-size:11.5px;color:#94a3b8;text-align:center">Klik langsung alat &amp; bahan yang berkedip emas di atas untuk memperagakan (+${rec.batchYield} ${it.name})</div>
+            `;
+
+            const canvas = document.getElementById("craftCanvas");
+            canvas.addEventListener("pointerdown", e => {
+                if (!runtime.activeCraft || runtime.activeCraft.busy) return;
+                const rect = canvas.getBoundingClientRect();
+                const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+                const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+                const boxes = getCraftHitboxes(runtime.activeCraft.dishId);
+                const expected = proc.steps[runtime.activeCraft.stepIdx].target;
+                const b = boxes[expected];
+                if (b && mx >= b.x - 10 && mx <= b.x + b.w + 10 && my >= b.y - 10 && my <= b.y + b.h + 10) {
+                    runCraftStep();
+                } else {
+                    playSfx("error");
+                    toast(`👉 ${proc.steps[runtime.activeCraft.stepIdx].hint}`, "warn");
+                }
+            });
+
+            if (craftAnimRaf) cancelAnimationFrame(craftAnimRaf);
+            craftAnimRaf = requestAnimationFrame(drawCraftWorkbench);
+        }
+
+        window.openCraftModal = function (dishId) {
+            const proc = CRAFT_PROCESSES[dishId];
+            const rec = RAW_RECIPES[dishId];
+            if (!proc || !rec) return;
+            if ((state.ingredients[dishId] || 0) <= 0) {
+                playSfx("error");
+                return toast(`Bahan ${rec.rawName} habis! Beli dulu di Toko Stok Bahan Pak Haji!`, "bad");
+            }
+            if (document.pointerLockElement) document.exitPointerLock();
+            runtime.keys = {};
+            runtime.activeCraft = { dishId, stepIdx: 0, busy: false, animProg: 0 };
+            renderCraftModal();
+        };
+
+        window.runCraftStep = function () {
+            const c = runtime.activeCraft;
+            if (!c || c.busy) return;
+            const proc = CRAFT_PROCESSES[c.dishId];
+            const st = proc.steps[c.stepIdx];
+            c.busy = true;
+            c.animProg = 0;
+            playSfx(st.sfx || "pickup");
+
+            const startT = performance.now();
+            const durMs = st.dur * 1000;
+            function tick() {
+                if (!runtime.activeCraft || runtime.activeCraft !== c) return;
+                const pct = Math.min(1, (performance.now() - startT) / durMs);
+                c.animProg = pct;
+                const bar = document.getElementById("craftProgFill");
+                if (bar) bar.style.width = Math.round(pct * 100) + "%";
+                if (pct < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    c.busy = false;
+                    c.animProg = 0;
+                    c.stepIdx++;
+                    if (c.stepIdx >= proc.steps.length) {
+                        const dishId = c.dishId;
+                        const rec = RAW_RECIPES[dishId];
+                        const it = ITEMS[dishId];
+                        state.ingredients[dishId] = Math.max(0, (state.ingredients[dishId] || 0) - 1);
+                        state.stock[dishId] = (state.stock[dishId] || 0) + rec.batchYield;
+                        state.missions.restocked += rec.batchYield;
+                        if (dishId === "esteh") runtime.prepBrewed = true;
+                        runtime.activeCraft = null;
+                        if (craftAnimRaf) { cancelAnimationFrame(craftAnimRaf); craftAnimRaf = null; }
+                        document.getElementById("modalOverlay").classList.add("hidden");
+                        playSfx("cash");
+                        syncWarungPrepVisuals();
+                        toast(`${it.icon} +${rec.batchYield} ${it.name} selesai dibuat & siap disajikan!`);
+
+                        if (runtime.tutorialActive && runtime.warungOpen && runtime.prepCooked && runtime.prepTahu && runtime.prepRice && runtime.prepBrewed && !runtime.activeCustomer) {
+                            spawnCustomer("pak_hendra");
+                            if (runtime.activeCustomer) {
+                                runtime.activeCustomer.order = ["gorengan", "esteh"];
+                                runtime.activeCustomer.isKasbon = false;
+                                runtime.activeCustomer.patience = runtime.activeCustomer.maxPatience;
+                            }
+                            toast("🚶 Pelanggan pertama (Pak Hendra) datang ke warungmu!");
+                        }
+                        checkMissionRewards(); saveGame(); updateHud();
+                        if (runtime.tutorialActive) syncTutorialProgress(false);
+                    } else {
+                        playSfx("pickup");
+                        renderCraftModal();
+                    }
+                }
+            }
+            requestAnimationFrame(tick);
+        };
 
         window.startCookDish = function (dishId) {
             const rec = RAW_RECIPES[dishId];
@@ -12055,6 +13499,14 @@
             if (typeof opBagGrp !== "undefined") opBagGrp.visible = false;
             if (typeof ojolVehicle !== "undefined") ojolVehicle.visible = false;
             runtime.warungOpen = false;
+            runtime.backDoorOpen = false;
+            frontShutterCollider.disabled = false;
+            backDoorCollider.disabled = false;
+            backDoorOpenLeafCollider.disabled = true;
+            if (typeof backDoorPivot !== "undefined") backDoorPivot.rotation.y = 0;
+            if (runtime.camPos.z < -0.95 || runtime.camPos.x > 3.45 || runtime.camPos.x < -3.45) {
+                runtime.camPos = { x: 0.5, y: 1.65, z: 1.95 };
+            }
             runtime.shutterAnim = 0;
             runtime.nightCloseWarned = false;
             if (runtime.activeCustomer) sendCustomerWalkingAway(true);
@@ -12304,14 +13756,22 @@
             }
 
             // LANGKAH 3 / 6: MEMASAK NASI (MAGIC COM), AIR PANAS (CERET), & LAUK (WAJAN)
-            if ((state.stock.nasi || 0) <= 0) {
+            const prePlacedItems = (runtime.placedPlate && runtime.placedPlate.items) || [];
+            const alreadyPlatedRice = runtime.rightPlate.includes("nasi_putih") || prePlacedItems.includes("nasi_putih");
+            const alreadyPlatedLauk = runtime.rightPlate.some(id => ITEMS[id]?.isLauk) || prePlacedItems.some(id => ITEMS[id]?.isLauk);
+            const alreadyUsedHotWater = runtime.leftHand === "esteh" || runtime.leftHand === "teh_manis" ||
+                runtime.placedDrink === "esteh" || runtime.placedDrink === "teh_manis" ||
+                runtime.drinkBrewedType === "esteh" || runtime.drinkBrewedType === "teh_manis" ||
+                runtime.prepTool === "hot_water";
+
+            if ((state.stock.nasi || 0) <= 0 && !alreadyPlatedRice) {
                 if (runtime.riceCooking) {
                     return {
                         step: 2, icon: "🔴",
                         badge: "🎓 TUTORIAL HARI 1 • LANGKAH 3 / 6 (MEMASAK)",
                         title: `Menanak Nasi di Magic Com (${Math.ceil(runtime.riceTimer)} dtk)...`,
                         desc: `Tunggu progress <b>8 detik</b> selesai hingga lampu berubah ke mode <b>Warm (${maxCap}/${maxCap} porsi)</b>.`,
-                        pos: new THREE.Vector3(-0.80, 1.48, 3.10),
+                        pos: new THREE.Vector3(-0.42, 1.42, 3.10),
                         label: "🔴 MENANAK NASI..."
                     };
                 }
@@ -12365,7 +13825,7 @@
                 };
             }
 
-            if (runtime.kettleQuota <= 0) {
+            if ((runtime.kettleQuota <= 0 || runtime.kettleHotTimer <= 0) && !alreadyUsedHotWater) {
                 if (runtime.kettleBoiling) {
                     return {
                         step: 2, icon: "🔥",
@@ -12374,6 +13834,16 @@
                         desc: "Tunggu <b>6 detik</b> hingga air mendidih dengan uap &amp; suara peluit (<b>5/5 gelas</b>, tahan panas 180 detik).",
                         pos: new THREE.Vector3(0.28, 1.54, 3.05),
                         label: "🔥 MEREBUS AIR..."
+                    };
+                }
+                if (runtime.kettleQuota > 0 && runtime.kettleHotTimer <= 0) {
+                    return {
+                        step: 2, icon: "🔥",
+                        badge: "🎓 TUTORIAL HARI 1 • TAHAP 3 / 6 (AIR CERET DINGIN)",
+                        title: "Panaskan Ulang Air di Ceret [E]",
+                        desc: "Air di Ceret sudah dingin! Tekan <b>[E]</b> pada <b>Ceret Air</b> untuk memanaskannya kembali (6 detik).",
+                        pos: new THREE.Vector3(0.28, 1.54, 3.05),
+                        label: "▼ PANASKAN CERET [E]"
                     };
                 }
                 if (runtime.kettleStage === 1) {
@@ -12406,7 +13876,7 @@
                 };
             }
 
-            if (!hasAnyLaukReady()) {
+            if (!hasAnyLaukReady() && !alreadyPlatedLauk) {
                 if (runtime.wokReady) {
                     return {
                         step: 2, icon: "🍗",
@@ -12473,60 +13943,42 @@
                     step: 3, icon: "🚪",
                     badge: "🎓 TUTORIAL HARI 1 • LANGKAH 4 / 6 (BUKA WARUNG)",
                     title: "Langkah 4: Balik Papan TUTUP menjadi BUKA!",
-                    desc: "Nasi (15/15), Air Panas (10/10), &amp; Etalase Lauk sudah siap! Arahkan ke <b>Papan Status Warung</b> lalu tekan <b>[E]</b> untuk membuka warung!",
+                    desc: "Nasi, Air Panas (5/5), &amp; Etalase Lauk sudah siap! Arahkan ke <b>Papan Status Warung</b> lalu tekan <b>[E]</b> untuk membuka warung!",
                     pos: new THREE.Vector3(2.05, 2.32, -0.35),
                     label: "▼ BUKA WARUNG [E]"
                 };
             }
 
             // LANGKAH 5 / 6: MERACIK PESANAN PERTAMA (NASI PUTIH + LAUK + ES TEH)
-            const tutOrder = runtime.activeCustomer ? runtime.activeCustomer.order : ["nasi_putih", pickFirstReadyLauk(), "esteh"];
-            const tutLaukId = tutOrder.find(id => ITEMS[id] && ITEMS[id].isLauk) || pickFirstReadyLauk();
-            const tutLaukName = ITEMS[tutLaukId] ? ITEMS[tutLaukId].name : "Lauk";
             const placedItems = (runtime.placedPlate && runtime.placedPlate.items) || [];
+            // Sinkronkan pesanan Pak Hendra dengan lauk yang sudah ditaruh pemain di piring (mencegah bug salah jenis lauk di tutorial!)
+            const platedAnyLauk = runtime.rightPlate.find(id => ITEMS[id]?.isLauk) || placedItems.find(id => ITEMS[id]?.isLauk) || null;
+            if (runtime.activeCustomer && platedAnyLauk && !runtime.activeCustomer.order.includes(platedAnyLauk)) {
+                runtime.activeCustomer.order = ["nasi_putih", platedAnyLauk, "esteh"];
+            }
+            const tutOrder = runtime.activeCustomer ? runtime.activeCustomer.order : ["nasi_putih", platedAnyLauk || pickFirstReadyLauk(), "esteh"];
+            const tutLaukId = tutOrder.find(id => ITEMS[id] && ITEMS[id].isLauk) || platedAnyLauk || pickFirstReadyLauk();
+            const tutLaukName = ITEMS[tutLaukId] ? ITEMS[tutLaukId].name : "Lauk";
             const placedHasFoodComplete = placedItems.includes("nasi_putih") && placedItems.includes(tutLaukId);
             const handHasFoodComplete = runtime.rightPlate.includes("nasi_putih") && runtime.rightPlate.includes(tutLaukId);
             const hasFoodComplete = handHasFoodComplete || placedHasFoodComplete;
-            const hasEsTeh = runtime.leftHand === "esteh";
+            const placedHasEsTeh = runtime.placedDrink === "esteh";
+            const handHasEsTeh = runtime.leftHand === "esteh";
+            const hasEsTeh = handHasEsTeh || placedHasEsTeh;
 
-            if (!hasFoodComplete) {
-                if (!runtime.holdingEmptyPlate && runtime.rightPlate.length === 0) {
-                    return {
-                        step: 4, icon: "🍽️",
-                        badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK PESANAN)",
-                        title: "Siapkan Makanan (1/3): Ambil Piring di Rak Piring",
-                        desc: `Pak Hendra memesan <b>Nasi Putih + ${tutLaukName} &amp; Es Teh</b>! Ambil piring bersih di <b>Rak Piring</b> dulu dengan <b>[E]</b>.`,
-                        pos: new THREE.Vector3(0.82, 1.56, 3.05),
-                        label: "▼ AMBIL PIRING [E]"
-                    };
-                }
-                if (!runtime.rightPlate.includes("nasi_putih")) {
-                    return {
-                        step: 4, icon: "🍚",
-                        badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK PESANAN)",
-                        title: "Siapkan Makanan (2/3): Ambil Nasi Putih di Magic Com",
-                        desc: "Arahkan ke <b>Magic Com</b> lalu tekan <b>[E]</b> untuk mengambil 1 porsi Nasi Putih hangat!",
-                        pos: new THREE.Vector3(-0.42, 1.42, 3.10),
-                        label: "▼ AMBIL NASI PUTIH [E]"
-                    };
-                }
-                return {
-                    step: 4, icon: ITEMS[tutLaukId]?.icon || "🍗",
-                    badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK PESANAN)",
-                    title: `Siapkan Makanan (3/3): Tambah ${tutLaukName} di Etalase`,
-                    desc: `Arahkan ke nampan <b>${tutLaukName}</b> di Etalase Lauk lalu tekan <b>[E]</b> untuk menambahkannya ke piring Nasi Putih!`,
-                    pos: new THREE.Vector3(-2.75, 1.55, 0.25),
-                    label: `▼ TAMBAH ${tutLaukName.toUpperCase()} [E]`
-                };
-            }
+            // Jika pemain sedang aktif meracik minuman (memegang gelas/teh/gula/ceret air panas/es atau gelas sudah di tatakan), prioritaskan panduan Es Teh dulu!
+            const activelyMakingDrink = !hasEsTeh && !runtime.holdingEmptyPlate && runtime.rightPlate.length === 0 && (
+                runtime.drinkHasGlass || Boolean(runtime.drinkBrewedType) || runtime.leftHand === "teh_manis" ||
+                ["empty_glass", "tea", "sugar", "hot_water", "ice"].includes(runtime.prepTool)
+            );
 
-            if (!hasEsTeh) {
+            const buildEsTehTutorialStep = () => {
                 if (handHasFoodComplete) {
                     return {
                         step: 4, icon: "🍽️",
                         badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (TARUH PIRING)",
                         title: "Taruh Piring Makanan di Meja Saji Dulu!",
-                        desc: "Agar tangan kananmu bebas meracik Es Teh, arahkan ke <b>Meja Saji (Nampan di Tengah Meja Kasir)</b> lalu tekan <b>[E]</b> untuk menaruh piring sementara!",
+                        desc: "Arahkan ke <b>Meja Saji</b> di tengah meja kasir lalu tekan <b>[E]</b> untuk menaruh piring sementara agar bisa meracik Es Teh.",
                         pos: new THREE.Vector3(-0.42, 1.28, 0.34),
                         label: "▼ TARUH PIRING DI MEJA [E]"
                     };
@@ -12535,9 +13987,9 @@
                     return {
                         step: 4, icon: "🧊",
                         badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                        title: "Tambahkan 1 Sekop Es Batu dari Kulkas Es!",
-                        desc: "Kamu memegang Teh Manis! Arahkan ke <b>Kulkas Es</b> di kanan belakang dapur lalu tekan <b>[E]</b> untuk menjadikannya Es Teh.",
-                        pos: new THREE.Vector3(2.92, 0.95, 3.05),
+                        title: "Tambahkan Es Batu dari Kulkas Es [E]",
+                        desc: "Kamu memegang Teh Manis! Tekan <b>[E]</b> di <b>Kulkas Es</b> (kanan belakang dapur) untuk menjadikannya Es Teh.",
+                        pos: new THREE.Vector3(3.00, 0.95, 3.05),
                         label: "▼ TAMBAH ES BATU [E]"
                     };
                 }
@@ -12545,8 +13997,8 @@
                     return {
                         step: 4, icon: "🧋",
                         badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                        title: "Ambil Gelas Es Teh dari Tatakan Minuman!",
-                        desc: "Es Teh sudah siap! Tekan <b>[E]</b> di <b>Tatakan Racik Minuman</b> untuk mengambilnya di tangan kiri.",
+                        title: "Ambil Gelas Es Teh dari Tatakan Minuman [E]",
+                        desc: "Es Teh sudah siap! Tekan <b>[E]</b> di <b>Tatakan Racik Minuman</b> untuk mengambilnya.",
                         pos: new THREE.Vector3(-1.20, 1.48, 0.44),
                         label: "▼ AMBIL ES TEH [E]"
                     };
@@ -12556,16 +14008,16 @@
                         return {
                             step: 4, icon: "🧊",
                             badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                            title: "Es Teh (4/4): Ambil 1 Sekop Es Batu di Kulkas Es",
-                            desc: "Teh Manis sudah teraduk! Ambil 1 sekop es di <b>Kulkas Es</b> (kanan belakang dapur) dengan <b>[E]</b>.",
-                            pos: new THREE.Vector3(2.92, 0.95, 3.05),
+                            title: "Es Teh (4/4): Ambil Es Batu di Kulkas Es [E]",
+                            desc: "Teh Manis sudah teraduk! Ambil es batu di <b>Kulkas Es</b> (kanan belakang dapur) dengan <b>[E]</b>.",
+                            pos: new THREE.Vector3(3.00, 0.95, 3.05),
                             label: "▼ AMBIL ES BATU [E]"
                         };
                     }
                     return {
                         step: 4, icon: "🧊",
                         badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                        title: "Es Teh (4/4): Masukkan Es Batu ke Gelas Teh!",
+                        title: "Es Teh (4/4): Masukkan Es Batu ke Gelas [E]",
                         desc: "Masukkan es batu ke gelas di <b>Tatakan Racik Minuman</b> dengan <b>[E]</b>!",
                         pos: new THREE.Vector3(-1.20, 1.48, 0.44),
                         label: "▼ MASUKKAN ES BATU [E]"
@@ -12576,8 +14028,8 @@
                         return {
                             step: 4, icon: "🥛",
                             badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                            title: "Es Teh (1/4): Ambil Gelas Bersih di Rak Gelas",
-                            desc: "Sekarang racik <b>Es Teh</b>! Ambil 1 gelas bersih di <b>Rak Gelas</b> (tingkat bawah rak piring) dengan <b>[E]</b>.",
+                            title: "Es Teh (1/4): Ambil Gelas Bersih di Rak Gelas [E]",
+                            desc: "Ambil 1 gelas bersih di <b>Rak Gelas</b> (tingkat bawah rak piring) dengan <b>[E]</b>.",
                             pos: new THREE.Vector3(1.06, 1.15, 3.05),
                             label: "▼ AMBIL GELAS [E]"
                         };
@@ -12585,7 +14037,7 @@
                     return {
                         step: 4, icon: "🥛",
                         badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                        title: "Es Teh (1/4): Taruh Gelas di Tatakan Minuman",
+                        title: "Es Teh (1/4): Taruh Gelas di Tatakan Minuman [E]",
                         desc: "Taruh gelas kosong di <b>Tatakan Racik Minuman</b> dengan <b>[E]</b>!",
                         pos: new THREE.Vector3(-1.20, 1.44, 0.44),
                         label: "▼ TARUH GELAS [E]"
@@ -12596,7 +14048,7 @@
                         return {
                             step: 4, icon: "🏷️",
                             badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                            title: "Es Teh (2/4): Ambil Kantong Teh di Rak Bahan",
+                            title: "Es Teh (2/4): Ambil Kantong Teh di Rak Bahan [E]",
                             desc: "Ambil <b>Kantong Teh Celup</b> di rak dinding kiri dengan <b>[E]</b>.",
                             pos: new THREE.Vector3(-3.40, 1.38, 1.66),
                             label: "▼ AMBIL KANTONG TEH [E]"
@@ -12605,7 +14057,7 @@
                     return {
                         step: 4, icon: "🏷️",
                         badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                        title: "Es Teh (2/4): Masukkan Kantong Teh ke Gelas",
+                        title: "Es Teh (2/4): Masukkan Kantong Teh ke Gelas [E]",
                         desc: "Masukkan Kantong Teh ke gelas di <b>Tatakan Racik Minuman</b> dengan <b>[E]</b>!",
                         pos: new THREE.Vector3(-1.20, 1.48, 0.44),
                         label: "▼ MASUKKAN TEH [E]"
@@ -12616,8 +14068,8 @@
                         return {
                             step: 4, icon: "🍬",
                             badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                            title: "Es Teh (2/4): Ambil Gula Pasir di Toples Gula",
-                            desc: "Ambil 20 gr gula di <b>Toples Gula</b> (rak dinding kiri) dengan <b>[E]</b>.",
+                            title: "Es Teh (2/4): Ambil Gula Pasir di Toples Gula [E]",
+                            desc: "Ambil gula di <b>Toples Gula</b> (rak dinding kiri) dengan <b>[E]</b>.",
                             pos: new THREE.Vector3(-3.40, 1.38, 1.24),
                             label: "▼ AMBIL GULA [E]"
                         };
@@ -12625,7 +14077,7 @@
                     return {
                         step: 4, icon: "🍬",
                         badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                        title: "Es Teh (2/4): Masukkan Gula ke Gelas",
+                        title: "Es Teh (2/4): Masukkan Gula ke Gelas [E]",
                         desc: "Masukkan gula ke gelas di <b>Tatakan Racik Minuman</b> dengan <b>[E]</b>!",
                         pos: new THREE.Vector3(-1.20, 1.48, 0.44),
                         label: "▼ MASUKKAN GULA [E]"
@@ -12635,8 +14087,8 @@
                     return {
                         step: 4, icon: "♨️",
                         badge: "🎓 TUTORIAL HARI 1 • TAHAP 5 / 6 (RACIK ES TEH)",
-                        title: "Es Teh (3/4): Ambil Air Panas 150 ml di Ceret",
-                        desc: "Ambil air panas dari <b>Ceret Air</b> (stok 5/5) dengan <b>[E]</b>!",
+                        title: "Es Teh (3/4): Ambil Air Panas di Ceret [E]",
+                        desc: "Ambil air panas dari <b>Ceret Air</b> di meja kompor dengan <b>[E]</b>!",
                         pos: new THREE.Vector3(0.28, 1.54, 3.05),
                         label: "▼ AMBIL AIR PANAS [E]"
                     };
@@ -12644,22 +14096,77 @@
                 return {
                     step: 4, icon: "♨️",
                     badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK ES TEH)",
-                    title: "Es Teh (3/4): Seduh Air Panas & Aduk (2 dtk)",
+                    title: "Es Teh (3/4): Seduh Air Panas ke Gelas [E]",
                     desc: "Tuang Air Panas ke gelas di <b>Tatakan Racik Minuman</b> dengan <b>[E]</b> (aduk otomatis 2 detik)!",
                     pos: new THREE.Vector3(-1.20, 1.48, 0.44),
                     label: "▼ SEDUH AIR PANAS [E]"
                 };
+            };
+
+            if (activelyMakingDrink) {
+                return buildEsTehTutorialStep();
             }
 
-            // Jika Es Teh sudah di tangan kiri dan Piring Makanan masih di Meja Saji -> Ambil kembali piringnya!
-            if (placedHasFoodComplete && !handHasFoodComplete) {
+            if (!hasFoodComplete) {
+                if (runtime.placedPlate && !runtime.holdingEmptyPlate && runtime.rightPlate.length === 0) {
+                    const placedHasRice = placedItems.includes("nasi_putih");
+                    return {
+                        step: 4, icon: "🍽️",
+                        badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (AMBIL PIRING)",
+                        title: placedHasRice ? "Ambil Piring Nasi dari Meja Saji [E]" : "Ambil Piring dari Meja Saji [E]",
+                        desc: placedHasRice
+                            ? `Ambil piring Nasi Putih di <b>Meja Saji [E]</b>, lalu tambah <b>${tutLaukName}</b> di Etalase.`
+                            : "Tekan <b>[E]</b> di <b>Meja Saji</b> untuk mengambil piringmu kembali.",
+                        pos: new THREE.Vector3(-0.42, 1.28, 0.34),
+                        label: "▼ AMBIL PIRING [E]"
+                    };
+                }
+                if (!runtime.holdingEmptyPlate && runtime.rightPlate.length === 0) {
+                    return {
+                        step: 4, icon: "🍽️",
+                        badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK PESANAN)",
+                        title: "Makanan (1/3): Ambil Piring Bersih [E]",
+                        desc: `Pesanan: <b>Nasi + ${tutLaukName} + Es Teh</b>. Ambil piring di <b>Rak Piring [E]</b>.`,
+                        pos: new THREE.Vector3(1.06, 1.56, 3.05),
+                        label: "▼ AMBIL PIRING [E]"
+                    };
+                }
+                if (!runtime.rightPlate.includes("nasi_putih")) {
+                    return {
+                        step: 4, icon: "🍚",
+                        badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK PESANAN)",
+                        title: "Makanan (2/3): Ambil Nasi Putih di Magic Com [E]",
+                        desc: "Arahkan ke <b>Magic Com</b> lalu tekan <b>[E]</b> untuk mengisi 1 porsi Nasi Putih hangat.",
+                        pos: new THREE.Vector3(-0.42, 1.42, 3.10),
+                        label: "▼ AMBIL NASI PUTIH [E]"
+                    };
+                }
+                const trayPos = (tutLaukId === "lauk_ayam" || tutLaukId === "lauk_orek")
+                    ? new THREE.Vector3(-3.03, 1.55, 0.14)
+                    : new THREE.Vector3(-2.33, 1.55, 0.14);
                 return {
-                    step: 4, icon: "🍚",
-                    badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (AMBIL PIRING)",
-                    title: `Ambil Kembali Nasi Putih + ${tutLaukName} dari Meja Saji!`,
-                    desc: "Es Teh sudah di tangan kiri! Sekarang tekan <b>[E]</b> di <b>Meja Saji</b> untuk mengambil kembali piring makanan di tangan kanan.",
+                    step: 4, icon: ITEMS[tutLaukId]?.icon || "🍗",
+                    badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (RACIK PESANAN)",
+                    title: `Makanan (3/3): Tambah ${tutLaukName} di Etalase [E]`,
+                    desc: `Tekan <b>[E]</b> pada nampan <b>${tutLaukName}</b> di Etalase Kaca untuk menaruh lauk ke piring.`,
+                    pos: trayPos,
+                    label: `▼ TAMBAH ${tutLaukName.toUpperCase()} [E]`
+                };
+            }
+
+            if (!hasEsTeh) {
+                return buildEsTehTutorialStep();
+            }
+
+            // Jika Es Teh atau Piring Makanan masih ditaruh di Meja Saji -> Ambil kembali agar siap disajikan!
+            if ((placedHasFoodComplete && !handHasFoodComplete) || (placedHasEsTeh && !handHasEsTeh)) {
+                return {
+                    step: 4, icon: "🍽️",
+                    badge: "🎓 TUTORIAL HARI 1 • LANGKAH 5 / 6 (AMBIL PESANAN)",
+                    title: "Ambil Pesanan dari Meja Saji [E]",
+                    desc: "Makanan &amp; Es Teh sudah siap! Tekan <b>[E]</b> di <b>Meja Saji</b> untuk membawanya ke pelanggan.",
                     pos: new THREE.Vector3(-0.42, 1.28, 0.34),
-                    label: "▼ AMBIL PIRING [E]"
+                    label: "▼ AMBIL DARI MEJA SAJI [E]"
                 };
             }
 
@@ -12704,14 +14211,17 @@
 
             // Saat warung dibuka di Langkah 4, segera datangkan pelanggan pertama Pak Hendra (Nasi Putih + Lauk + Es Teh)
             if (runtime.warungOpen && !runtime.activeCustomer) {
-                const firstLauk = pickFirstReadyLauk();
+                const preLauk = runtime.rightPlate.find(id => ITEMS[id]?.isLauk) ||
+                    ((runtime.placedPlate && runtime.placedPlate.items) || []).find(id => ITEMS[id]?.isLauk) ||
+                    pickFirstReadyLauk();
                 spawnCustomer("pak_hendra");
                 if (runtime.activeCustomer) {
-                    runtime.activeCustomer.order = ["nasi_putih", firstLauk, "esteh"];
+                    runtime.activeCustomer.order = ["nasi_putih", preLauk, "esteh"];
                     runtime.activeCustomer.isKasbon = false;
+                    runtime.activeCustomer.isTakeaway = false;
                     runtime.activeCustomer.patience = runtime.activeCustomer.maxPatience;
                 }
-                toast(`🚶 Pelanggan pertama (Pak Hendra) datang memesan Nasi Putih & ${ITEMS[firstLauk].name} & Es Teh!`);
+                toast(`🚶 Pelanggan pertama (Pak Hendra) datang memesan Nasi Putih & ${ITEMS[preLauk].name} & Es Teh!`);
             }
 
             const prevStep = runtime.tutorialStep;
@@ -13133,6 +14643,14 @@
             });
             runtime.customerQueue = [];
             runtime.warungOpen = false;
+            runtime.backDoorOpen = false;
+            frontShutterCollider.disabled = false;
+            backDoorCollider.disabled = false;
+            backDoorOpenLeafCollider.disabled = true;
+            if (typeof backDoorPivot !== "undefined") backDoorPivot.rotation.y = 0;
+            if (runtime.camPos.z < -0.95 || runtime.camPos.x > 3.45 || runtime.camPos.x < -3.45) {
+                runtime.camPos = { x: 0.5, y: 1.65, z: 1.95 };
+            }
             runtime.shutterAnim = 0;
             warungShutter.scale.y = 1.0;
             warungShutter.position.y = 1.55;
@@ -13170,6 +14688,7 @@
             runtime.tutorialActive = false;
             state.tutorialDone = true;
             runtime.warungOpen = true;
+            frontShutterCollider.disabled = true;
             runtime.leftHand = null;
             runtime.rightPlate = [];
             runtime.placedPlate = null;
@@ -13202,6 +14721,13 @@
                 runtime.kettleQuota = KETTLE_MAX_QUOTA;
                 runtime.kettleReady = true;
                 state.kettleQuota = KETTLE_MAX_QUOTA;
+                runtime.kettleHotTimer = KETTLE_HOT_DURATION;
+                state.kettleHotTimer = KETTLE_HOT_DURATION;
+                ["lauk_ayam", "lauk_telur", "lauk_orek", "gorengan"].forEach(k => {
+                    if (state.laukWarmth) state.laukWarmth[k] = 100;
+                    if (state.laukStale) state.laukStale[k] = false;
+                    if (state.laukAge) state.laukAge[k] = 0;
+                });
                 if (state.saldo >= 150000 && (runtime.expenseToday || 0) === 0) {
                     state.saldo = 5000;
                     runtime.expenseToday = 145000;
@@ -13235,7 +14761,7 @@
             document.getElementById("tutBeaconTag").classList.add("hidden");
             playSfx("clean");
             if (wasSkipped) {
-                toast("⏭ Tutorial dilewati! Bahan awal sudah ditata, Magic Com 15/15, Ceret 10/10 & Warung BUKA!");
+                toast(`⏭ Tutorial dilewati! Bahan awal sudah ditata, Magic Com ${getMaxRiceCapacity()}/${getMaxRiceCapacity()}, Ceret ${KETTLE_MAX_QUOTA}/${KETTLE_MAX_QUOTA} & Warung BUKA!`);
             }
         }
 
@@ -13311,6 +14837,11 @@
             runtime.combo = 0;
             runtime.tableDirty = false;
             runtime.warungOpen = Boolean(state.tutorialDone && state.minute >= 420 && state.minute < 1260 && (state.stock.nasi || 0) > 0);
+            runtime.backDoorOpen = false;
+            frontShutterCollider.disabled = runtime.warungOpen;
+            backDoorCollider.disabled = false;
+            backDoorOpenLeafCollider.disabled = true;
+            if (typeof backDoorPivot !== "undefined") backDoorPivot.rotation.y = 0;
             runtime.shutterAnim = runtime.warungOpen ? 1 : 0;
             warungShutter.scale.y = runtime.warungOpen ? 0.08 : 1.0;
             warungShutter.position.y = runtime.warungOpen ? 2.98 : 1.55;
@@ -13354,6 +14885,16 @@
             camera.rotation.set(runtime.pitch, runtime.yaw, 0, "YXZ");
             document.getElementById("mainMenuScreen").classList.add("hidden");
             document.getElementById("gameHud").classList.remove("hidden");
+            // Lipat otomatis panel Misi Warung di layar HP kecil agar pandangan dapur & tutorial lega
+            if (isMobileTouchActive() && (window.innerWidth < 860 || window.innerHeight < 520)) {
+                const mBody = document.getElementById("misiBodyWrap");
+                const mBtn = document.getElementById("btnToggleMisi");
+                if (mBody && !mBody.classList.contains("hidden")) {
+                    mBody.classList.add("hidden");
+                    if (mBtn) mBtn.textContent = "+";
+                }
+            }
+            updateViewportAdaptation();
             updateHud();
             if (showNewTutorial || resetFresh || !state.tutorialDone) {
                 openTutorial(true);
@@ -13375,17 +14916,86 @@
         document.getElementById("btnMenuSettings").addEventListener("click", () => openModal("settings"));
         document.getElementById("btnMenuPrestasi").addEventListener("click", () => openModal("prestasi"));
         document.getElementById("btnMenuUpdateInfo").addEventListener("click", () => openModal("update_notes"));
-        document.getElementById("btnMenuExit").addEventListener("click", () => { saveGame(); toast("Progres tersimpan otomatis! Sampai jumpa!"); });
+        document.getElementById("btnMenuExit").addEventListener("click", () => openModal("exit_confirm"));
+
+        window.deleteAccountSave = function (u) {
+            if (!u || u === currentUser) return;
+            const acc = getAccounts();
+            if (!acc[u]) return;
+            delete acc[u];
+            saveAccounts(acc);
+            playSfx("clean");
+            toast(`🗑️ Akun "${u}" telah dihapus.`);
+            openModal("load_game");
+        };
+
+        window.confirmExitGame = function () {
+            saveGame();
+            playSfx("clean");
+            const body = document.getElementById("modalBody");
+            const head = document.getElementById("modalHeading");
+            if (head) head.textContent = lang === "en" ? "👋 See You Again, Boss!" : "👋 Sampai Jumpa, Juragan!";
+            if (body) {
+                body.innerHTML = `
+          <div class="shop-card" style="flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px;border-color:#4ade80;background:rgba(34,197,94,0.10)">
+            <div style="font-size:34px">🏪✨</div>
+            <strong>${lang === "en" ? "All progress has been saved safely!" : "Semua progres warungmu sudah aman tersimpan!"}</strong>
+            <small>${lang === "en" ? "You can now close this browser tab, or click below to return to the Main Menu." : "Kamu bisa menutup tab browser ini sekarang, atau klik tombol di bawah untuk kembali bermain."}</small>
+            <button class="act-btn" style="margin-top:6px;padding:10px 18px" onclick="document.getElementById('modalOverlay').classList.add('hidden');">▶ ${lang === "en" ? "Back to Main Menu" : "Kembali ke Menu Utama"}</button>
+          </div>`;
+            }
+            try { window.close(); } catch (_) { }
+        };
+
+        window.cycleCameraSensitivity = function () {
+            const cur = Number(runtime.camSensitivity || 1.0);
+            runtime.camSensitivity = cur < 0.85 ? 1.0 : cur < 1.2 ? 1.4 : 0.7;
+            try { localStorage.setItem("warung_cam_sens", String(runtime.camSensitivity)); } catch (_) { }
+            playSfx("pickup");
+            openModal("settings");
+        };
+        try {
+            const savedSens = parseFloat(localStorage.getItem("warung_cam_sens"));
+            if (!isNaN(savedSens) && savedSens >= 0.5 && savedSens <= 2.0) runtime.camSensitivity = savedSens;
+            const savedLang = localStorage.getItem("warung_lang");
+            if (savedLang === "id" || savedLang === "en") lang = savedLang;
+        } catch (_) { }
+
+        function applyMenuLanguage() {
+            const isId = lang === "id";
+            const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+            setTxt("lblNew", isId ? "MULAI BARU" : "NEW GAME");
+            setTxt("lblContinue", isId ? "LANJUTKAN" : "CONTINUE");
+            setTxt("lblLoad", "LOAD GAME");
+            setTxt("lblSettings", isId ? "PENGATURAN" : "SETTINGS");
+            setTxt("lblPrestasi", isId ? "PRESTASI" : "ACHIEVEMENTS");
+            setTxt("lblExit", isId ? "KELUAR" : "EXIT");
+            setTxt("langBtnLabel", isId ? "PILIH BAHASA (ID)" : "LANGUAGE (EN)");
+            setTxt("lblUpdTitle", isId ? "UPDATE TERBARU:" : "LATEST UPDATE:");
+            setTxt("lblUpdDesc", isId ? "Mode Malam & Resep Baru!" : "Night Mode & New Recipes!");
+            const mobActive = typeof isMobileTouchActive === "function" && isMobileTouchActive();
+            setTxt("lblAndroidFs", deferredPwaPrompt
+                ? (isId ? "INSTALL APLIKASI ANDROID" : "INSTALL ANDROID APP")
+                : mobActive
+                    ? (isId ? "MODE HP: AKTIF" : "MOBILE MODE: ON")
+                    : (isId ? "MODE HP / LAYAR PENUH" : "MOBILE / FULLSCREEN"));
+            const fl = document.getElementById("langFlagBadge");
+            if (fl && fl.style) {
+                fl.style.background = isId
+                    ? "linear-gradient(180deg, #ef4444 50%, #ffffff 50%)"
+                    : "linear-gradient(135deg, #1d4ed8 0%, #1d4ed8 35%, #ffffff 35%, #ef4444 50%, #ffffff 65%, #1d4ed8 65%)";
+            }
+            const sub = document.getElementById("menuContinueSub");
+            if (sub) sub.textContent = `${isId ? "Hari" : "Day"} ${state.day} • ${rp(state.saldo)}`;
+        }
+
         document.getElementById("btnMenuLang").addEventListener("click", () => {
             lang = lang === "id" ? "en" : "id";
-            document.getElementById("lblNew").textContent = lang === "id" ? "MULAI BARU" : "NEW GAME";
-            document.getElementById("lblContinue").textContent = lang === "id" ? "LANJUTKAN" : "CONTINUE";
-            document.getElementById("lblLoad").textContent = "LOAD GAME";
-            document.getElementById("lblSettings").textContent = lang === "id" ? "PENGATURAN" : "SETTINGS";
-            document.getElementById("lblPrestasi").textContent = lang === "id" ? "PRESTASI" : "ACHIEVEMENTS";
-            document.getElementById("lblExit").textContent = lang === "id" ? "KELUAR" : "EXIT";
-            document.getElementById("langBtnLabel").textContent = lang === "id" ? "PILIH BAHASA" : "LANGUAGE: EN";
+            try { localStorage.setItem("warung_lang", lang); } catch (_) { }
+            playSfx("pickup");
+            applyMenuLanguage();
             refreshMenuViews();
+            toast(lang === "id" ? "🇮🇩 Bahasa diubah ke Bahasa Indonesia" : "🇬🇧 Language switched to English");
         });
 
         function returnToMainMenu() {
@@ -13427,9 +15037,188 @@
 
         const raycaster = new THREE.Raycaster();
         let isDragging = false, dragMoved = false, lastX = 0, lastY = 0, activePointerId = null;
+        let joyPointerId = null, joyCenterX = 0, joyCenterY = 0;
+        let deferredPwaPrompt = null;
+
+        // Deteksi otomatis perangkat Android / HP layar sentuh + opsi manual di Pengaturan
+        function detectNativeTouchDevice() {
+            const ua = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
+            if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)) return true;
+            if (typeof window.matchMedia === "function" && window.matchMedia("(hover: none) and (pointer: coarse)").matches) return true;
+            if (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0 && Math.min(window.innerWidth, window.innerHeight) <= 920) return true;
+            return false;
+        }
+
+        function isMobileTouchActive() {
+            if (typeof runtime.forceTouchMode === "boolean") return runtime.forceTouchMode;
+            return detectNativeTouchDevice();
+        }
+
+        window.toggleMobileTouchMode = function (fromMobileModal = false) {
+            runtime.forceTouchMode = !isMobileTouchActive();
+            updateViewportAdaptation();
+            if (typeof applyMenuLanguage === "function") applyMenuLanguage();
+            toast(runtime.forceTouchMode ? "📱 Kontrol Layar Sentuh Android Diaktifkan!" : "🖱️ Mode Kontrol Desktop Aktif");
+            if (!document.getElementById("modalOverlay").classList.contains("hidden")) {
+                openModal(fromMobileModal ? "mobile_mode" : "settings");
+            }
+        };
+
+        window.enterAndroidFullscreen = function (tryInstall = false) {
+            if (tryInstall && deferredPwaPrompt) {
+                deferredPwaPrompt.prompt();
+                deferredPwaPrompt.userChoice.then(() => { deferredPwaPrompt = null; }).catch(() => { });
+                return;
+            }
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().then(() => {
+                    if (screen.orientation && screen.orientation.lock && detectNativeTouchDevice()) {
+                        screen.orientation.lock("landscape").catch(() => { });
+                    }
+                }).catch(() => { });
+            } else if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => { });
+            }
+        };
+
+        if (typeof window.addEventListener === "function") {
+            window.addEventListener("beforeinstallprompt", e => {
+                e.preventDefault();
+                deferredPwaPrompt = e;
+                const lbl = document.getElementById("lblAndroidFs");
+                if (lbl) lbl.textContent = "INSTALL APLIKASI ANDROID";
+            });
+        }
+        if (typeof navigator !== "undefined" && "serviceWorker" in navigator && typeof location !== "undefined" && /^https?:/i.test(location.protocol)) {
+            navigator.serviceWorker.register("sw.js").catch(() => { });
+        }
+
+        const btnMenuAndroidFs = document.getElementById("btnMenuAndroidFs");
+        if (btnMenuAndroidFs) btnMenuAndroidFs.addEventListener("click", () => openModal("mobile_mode"));
+        const btnMobFullscreen = document.getElementById("btnMobFullscreen");
+        if (btnMobFullscreen) btnMobFullscreen.addEventListener("click", () => window.enterAndroidFullscreen(false));
+
+        function updateViewportAdaptation() {
+            const vw = Math.max(1, window.innerWidth);
+            const vh = Math.max(1, window.innerHeight);
+            const aspect = vw / vh;
+            const mobileOn = isMobileTouchActive();
+            if (document.body && document.body.classList) {
+                document.body.classList.toggle("mobile-mode", mobileOn);
+            }
+            // FOV adaptif: lebarkan sudut pandang otomatis saat HP posisi Portrait agar meja dapur & pelanggan tidak sempit
+            camera.fov = aspect < 0.65 ? 78 : aspect < 0.95 ? 70 : aspect < 1.35 ? 63 : 60;
+            camera.aspect = aspect;
+            camera.updateProjectionMatrix();
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileOn ? 1.0 : 1.15));
+            renderer.setSize(vw, vh);
+            resizeHands();
+        }
+
+        function triggerDiscardOrRejectAction() {
+            if (isNearAnyTrashBin() && discardHeldToTrash()) return;
+            if (runtime.activeCustomer && runtime.activeCustomer.isKasbon) {
+                toast(`${runtime.activeCustomer.name}: "Oke Juragan, besok saya bawa tunai ya!"`, "warn");
+                sendCustomerWalkingAway(false);
+                runtime.spawnTimer = getNextSpawnDelay();
+                return;
+            }
+            if (runtime.prepTool === "stale_rice" || runtime.prepTool === "stale_lauk" || runtime.rightPlate.length > 0 || runtime.leftHand || runtime.holdingTakeawayWrap || runtime.holdingOnlineBag || runtime.heldPrepDrink) {
+                playSfx("error");
+                toast("🗑️ Dekati Tempat Sampah (pojok kanan dapur / luar) lalu tekan tombol Buang!", "warn");
+            } else {
+                toast("🗑️ Tidak ada barang di tangan untuk dibuang.");
+            }
+        }
+
+        // Multi-Touch Joystick Analog 360 Derajat (Jempol Kiri) — Independen dari Geser Kamera!
+        const mobJoyZone = document.getElementById("mobJoyZone");
+        const mobJoyKnob = document.getElementById("mobJoyKnob");
+        function updateJoystickFromPoint(clientX, clientY) {
+            const maxR = Math.max(28, (mobJoyZone ? mobJoyZone.clientWidth : 110) * 0.36);
+            const dx = clientX - joyCenterX;
+            const dy = clientY - joyCenterY;
+            const dist = Math.hypot(dx, dy);
+            const clamped = Math.min(dist, maxR);
+            const ang = Math.atan2(dy, dx);
+            const kx = dist > 0 ? Math.cos(ang) * clamped : 0;
+            const ky = dist > 0 ? Math.sin(ang) * clamped : 0;
+            runtime.joyX = kx / maxR;
+            runtime.joyY = ky / maxR;
+            if (mobJoyKnob && mobJoyKnob.style) {
+                mobJoyKnob.style.transform = `translate(${kx.toFixed(1)}px, ${ky.toFixed(1)}px)`;
+            }
+        }
+        function resetJoystick() {
+            joyPointerId = null;
+            runtime.joyX = 0;
+            runtime.joyY = 0;
+            if (mobJoyKnob && mobJoyKnob.style) mobJoyKnob.style.transform = "translate(0px, 0px)";
+        }
+        if (mobJoyZone) {
+            mobJoyZone.addEventListener("pointerdown", e => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (joyPointerId !== null) return;
+                joyPointerId = e.pointerId;
+                const rect = mobJoyZone.getBoundingClientRect ? mobJoyZone.getBoundingClientRect() : { left: 20, top: window.innerHeight - 130, width: 110, height: 110 };
+                joyCenterX = rect.left + rect.width * 0.5;
+                joyCenterY = rect.top + rect.height * 0.5;
+                if (mobJoyZone.setPointerCapture) {
+                    try { mobJoyZone.setPointerCapture(e.pointerId); } catch (_) { }
+                }
+                updateJoystickFromPoint(e.clientX, e.clientY);
+            });
+            mobJoyZone.addEventListener("pointermove", e => {
+                if (e.pointerId !== joyPointerId) return;
+                e.preventDefault();
+                updateJoystickFromPoint(e.clientX, e.clientY);
+            });
+            const endJoy = e => { if (e.pointerId === joyPointerId) resetJoystick(); };
+            mobJoyZone.addEventListener("pointerup", endJoy);
+            mobJoyZone.addEventListener("pointercancel", endJoy);
+        }
+
+        // Cluster Tombol Aksi Layar Sentuh (Jempol Kanan)
+        const btnMobInteract = document.getElementById("btnMobInteract");
+        const btnMobDiscard = document.getElementById("btnMobDiscard");
+        const btnMobClear = document.getElementById("btnMobClear");
+        const btnMobSprint = document.getElementById("btnMobSprint");
+        if (btnMobInteract) {
+            btnMobInteract.addEventListener("pointerdown", e => {
+                e.preventDefault(); e.stopPropagation();
+                if (runtime.aimedTarget) {
+                    executeInteraction(runtime.aimedTarget);
+                } else if (runtime.activeCustomer && camera.position.distanceTo(runtime.activeCustomer.mesh.position) < 3.4) {
+                    executeInteraction(runtime.activeCustomer.hit.userData.interact);
+                } else {
+                    toast("👆 Arahkan titik tengah ke objek dapur / pelanggan lalu tekan Aksi!");
+                }
+            });
+        }
+        if (btnMobDiscard) {
+            btnMobDiscard.addEventListener("pointerdown", e => {
+                e.preventDefault(); e.stopPropagation();
+                triggerDiscardOrRejectAction();
+            });
+        }
+        if (btnMobClear) {
+            btnMobClear.addEventListener("pointerdown", e => {
+                e.preventDefault(); e.stopPropagation();
+                clearHandsToStock();
+            });
+        }
+        if (btnMobSprint) {
+            btnMobSprint.addEventListener("pointerdown", e => {
+                e.preventDefault(); e.stopPropagation();
+                runtime.mobileSprint = !runtime.mobileSprint;
+                btnMobSprint.classList.toggle("active-sprint", Boolean(runtime.mobileSprint));
+            });
+        }
 
         canvas3d.addEventListener("pointerdown", e => {
             if (runtime.inMenu) return;
+            if (e.pointerId === joyPointerId) return;
             if (document.pointerLockElement === canvas3d) {
                 if (runtime.aimedTarget) executeInteraction(runtime.aimedTarget);
                 return;
@@ -13441,6 +15230,7 @@
 
         window.addEventListener("pointermove", e => {
             if (runtime.inMenu) return;
+            if (e.pointerId === joyPointerId) return;
             if (document.pointerLockElement === canvas3d) {
                 if (pointerLockGrace > 0) { pointerLockGrace--; return; }
                 const mx = e.movementX || 0;
@@ -13458,9 +15248,10 @@
             if (Math.abs(rawDx) > 180 || Math.abs(rawDy) > 180) return;
             const dx = Math.max(-65, Math.min(65, rawDx));
             const dy = Math.max(-65, Math.min(65, rawDy));
-            if (Math.abs(dx) + Math.abs(dy) > 4) dragMoved = true;
-            runtime.yaw -= dx * 0.0040;
-            runtime.pitch = Math.max(-0.65, Math.min(0.55, runtime.pitch - dy * 0.0033));
+            if (Math.abs(dx) + Math.abs(dy) > 6) dragMoved = true;
+            const sens = (isMobileTouchActive() ? 0.0052 : 0.0040) * (runtime.camSensitivity || 1.0);
+            runtime.yaw -= dx * sens;
+            runtime.pitch = Math.max(-0.65, Math.min(0.55, runtime.pitch - dy * (sens * 0.82)));
         });
 
         function isObjectVisibleInHierarchy(obj) {
@@ -13484,8 +15275,11 @@
             activePointerId = null;
         });
 
-        window.addEventListener("pointercancel", () => { isDragging = false; activePointerId = null; });
-        window.addEventListener("blur", () => { isDragging = false; activePointerId = null; runtime.keys = {}; });
+        window.addEventListener("pointercancel", e => {
+            if (e && e.pointerId === joyPointerId) resetJoystick();
+            if (!e || e.pointerId === activePointerId) { isDragging = false; activePointerId = null; }
+        });
+        window.addEventListener("blur", () => { isDragging = false; activePointerId = null; resetJoystick(); runtime.keys = {}; });
 
         window.addEventListener("keydown", e => {
             if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
@@ -13522,17 +15316,7 @@
             if (k >= "1" && k <= "6") selectSlot(Number(k));
             if (k === "e" && runtime.aimedTarget) executeInteraction(runtime.aimedTarget);
             if (k === "r") {
-                if (isNearAnyTrashBin() && discardHeldToTrash()) return;
-                if (runtime.activeCustomer && runtime.activeCustomer.isKasbon) {
-                    toast(`${runtime.activeCustomer.name}: "Oke Juragan, besok saya bawa tunai ya!"`, "warn");
-                    sendCustomerWalkingAway(false);
-                    runtime.spawnTimer = getNextSpawnDelay();
-                    return;
-                }
-                if (runtime.prepTool === "stale_rice" || runtime.prepTool === "stale_lauk" || runtime.rightPlate.length > 0 || runtime.leftHand || runtime.holdingTakeawayWrap || runtime.holdingOnlineBag || runtime.heldPrepDrink) {
-                    playSfx("error");
-                    toast("🗑️ Arahkan crosshair atau dekati Tempat Sampah (pojok kanan dapur / luar) lalu tekan [R] untuk membuang!", "warn");
-                }
+                triggerDiscardOrRejectAction();
             }
             if (k === "x") clearHandsToStock();
         });
@@ -13570,15 +15354,15 @@
             runtime.activeCraft = null;
         });
 
-        window.addEventListener("resize", () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            resizeHands();
-        });
+        window.addEventListener("resize", updateViewportAdaptation);
+        window.addEventListener("orientationchange", () => setTimeout(updateViewportAdaptation, 120));
+        updateViewportAdaptation();
 
         function canMoveTo(nx, nz) {
             if (nx < -24 || nx > 24 || nz < -21 || nz > 3.35) return false;
+            frontShutterCollider.disabled = Boolean(runtime.warungOpen);
+            backDoorCollider.disabled = Boolean(runtime.backDoorOpen);
+            backDoorOpenLeafCollider.disabled = !runtime.backDoorOpen;
             const r = 0.28;
             for (let i = 0; i < colliders.length; i++) {
                 const c = colliders[i];
@@ -13601,6 +15385,55 @@
         let tvAnimTimer = 0;
         let atmosTimer = 0;
         let lastLoopErrTime = 0;
+        const gpPrevBtns = {};
+
+        function pollGamepad(dt) {
+            if (typeof navigator === "undefined" || typeof navigator.getGamepads !== "function") return;
+            const pads = navigator.getGamepads();
+            let gp = null;
+            for (let i = 0; i < pads.length; i++) { if (pads[i] && pads[i].connected) { gp = pads[i]; break; } }
+            const statusEl = document.getElementById("menuInputStatus");
+            if (statusEl) {
+                const connected = Boolean(gp);
+                if (runtime._gpConnected !== connected) {
+                    runtime._gpConnected = connected;
+                    statusEl.textContent = connected
+                        ? "🎮 Gamepad Terhubung! • 🖱️ [Mouse / Keyboard] • 📱 [Android Touch]"
+                        : "🖱️ [Mouse / Keyboard] • 📱 [Android Touch] • 🎮 [Gamepad Supported]";
+                }
+            }
+            if (!gp || runtime.inMenu) return;
+            const ov = document.getElementById("modalOverlay");
+            if (ov && !ov.classList.contains("hidden")) return;
+
+            const dz = v => Math.abs(v) > 0.16 ? v : 0;
+            const lx = dz(gp.axes[0] || 0);
+            const ly = dz(gp.axes[1] || 0);
+            const rx = dz(gp.axes[2] || 0);
+            const ry = dz(gp.axes[3] || 0);
+            runtime.gpMoveX = lx + (gp.buttons[15]?.pressed ? 1 : 0) - (gp.buttons[14]?.pressed ? 1 : 0);
+            runtime.gpMoveY = ly + (gp.buttons[13]?.pressed ? 1 : 0) - (gp.buttons[12]?.pressed ? 1 : 0);
+            runtime.gpSprint = Boolean(gp.buttons[4]?.pressed || gp.buttons[10]?.pressed);
+            if (rx || ry) {
+                const gSens = 2.4 * (runtime.camSensitivity || 1.0);
+                runtime.yaw -= rx * gSens * dt;
+                runtime.pitch = Math.max(-0.65, Math.min(0.55, runtime.pitch - ry * (gSens * 0.78) * dt));
+            }
+            const edge = (idx, fn) => {
+                const p = Boolean(gp.buttons[idx]?.pressed);
+                if (p && !gpPrevBtns[idx]) fn();
+                gpPrevBtns[idx] = p;
+            };
+            edge(0, () => {
+                if (runtime.aimedTarget) executeInteraction(runtime.aimedTarget);
+                else if (runtime.activeCustomer && camera.position.distanceTo(runtime.activeCustomer.mesh.position) < 3.4) {
+                    executeInteraction(runtime.activeCustomer.hit.userData.interact);
+                }
+            });
+            edge(1, () => clearHandsToStock());
+            edge(2, () => triggerDiscardOrRejectAction());
+            edge(9, () => returnToMainMenu());
+        }
 
         function animate(now) {
             requestAnimationFrame(animate);
@@ -13868,7 +15701,7 @@
                         p.mesh.visible = runtime.wokCooking;
                         if (runtime.wokCooking) {
                             p.phase = (p.phase + dt * 0.72) % 1;
-                            p.mesh.position.set(-1.56 + Math.sin(now * 0.004 + p.phase * 6) * 0.08, 1.20 + p.phase * 0.78, 3.08);
+                            p.mesh.position.set(-2.04 + Math.sin(now * 0.004 + p.phase * 6) * 0.08, 1.20 + p.phase * 0.78, 3.08);
                             p.mesh.scale.setScalar(0.6 + p.phase * 1.35);
                             p.mesh.material.opacity = (1 - p.phase) * 0.45;
                         }
@@ -13917,12 +15750,16 @@
                 if (runtime.turnLeft) runtime.yaw += dt * 1.9;
                 if (runtime.turnRight) runtime.yaw -= dt * 1.9;
 
-                // Gerak & Sprint (Sepatu Lari Juragan +30% & Motor Bebek +20% saat di luar warung!)
-                const isSprinting = runtime.keys["shift"] && state.energy > 5;
+                pollGamepad(dt);
+                // Gerak & Sprint (Keyboard WASD + Analog Joystick 360 Android + Gamepad + Sepatu Lari +30% & Motor Bebek +20%)
+                const joyX = (runtime.joyX || 0) + (runtime.gpMoveX || 0), joyY = (runtime.joyY || 0) + (runtime.gpMoveY || 0);
+                const joyMag = Math.min(1, Math.hypot(joyX, joyY));
+                const isSprinting = (runtime.keys["shift"] || runtime.mobileSprint || runtime.gpSprint || joyMag > 0.94) && state.energy > 5;
                 const insideWarungNow = runtime.camPos.x > -3.9 && runtime.camPos.x < 3.9 && runtime.camPos.z > -1.3 && runtime.camPos.z < 3.6;
                 const outsideBonus = (!insideWarungNow && state.upgrades && state.upgrades.motor_bebek) ? 1.20 : 1.0;
                 const baseSpd = (state.upgrades.sepatu ? 3.9 : 3.0) * outsideBonus;
-                const speed = baseSpd * (isSprinting ? 1.55 : 1.0) * dt;
+                const analogScale = (joyMag > 0.08 && !runtime.keys["w"] && !runtime.keys["s"] && !runtime.keys["a"] && !runtime.keys["d"]) ? Math.max(0.35, joyMag) : 1.0;
+                const speed = baseSpd * analogScale * (isSprinting ? 1.55 : 1.0) * dt;
 
                 let moveX = 0, moveZ = 0;
                 const fx = -Math.sin(runtime.yaw), fz = -Math.cos(runtime.yaw);
@@ -13931,6 +15768,10 @@
                 if (runtime.keys["s"] || runtime.keys["arrowdown"]) { moveX -= fx; moveZ -= fz; }
                 if (runtime.keys["a"] || runtime.keys["arrowleft"]) { moveX -= rx; moveZ -= rz; }
                 if (runtime.keys["d"] || runtime.keys["arrowright"]) { moveX += rx; moveZ += rz; }
+                if (joyMag > 0.08) {
+                    moveX += fx * (-joyY) + rx * joyX;
+                    moveZ += fz * (-joyY) + rz * joyX;
+                }
 
                 const moving = (moveX !== 0 || moveZ !== 0) && !runtime.busyAction;
                 if (moving) {
@@ -14692,17 +16533,26 @@
                                     const reqLauks = ord.filter(id => ITEMS[id] && ITEMS[id].isLauk);
                                     const reqDrink = ord.find(id => id === "teh_manis" || id === "esteh" || id === "kopi") || null;
 
+                                    const needFoodBox = Boolean(c.isTakeaway && (needRice || needMie || reqLauks.length > 0));
+                                    const needDrinkCup = Boolean(c.isTakeaway && reqDrink);
+                                    const needPlasticBag = Boolean(c.isTakeaway);
                                     const hasEnoughStock =
+                                        (!needFoodBox || (state.raw?.styrofoam || 0) > 0) &&
+                                        (!needDrinkCup || (state.raw?.gelas_plastik || 0) > 0) &&
+                                        (!needPlasticBag || (state.raw?.kantong_plastik || 0) > 0) &&
                                         (!needRice || ((state.stock.nasi || 0) > 0 && !state.riceStale)) &&
                                         (!needMie || (state.raw?.mie || 0) > 0) &&
-                                        reqLauks.every(l => (state.stock[l] || 0) > 0) &&
-                                        (!reqDrink || (runtime.kettleQuota > 0 && (
+                                        reqLauks.every(l => (state.stock[l] || 0) > 0 && !(state.laukStale && state.laukStale[l])) &&
+                                        (!reqDrink || (runtime.kettleQuota > 0 && runtime.kettleHotTimer > 0 && (
                                             reqDrink === "kopi"
                                                 ? (state.raw?.kopi || 0) > 0
                                                 : (((state.raw?.teh || 0) > 0 || state.teaHalfUsed) && (state.raw?.gula || 0) > 0 && (reqDrink !== "esteh" || (state.raw?.es || 0) > 0))
                                         )));
 
                                     if (hasEnoughStock) {
+                                        if (needFoodBox) state.raw.styrofoam = Math.max(0, state.raw.styrofoam - 1);
+                                        if (needDrinkCup) state.raw.gelas_plastik = Math.max(0, state.raw.gelas_plastik - 1);
+                                        if (needPlasticBag) state.raw.kantong_plastik = Math.max(0, state.raw.kantong_plastik - 1);
                                         if (needRice) state.stock.nasi = Math.max(0, state.stock.nasi - 1);
                                         if (needMie) state.raw.mie = Math.max(0, state.raw.mie - 1);
                                         reqLauks.forEach(l => { state.stock[l] = Math.max(0, (state.stock[l] || 0) - 1); });
@@ -14736,7 +16586,7 @@
                                         playSfx("cash");
                                         spawnFloatPop(`🧑‍💼 Pak Budi +${rp(autoTotal)}${autoTip > 0 ? ` (📺 Tip)` : ""}`, "#4ade80");
                                         toast(`🧑‍💼 Pak Budi otomatis melayani ${c.name} (${formatOrderText(ord)}) • +${rp(autoTotal)}!`);
-                                        const wentToDine = sendCustomerToDineOutside();
+                                        const wentToDine = c.isTakeaway ? false : sendCustomerToDineOutside();
                                         if (!wentToDine) sendCustomerWalkingAway(true);
                                         runtime.spawnTimer = getNextSpawnDelay();
                                         checkMissionRewards(); syncWarungPrepVisuals(); saveGame(); updateHud();
@@ -14765,8 +16615,9 @@
                         pos.project(camera);
                         const tag = document.getElementById("customerTag");
                         if (pos.z < 1 && distToCust < 15) {
-                            const sx = (pos.x * 0.5 + 0.5) * window.innerWidth;
-                            const sy = (-pos.y * 0.5 + 0.5) * window.innerHeight;
+                            const padEdge = window.innerWidth < 640 ? 115 : 155;
+                            const sx = Math.max(padEdge, Math.min(window.innerWidth - padEdge, (pos.x * 0.5 + 0.5) * window.innerWidth));
+                            const sy = Math.max(76, Math.min(window.innerHeight - 90, (-pos.y * 0.5 + 0.5) * window.innerHeight));
                             const evalHud = evaluateOrderSubmission(c.order);
                             const matched = evalHud.status === "matched";
                             const pct = Math.max(0, c.patience / c.maxPatience);
@@ -14876,9 +16727,9 @@
                     }
                 }
 
-                // Animasi halus ayunan Pintu Belakang Warung (buka/tutup)
+                // Animasi halus ayunan Pintu Belakang Warung (engsel di z=2.34, mengayun ke luar belakang -0.56*PI agar jalur ke jalan depan lega!)
                 if (typeof backDoorPivot !== "undefined") {
-                    const bdTarget = runtime.backDoorOpen ? Math.PI * 0.56 : 0;
+                    const bdTarget = runtime.backDoorOpen ? -Math.PI * 0.56 : 0;
                     backDoorPivot.rotation.y += (bdTarget - backDoorPivot.rotation.y) * Math.min(1, dt * 8);
                 }
 
@@ -14889,12 +16740,12 @@
                         knifePivot.position.set(-0.02 + Math.sin(tSec * 5) * 0.04, 0.055 + chopWave * 0.10, -0.01);
                         knifePivot.rotation.set(0, -0.25, -0.15 + chopWave * 0.45);
                         if (typeof rawLaukCrateVisuals !== "undefined") {
-                const hasRawLauk = (state.raw?.lauk || 0) > 0;
-                Object.keys(rawLaukCrateVisuals).forEach(k => {
-                    if (rawLaukCrateVisuals[k]) rawLaukCrateVisuals[k].visible = hasRawLauk;
-                });
-            }
-            if (typeof talenanFoodMesh !== "undefined") {
+                            const hasRawLauk = (state.raw?.lauk || 0) > 0;
+                            Object.keys(rawLaukCrateVisuals).forEach(k => {
+                                if (rawLaukCrateVisuals[k]) rawLaukCrateVisuals[k].visible = hasRawLauk;
+                            });
+                        }
+                        if (typeof talenanFoodMesh !== "undefined") {
                             talenanFoodMesh.visible = true;
                             talenanFoodMesh.scale.set(1 + (1 - chopWave) * 0.08, 0.85 + chopWave * 0.15, 1);
                         }
@@ -14945,45 +16796,65 @@
                 // Render Mini Step-by-Step Guide (Takeaway / Mie / Teh / Kopi / 4 Lauk)
                 renderMiniStepGuide(tSec);
 
-                // Raycast Crosshair + Highlight Emissive Objek 3D + Floating World-Space Label
-                raycaster.setFromCamera({ x: 0, y: 0.04 }, camera);
-                const hits = raycaster.intersectObjects(interactables, false).filter(h => isObjectVisibleInHierarchy(h.object));
-                const promptEl = document.getElementById("interactPrompt");
-                const crossEl = document.getElementById("crosshair");
-                const wsLabelEl = document.getElementById("worldSpaceLabel");
+                // Raycast Crosshair di-throttle 20Hz (setiap 0.05 dtk) agar CPU & FPS super mulus!
+                runtime.raycastTimer = (runtime.raycastTimer || 0) + dt;
+                if (runtime.raycastTimer >= 0.05) {
+                    runtime.raycastTimer = 0;
+                    raycaster.setFromCamera({ x: 0, y: 0.04 }, camera);
+                    const hits = raycaster.intersectObjects(interactables, false).filter(h => isObjectVisibleInHierarchy(h.object));
+                    const promptEl = document.getElementById("interactPrompt");
+                    const crossEl = document.getElementById("crosshair");
+                    const wsLabelEl = document.getElementById("worldSpaceLabel");
 
-                let newHighlight = null;
-                if (hits.length > 0 && hits[0].distance < 4.6) {
-                    const hitObj = hits[0].object;
-                    const info = hitObj.userData.interact;
-                    runtime.aimedTarget = info;
-                    newHighlight = hitObj.userData.highlightMesh || null;
-                    crossEl.classList.add("aiming");
+                    let newHighlight = null;
+                    if (hits.length > 0 && hits[0].distance < 4.6) {
+                        const hitObj = hits[0].object;
+                        const info = hitObj.userData.interact;
+                        runtime.aimedTarget = info;
+                        newHighlight = hitObj.userData.highlightMesh || null;
+                        crossEl.classList.add("aiming");
 
-                    if (info.type === "customer") {
+                        if (info.type === "customer") {
+                            promptEl.classList.add("hidden");
+                            if (wsLabelEl) wsLabelEl.classList.add("hidden");
+                        } else {
+                            promptEl.classList.remove("hidden");
+                            const rawSub = typeof info.sub === "function" ? info.sub() : info.sub;
+                            document.getElementById("promptKeyCap").textContent = info.keyCap || "[E]";
+                            document.getElementById("promptTitle").textContent = typeof info.title === "function" ? info.title() : info.title;
+                            document.getElementById("promptSub").textContent = rawSub || "";
+                            if (wsLabelEl) wsLabelEl.classList.add("hidden");
+                        }
+                    } else {
+                        runtime.aimedTarget = null;
                         promptEl.classList.add("hidden");
                         if (wsLabelEl) wsLabelEl.classList.add("hidden");
-                    } else {
-                        promptEl.classList.remove("hidden");
-                        const rawSub = typeof info.sub === "function" ? info.sub() : info.sub;
-                        document.getElementById("promptKeyCap").textContent = info.keyCap || "[E]";
-                        document.getElementById("promptTitle").textContent = typeof info.title === "function" ? info.title() : info.title;
-                        document.getElementById("promptSub").textContent = rawSub || "";
-
-                        // Sembunyikan badge kapsul dobel saat tooltip detail hijau tampil agar layar bersih!
-                        if (wsLabelEl) wsLabelEl.classList.add("hidden");
+                        crossEl.classList.remove("aiming");
                     }
-                } else {
-                    runtime.aimedTarget = null;
-                    promptEl.classList.add("hidden");
-                    if (wsLabelEl) wsLabelEl.classList.add("hidden");
-                    crossEl.classList.remove("aiming");
-                }
 
-                if (runtime.lastHighlightedMesh !== newHighlight) {
-                    setMeshHighlight(runtime.lastHighlightedMesh, false);
-                    setMeshHighlight(newHighlight, true);
-                    runtime.lastHighlightedMesh = newHighlight;
+                    if (runtime.lastHighlightedMesh !== newHighlight) {
+                        setMeshHighlight(runtime.lastHighlightedMesh, false);
+                        setMeshHighlight(newHighlight, true);
+                        runtime.lastHighlightedMesh = newHighlight;
+                    }
+
+                    // Update tombol Aksi utama di HP Android secara kontekstual (menyala hijau saat mengarah ke objek / pelanggan!)
+                    if (btnMobInteract) {
+                        const tInfo = runtime.aimedTarget;
+                        const nearCust = !tInfo && runtime.activeCustomer && camera.position.distanceTo(runtime.activeCustomer.mesh.position) < 3.4;
+                        const canAct = Boolean(tInfo || nearCust);
+                        btnMobInteract.classList.toggle("ready", canAct);
+                        const icoEl = document.getElementById("mobInteractIco");
+                        const lblEl = document.getElementById("mobInteractLbl");
+                        if (icoEl && lblEl) {
+                            if (tInfo && tInfo.type === "customer" || nearCust) { icoEl.textContent = "🤝"; lblEl.textContent = "Sajikan"; }
+                            else if (tInfo && (tInfo.type === "toggle_back_door" || tInfo.type === "toggle_warung_open")) { icoEl.textContent = "🚪"; lblEl.textContent = "Pintu"; }
+                            else if (tInfo && (tInfo.type === "wok_cook" || tInfo.type === "talenan_lauk" || tInfo.type === "mangkuk_lauk" || tInfo.type === "cook_rice" || tInfo.type === "kettle_water")) { icoEl.textContent = "🍳"; lblEl.textContent = "Masak"; }
+                            else if (tInfo && tInfo.type === "grosir_shop") { icoEl.textContent = "🛒"; lblEl.textContent = "Belanja"; }
+                            else if (tInfo) { icoEl.textContent = "✋"; lblEl.textContent = "Ambil"; }
+                            else { icoEl.textContent = "✋"; lblEl.textContent = "Aksi"; }
+                        }
+                    }
                 }
 
                 hudTimer += dt;
@@ -14993,7 +16864,11 @@
 
                 renderer.render(scene, camera);
                 drawFirstPersonHands();
-                drawMinimap();
+                runtime.minimapTimer = (runtime.minimapTimer || 0) + dt;
+                if (runtime.minimapTimer >= 0.066) {
+                    runtime.minimapTimer = 0;
+                    drawMinimap();
+                }
             } catch (err) {
                 console.error("Game loop error:", err);
                 if (now - lastLoopErrTime > 5000) {
@@ -15007,6 +16882,7 @@
         syncWarungPrepVisuals();
         initPassersby();
         applyEnvironmentLighting(true);
+        applyMenuLanguage();
         refreshMenuViews();
         requestAnimationFrame(animate);
     </script>
