@@ -17,6 +17,11 @@
     <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4626501946259699"
      crossorigin="anonymous"></script>
+    <script>
+        window.adsbygoogle = window.adsbygoogle || [];
+        window.adBreak = window.adConfig = function (o) { window.adsbygoogle.push(o); };
+        try { window.adConfig({ preloadAdBreaks: 'on' }); } catch (_) { }
+    </script>
     <style>
         :root {
             --panel-bg: rgba(24, 30, 38, 0.86);
@@ -10068,10 +10073,6 @@
                     runtime.miePlateHasBumbu = true;
                     runtime.prepTool = "raw_mie";
                     playSfx("pickup");
-                    syncWarungPrepVisuals();
-                    toast("✨ Bungkus mie dibuka & bumbu dituang ke piring! Bawa Mie Mentah ke Panci Mie (atau tekan [E] di sini lagi untuk taruh sementara).");
-                    updateHud();
-                    return;
                 }
                 // 3B. Taruh sementara Mie Mentah di samping Piring Mie (jika lupa masak air panci dulu!)
                 if (runtime.prepTool === "raw_mie" && !runtime.miePlateHasRawMie) {
@@ -12179,13 +12180,19 @@
                     </div>
                 </div>`}
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
-                    <button class="act-btn" style="padding:12px;font-size:13px;background:#f59e0b;color:#0f172a" onclick="watchRewardedVastAd(true)">
-                        🎬 Tonton Iklan (+Rp 15.000) &amp; Lanjut
+                    <button class="act-btn" style="padding:11px;font-size:12.5px;background:#16a34a;color:#fff" onclick="watchRewardedAdSense(true)">
+                        💵 Iklan Google (+Rp 10.000)
                     </button>
-                    <button class="act-btn" style="padding:12px;font-size:13px" onclick="nextDay()">
-                        🌅 Lanjut ke Hari ke-${state.day + 1} (06:00)
-                    </button>
-                </div>`;
+                    ${(() => {
+                        const vi = getVastAdDailyInfo();
+                        return `<button class="act-btn" style="padding:11px;font-size:12.5px;background:${vi.left > 0 ? '#f59e0b' : '#475569'};color:${vi.left > 0 ? '#0f172a' : '#cbd5e1'}" onclick="watchRewardedVastAd(true)" ${vi.left <= 0 ? 'disabled' : ''}>
+                        🎬 Iklan Video (+Rp 4.000 • ${vi.left}/${vi.max})
+                    </button>`;
+                    })()}
+                </div>
+                <button class="act-btn" style="padding:12px;font-size:13px;width:100%;margin-top:8px" onclick="nextDay()">
+                    🌅 Lanjut ke Hari ke-${state.day + 1} (06:00)
+                </button>`;
             } else if (mode === "tagihan") {
                 const b = state.bills || { dueDay: 31, listrik: 25000, air: 15000, sewa: 35000, lateFee: 0 };
                 const cleanerWage = state.upgrades && state.upgrades.cleaner ? 20000 : 0;
@@ -12327,13 +12334,23 @@
                         </div>
                         ${loanBtn}
                     </div>
-                    <div class="shop-card" style="border-color:rgba(56,189,248,0.55);background:rgba(14,165,233,0.10)">
+                    <div class="shop-card" style="border-color:rgba(74,222,128,0.55);background:rgba(34,197,94,0.10)">
                         <div>
-                            <strong>🎬 Bonus Sponsor Video (+Rp 15.000)</strong>
-                            <small>Tonton iklan video singkat untuk langsung mendapatkan tambahan modal kas <b>+Rp 15.000</b>!</small>
+                            <strong>💵 Bonus Iklan Google (+Rp 10.000)</strong>
+                            <small>Tonton iklan sponsor Google AdSense untuk langsung mendapatkan tambahan kas warung <b>+Rp 10.000</b>!</small>
                         </div>
-                        <button class="act-btn" style="background:#0284c7;color:#fff" onclick="watchRewardedVastAd(false)">▶ Tonton (+Rp 15.000)</button>
+                        <button class="act-btn" style="background:#16a34a;color:#fff" onclick="watchRewardedAdSense(false)">▶ Tonton (+Rp 10.000)</button>
                     </div>
+                    ${(() => {
+                        const vi = getVastAdDailyInfo();
+                        return `<div class="shop-card" style="border-color:rgba(56,189,248,0.55);background:rgba(14,165,233,0.10)">
+                        <div>
+                            <strong>🎬 Bonus Sponsor Video (+Rp 4.000)</strong>
+                            <small>Tonton iklan video singkat untuk langsung mendapatkan tambahan modal kas <b>+Rp 4.000</b>! • <b>Sisa: ${vi.left}/${vi.max} kali hari ini</b></small>
+                        </div>
+                        <button class="act-btn" style="background:${vi.left > 0 ? '#0284c7' : '#475569'};color:${vi.left > 0 ? '#fff' : '#cbd5e1'}" onclick="watchRewardedVastAd(false)" ${vi.left <= 0 ? 'disabled' : ''}>${vi.left > 0 ? `▶ Tonton (+Rp 4.000)` : `✓ Habis (${vi.max}/${vi.max})`}</button>
+                    </div>`;
+                    })()}
                     <div class="shop-card" style="flex-direction:column;align-items:stretch;gap:4px">
                         <strong style="margin-bottom:2px">📊 Catatan Uang Per Hari (Terbaru)</strong>
                         ${histHtml}
@@ -13843,16 +13860,111 @@
             }
         };
 
+        let _adSenseBusy = false;
+        window.watchRewardedAdSense = function (continueNextDay = false) {
+            if (_adSenseBusy) return;
+            _adSenseBusy = true;
+            let settled = false;
+            let rewarded = false;
+            const finish = (msg, type) => {
+                if (settled) return;
+                settled = true;
+                _adSenseBusy = false;
+                if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+                if (msg) toast(msg, type);
+                if (continueNextDay) window.nextDay();
+                else {
+                    const ov = document.getElementById("modalOverlay");
+                    if (ov && !ov.classList.contains("hidden")) openModal("kasir");
+                }
+            };
+            let fallbackTimer = setTimeout(() => {
+                finish("ℹ️ Iklan Google AdSense belum tersedia saat ini (atau diblokir AdBlocker). Coba lagi sebentar.", "warn");
+            }, 4000);
+            try {
+                if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+                    const s = document.createElement("script");
+                    s.async = true;
+                    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4626501946259699";
+                    s.crossOrigin = "anonymous";
+                    s.onerror = () => finish("ℹ️ Iklan Google AdSense diblokir atau gagal dimuat.", "warn");
+                    document.head.appendChild(s);
+                }
+                if (document.pointerLockElement) document.exitPointerLock();
+                if (typeof window.adBreak !== "function") {
+                    finish("ℹ️ Iklan Google AdSense belum siap. Coba lagi sebentar.", "warn");
+                    return;
+                }
+                window.adBreak({
+                    type: "reward",
+                    name: "bonus_kas_10000",
+                    beforeAd: () => {
+                        if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+                        if (document.pointerLockElement) document.exitPointerLock();
+                    },
+                    afterAd: () => { },
+                    beforeReward: (showAdFn) => {
+                        if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+                        if (typeof showAdFn === "function") showAdFn();
+                    },
+                    adDismissed: () => {
+                        finish("ℹ️ Iklan ditutup sebelum selesai. Bonus +Rp 10.000 belum didapat.", "warn");
+                    },
+                    adViewed: () => {
+                        rewarded = true;
+                        state.saldo += 10000;
+                        playSfx("cash");
+                        spawnFloatPop("💵 Bonus Iklan +Rp 10.000!", "#4ade80");
+                        saveGame();
+                        updateHud();
+                        finish("🎉 Terima kasih telah menonton! Saldo kas bertambah +Rp 10.000!");
+                    },
+                    adBreakDone: (placementInfo) => {
+                        if (!settled && !rewarded) {
+                            const st = placementInfo && placementInfo.breakStatus ? placementInfo.breakStatus : "";
+                            if (st === "frequencyCapped") {
+                                finish("⏳ Iklan sedang jeda (limit harian/frekuensi). Coba lagi beberapa saat.", "warn");
+                            } else {
+                                finish("ℹ️ Iklan Google AdSense belum tersedia saat ini. Coba lagi sebentar.", "warn");
+                            }
+                        }
+                    }
+                });
+            } catch (_) {
+                finish("ℹ️ Iklan Google AdSense tidak dapat dimuat saat ini.", "warn");
+            }
+        };
+
+        const VAST_AD_REWARD = 4000;
+        const VAST_AD_MAX_PER_DAY = 10;
+        function getVastAdDailyInfo() {
+            if (!state.vastAdDaily || state.vastAdDaily.day !== state.day) {
+                state.vastAdDaily = { day: state.day, count: 0 };
+            }
+            const used = Math.max(0, Number(state.vastAdDaily.count) || 0);
+            const left = Math.max(0, VAST_AD_MAX_PER_DAY - used);
+            return { used, left, max: VAST_AD_MAX_PER_DAY };
+        }
+
         window.watchRewardedVastAd = function (continueNextDay = false) {
+            const info = getVastAdDailyInfo();
+            if (info.left <= 0) {
+                toast(`⏳ Batas iklan video hari ini (${info.max}/${info.max}) sudah habis! Coba lagi besok.`, "warn");
+                if (continueNextDay) window.nextDay();
+                return;
+            }
             window.playVastVideoAd({
-                title: "🎬 Iklan Sponsor • Bonus Kas +Rp 15.000",
-                rewardText: "+Rp 15.000",
+                title: `🎬 Iklan Sponsor • Bonus Kas +Rp 4.000 (${info.used + 1}/${info.max})`,
+                rewardText: "+Rp 4.000",
                 onComplete: (ok) => {
                     if (ok) {
-                        state.saldo += 15000;
+                        const cur = getVastAdDailyInfo();
+                        state.vastAdDaily.count = cur.used + 1;
+                        const sisa = Math.max(0, cur.max - state.vastAdDaily.count);
+                        state.saldo += VAST_AD_REWARD;
                         playSfx("cash");
-                        spawnFloatPop("🎬 Bonus Iklan +Rp 15.000!", "#4ade80");
-                        toast("🎉 Terima kasih telah menonton! Saldo kas bertambah +Rp 15.000!");
+                        spawnFloatPop("🎬 Bonus Iklan +Rp 4.000!", "#4ade80");
+                        toast(`🎉 Terima kasih telah menonton! Saldo kas +Rp 4.000 (Sisa: ${sisa}/${cur.max} hari ini).`);
                         saveGame(); updateHud();
                     } else {
                         toast("ℹ️ Iklan belum tersedia / dilewati sebelum selesai.", "warn");

@@ -9,7 +9,10 @@
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "lang": "id-ID",
-  "categories": ["games", "simulation"],
+  "categories": [
+    "games",
+    "simulation"
+  ],
   "icons": [
     {
       "src": "icon-warung.svg",
