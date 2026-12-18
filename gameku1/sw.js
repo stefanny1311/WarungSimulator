@@ -1,7 +1,10 @@
-const CACHE_NAME = 'warung-sim3d-v1';
+const CACHE_NAME = 'warung-sim3d-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './css/style.css',
+  './js/game.js',
+  './js/ads.js',
   './manifest.json',
   './icon-warung.svg'
 ];

@@ -1,0 +1,2895 @@
+/* =========================================================
+ * WARUNG SIMULATOR 3D — STYLESHEET UTAMA (css/style.css)
+ * ========================================================= */
+
+:root {
+    --panel-bg: rgba(24, 30, 38, 0.86);
+    --panel-strong: rgba(18, 23, 30, 0.94);
+    --panel-border: rgba(255, 255, 255, 0.15);
+    --accent: #f59e0b;
+    --gold: #fde047;
+    --green: #22c55e;
+    --green-bright: #4ade80;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+#sceneCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+}
+
+#sceneCanvas:active {
+    cursor: grabbing;
+}
+
+#handsCanvas {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 58%;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ================= MENU UTAMA PAPAN KAYU WARUNG ================= */
+.main-menu-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: linear-gradient(90deg, rgba(16, 18, 28, 0.78) 0%, rgba(24, 22, 34, 0.32) 46%, rgba(15, 16, 24, 0.08) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 34px 18px;
+}
+
+.menu-left-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 375px;
+    max-width: 100%;
+    margin-top: 2px;
+}
+
+.warung-logo-svg {
+    width: 368px;
+    max-width: 95vw;
+    height: auto;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.68));
+    margin-bottom: 8px;
+}
+
+.wood-board {
+    width: 290px;
+    max-width: 92vw;
+    background:
+        repeating-linear-gradient(90deg, rgba(55, 25, 8, 0.09) 0px, rgba(55, 25, 8, 0.09) 3px, transparent 3px, transparent 11px),
+        linear-gradient(180deg, #8b542b 0%, #6e3f1d 50%, #593115 100%);
+    border: 3px solid #3c1f0b;
+    border-radius: 14px;
+    padding: 13px 14px;
+    box-shadow: inset 0 2px 2px rgba(255, 215, 165, 0.35), inset 0 -4px 8px rgba(30, 12, 4, 0.65), 0 18px 42px rgba(0, 0, 0, 0.68);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    position: relative;
+}
+
+.wood-board::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1.5px solid rgba(255, 205, 145, 0.18);
+    border-radius: 9px;
+    pointer-events: none;
+}
+
+.wood-btn {
+    position: relative;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 2px solid #43230d;
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #a46838 0%, #875025 55%, #73421d 100%);
+    color: #fff7ed;
+    font-weight: 800;
+    font-size: 14.5px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-align: left;
+    text-shadow: 0 2px 3px rgba(28, 12, 2, 0.85);
+    box-shadow: inset 0 2px 1px rgba(255, 224, 180, 0.38), inset 0 -2px 3px rgba(40, 18, 5, 0.6), 0 3px 6px rgba(0, 0, 0, 0.42);
+    transition: transform 0.1s, filter 0.14s;
+}
+
+.wood-btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.wood-btn:active {
+    transform: translateY(1px);
+    filter: brightness(0.96);
+}
+
+.wood-btn.highlight-start {
+    background: linear-gradient(180deg, #d69049 0%, #b9722f 55%, #9d5d22 100%);
+    border-color: #4a260c;
+}
+
+.wood-btn.continue-slot {
+    background: linear-gradient(180deg, #70492b 0%, #59381e 100%);
+    border-color: #3a210e;
+    padding: 8px 14px;
+}
+
+.w-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.w-text-col {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.18;
+}
+
+.w-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #ebd0b0;
+    margin-top: 2px;
+}
+
+.menu-bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.menu-version-info {
+    color: #d6d3d1;
+    font-size: 12px;
+    line-height: 1.55;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.92);
+}
+
+.menu-right-widgets {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+}
+
+.lang-wood-btn {
+    background: linear-gradient(180deg, #8d562c, #6c3e1c);
+    border: 2px solid #3c1f0b;
+    box-shadow: inset 0 1px 1px rgba(255, 220, 175, 0.38), 0 4px 12px rgba(0, 0, 0, 0.5);
+    color: #fff7ed;
+    border-radius: 9px;
+    padding: 7px 14px;
+    font-weight: 800;
+    font-size: 12.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.id-flag {
+    width: 20px;
+    height: 14px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.45);
+    display: inline-block;
+    background: linear-gradient(180deg, #ef4444 50%, #ffffff 50%);
+}
+
+.update-wood-card {
+    background: linear-gradient(135deg, #252a38 0%, #1a1e29 100%);
+    border: 2.5px solid #8b542b;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+    border-radius: 11px;
+    padding: 9px 15px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+    max-width: 290px;
+}
+
+.moon-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: radial-gradient(circle, #312e81, #1e1b4b);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.upd-title {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #facc15;
+}
+
+.upd-desc {
+    font-size: 12px;
+    color: #e2e8f0;
+    font-weight: 600;
+    margin-top: 1px;
+}
+
+/* ================= IN-GAME HUD (PERSIS DESAIN REFERENSI BARU) ================= */
+#gameHud {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 12;
+}
+
+.interactive-ui {
+    pointer-events: auto;
+}
+
+/* 1. KARTU PROFIL & SALDO KIRI ATAS (PERSIS GAMBAR REFERENSI) */
+.hud-top-left {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(24, 30, 42, 0.88);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px;
+    padding: 12px 14px;
+    width: 262px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.profile-top-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.avatar-portrait {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #7dd3fc, #38bdf8);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+
+.profile-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.name-loc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.player-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.loc-chip {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(59, 130, 246, 0.22);
+    color: #cbd5e1;
+    border: 1px solid rgba(96, 165, 250, 0.30);
+    white-space: nowrap;
+}
+
+.day-weather-row {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-top: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.crowd-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 1.5px 8px;
+    border-radius: 99px;
+    background: rgba(180, 120, 35, 0.28);
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    color: #fcd34d;
+}
+
+.stat-kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0;
+}
+
+.stat-k {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 0.4px;
+}
+
+.saldo-v {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #4ade80;
+}
+
+.stars-v {
+    font-size: 13px;
+    color: #facc15;
+    letter-spacing: 1px;
+}
+
+.xp-footer {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 10px;
+    font-weight: 800;
+    color: #cbd5e1;
+}
+
+.xp-bar-bg {
+    flex: 1;
+    height: 5.5px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #fde047);
+    width: 30%;
+    transition: width 0.25s;
+}
+
+/* 2. BAR SHORTCUT ATAS TENGAH */
+.hud-top-center {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 7px;
+}
+
+.top-shortcut-pill {
+    background: rgba(24, 30, 42, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #e2e8f0;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+}
+
+.top-shortcut-pill:hover {
+    border-color: #fde047;
+    color: #fde047;
+}
+
+.top-shortcut-pill.active-lock {
+    border-color: var(--green-bright);
+    color: var(--green-bright);
+}
+
+/* 3. KARTU MISI WARUNG KANAN ATAS (ANCHOR & MARGIN RESPONSIF DI SEMUA RESOLUSI) */
+.hud-top-right {
+    position: absolute;
+    top: clamp(10px, 1.6vh, 16px);
+    right: clamp(10px, 1.6vw, 16px);
+    background: rgba(24, 30, 42, 0.88);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px;
+    width: min(276px, calc(100vw - 24px));
+    max-height: calc(100vh - 150px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.misi-body {
+    overflow-y: auto;
+}
+
+@media (max-width: 860px) {
+    .hud-top-right {
+        width: min(232px, 44vw);
+        max-height: calc(100vh - 190px);
+    }
+
+    .hud-top-left {
+        width: min(232px, 46vw);
+        padding: 9px 11px;
+    }
+}
+
+/* LABEL WORLD-SPACE MENGAMBANG DI ATAS OBJEK 3D SAAT CROSSHAIR MENGARAH */
+.world-space-label {
+    position: absolute;
+    transform: translate(-50%, -115%);
+    background: rgba(15, 23, 42, 0.90);
+    border: 1.5px solid rgba(250, 204, 21, 0.72);
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #fde047;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    z-index: 18;
+}
+
+.misi-gold-header {
+    background: linear-gradient(90deg, rgba(160, 108, 34, 0.42), rgba(38, 44, 58, 0.35));
+    padding: 9px 13px;
+    border-bottom: 1px solid rgba(250, 204, 21, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #fde047;
+    letter-spacing: 0.4px;
+}
+
+.misi-body {
+    padding: 9px 13px 11px;
+}
+
+.misi-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 11.5px;
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.misi-row.done {
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+
+.misi-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.chk-box {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    border: 1.5px solid #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9.5px;
+    color: #0f172a;
+    font-weight: 900;
+}
+
+.misi-row.done .chk-box {
+    background: var(--green-bright);
+    border-color: var(--green-bright);
+}
+
+.misi-reward {
+    color: #4ade80;
+    font-weight: 800;
+    font-size: 11px;
+}
+
+.misi-footer-note {
+    display: none !important;
+}
+
+/* MINIMALIS HUD DESKTOP: SEMBUNYIKAN KEYPAD VIRTUAL & RAMPINGKAN KOTAK TUTORIAL */
+.keyguide-box {
+    display: none !important;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .keyguide-box {
+        display: flex !important;
+    }
+}
+
+#btnPointerLock,
+#btnPauseMenu {
+    display: none !important;
+}
+
+#hudCrowdChip {
+    display: none !important;
+}
+
+.tutorial-hud {
+    top: 158px !important;
+    right: 16px !important;
+    left: auto !important;
+    transform: none !important;
+    width: 280px !important;
+    max-width: 280px !important;
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
+    background: rgba(15, 23, 42, 0.88) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+.tutorial-hud .tut-checklist,
+.tutorial-hud .tut-controls-hint,
+.tutorial-hud .tut-live-icon {
+    display: none !important;
+}
+
+.tutorial-hud .tut-live-title {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+}
+
+.tutorial-hud .tut-live-desc {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    display: block;
+    overflow: visible;
+}
+
+.mini-step-guide {
+    top: 158px !important;
+    right: 16px !important;
+    width: 280px !important;
+}
+
+/* Optimasi FPS Kompositor Browser: matikan live backdrop-filter blur di atas kanvas WebGL 3D */
+#gameHud *,
+.tutorial-hud,
+.mini-step-guide,
+.online-order-card,
+.interact-prompt,
+.floating-card,
+.dining-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* 4. RETICLE TENGAH & KARTU INTERAKSI MELAYANG + PROGRESS RING */
+.crosshair {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.12s;
+}
+
+.crosshair::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.crosshair.aiming {
+    transform: translate(-50%, -50%) scale(1.28);
+    border-color: var(--green-bright);
+    background: rgba(74, 222, 128, 0.12);
+}
+
+@keyframes fcPulseRed {
+
+    0%,
+    100% {
+        border-color: rgba(239, 68, 68, 0.85);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(239, 68, 68, 0.35);
+    }
+
+    50% {
+        border-color: rgba(248, 113, 113, 1);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 14px 2px rgba(239, 68, 68, 0.45);
+    }
+}
+
+@keyframes fcShakeOnce {
+
+    0%,
+    100% {
+        transform: translate(-50%, -105%);
+    }
+
+    20% {
+        transform: translate(calc(-50% - 5px), -105%);
+    }
+
+    40% {
+        transform: translate(calc(-50% + 5px), -105%);
+    }
+
+    60% {
+        transform: translate(calc(-50% - 3px), -105%);
+    }
+
+    80% {
+        transform: translate(calc(-50% + 3px), -105%);
+    }
+}
+
+.floating-card {
+    position: absolute;
+    transform: translate(-50%, -105%);
+    background: rgba(18, 22, 28, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(74, 222, 128, 0.5);
+    border-left: 4px solid #22c55e;
+    border-radius: 13px;
+    padding: 10px 12px 10px 13px;
+    min-width: 268px;
+    max-width: 345px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.floating-card.mood-calm {
+    border-color: rgba(74, 222, 128, 0.52);
+    border-left-color: #22c55e;
+}
+
+.floating-card.mood-warn {
+    border-color: rgba(251, 146, 60, 0.65);
+    border-left-color: #f97316;
+}
+
+.floating-card.mood-critical {
+    border-color: rgba(239, 68, 68, 0.85);
+    border-left-color: #ef4444;
+    animation: fcPulseRed 1.15s ease-in-out infinite;
+}
+
+.floating-card.fc-shake-once {
+    animation: fcShakeOnce 0.42s ease-out 1, fcPulseRed 1.15s ease-in-out infinite;
+}
+
+.fc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.fc-id-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.fc-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(250, 204, 21, 0.14);
+    border: 1px solid rgba(250, 204, 21, 0.42);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.fc-name-col {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.fc-top strong {
+    color: #fde047;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.15px;
+}
+
+.fc-role-pill {
+    font-size: 10px;
+    font-weight: 700;
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, 0.16);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 999px;
+    padding: 1px 7px;
+    white-space: nowrap;
+}
+
+.fc-stars {
+    color: #facc15;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
+    flex-shrink: 0;
+}
+
+.fc-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.fc-chips-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.fc-chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.fc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #f1f5f9;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.fc-chip.ready {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(74, 222, 128, 0.72);
+    color: #dcfce7;
+}
+
+.fc-chip-chk {
+    color: #4ade80;
+    font-weight: 900;
+    font-size: 11px;
+}
+
+.fc-serve-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    align-self: flex-start;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.24);
+    border: 1px solid rgba(74, 222, 128, 0.75);
+    color: #4ade80;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.fc-warn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    align-self: flex-start;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.22);
+    border: 1px solid rgba(251, 191, 36, 0.72);
+    color: #fde68a;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.fc-timer-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.fc-ring-box {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fc-ring-face {
+    position: absolute;
+    font-size: 15px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.fc-timer-sec {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #cbd5e1;
+    line-height: 1;
+}
+
+.fc-mood-footer {
+    margin-top: 8px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(248, 113, 113, 0.42);
+    color: #fecaca;
+    font-size: 11px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.3;
+}
+
+/* KARTU PESANAN ONLINE (GOFOOD / GRABFOOD) DI HUD */
+.online-order-card {
+    position: fixed;
+    top: 204px;
+    left: 16px;
+    width: 300px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(12, 22, 20, 0.90);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(34, 197, 94, 0.65);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    color: #f8fafc;
+    z-index: 32;
+    pointer-events: none;
+}
+
+.online-order-card.urgent {
+    border-color: rgba(239, 68, 68, 0.85);
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
+}
+
+.oo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 10px;
+    background: linear-gradient(90deg, #15803d, #16a34a);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+.oo-body {
+    padding: 8px 10px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.oo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #bbf7d0;
+}
+
+.oo-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.oo-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    color: #86efac;
+}
+
+.oo-status.warn {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(251, 191, 36, 0.5);
+    color: #fde68a;
+}
+
+.shop-card.locked-lv {
+    opacity: 0.62;
+    filter: grayscale(0.35);
+    border-color: rgba(148, 163, 184, 0.3) !important;
+    background: rgba(15, 23, 42, 0.45) !important;
+}
+
+.fc-takeaway-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(2, 132, 199, 0.35), rgba(249, 115, 22, 0.35));
+    border: 1px solid rgba(56, 189, 248, 0.85);
+    color: #e0f2fe;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 0.25px;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.28);
+}
+
+/* MINI STEP-BY-STEP GUIDE (TAKEAWAY, MIE, TEH, KOPI) */
+.mini-step-guide {
+    position: fixed;
+    top: 224px;
+    right: 16px;
+    width: 300px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(56, 189, 248, 0.65);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    color: #f8fafc;
+    z-index: 33;
+}
+
+.msg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 10px;
+    background: linear-gradient(90deg, #0369a1, #0284c7);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.msg-skip-btn {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(15, 23, 42, 0.45);
+    color: #f8fafc;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.msg-skip-btn:hover {
+    background: rgba(239, 68, 68, 0.55);
+}
+
+.msg-list {
+    padding: 8px 10px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.msg-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 5px 7px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.32;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.msg-step.active {
+    color: #f8fafc;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.65);
+}
+
+.msg-step.done {
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(74, 222, 128, 0.40);
+    text-decoration: line-through;
+    opacity: 0.85;
+}
+
+/* UI KARTU PELANGGAN SEDANG MAKAN DI TEMPAT */
+.dining-card {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(250, 204, 21, 0.55);
+    border-radius: 12px;
+    padding: 8px 12px;
+    min-width: 195px;
+    max-width: 245px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    z-index: 25;
+}
+
+.dc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.dc-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dc-badge {
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 99px;
+    background: rgba(250, 204, 21, 0.18);
+    color: #fde047;
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    white-space: nowrap;
+}
+
+.dc-menu {
+    font-size: 11px;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dc-prog-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dc-bar-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.dc-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #4ade80);
+    border-radius: 99px;
+    transition: width 0.15s linear;
+}
+
+.dc-time {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #94a3b8;
+    min-width: 34px;
+    text-align: right;
+}
+
+/* PROMPT OBJEK UMUM DI SAMPING CROSSHAIR */
+.interact-prompt {
+    position: absolute;
+    left: calc(50% + 20px);
+    top: 48%;
+    transform: translateY(-50%);
+    width: max-content;
+    max-width: min(92vw, 680px);
+    background: var(--panel-strong);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(74, 222, 128, 0.5);
+    border-radius: 11px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+}
+
+.key-cap {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(74, 222, 128, 0.18);
+    border: 1px solid var(--green-bright);
+    color: var(--green-bright);
+    font-weight: 900;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.prompt-text strong {
+    display: block;
+    font-size: 12.5px;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.prompt-text small {
+    display: block;
+    white-space: nowrap;
+}
+
+.prompt-text small {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 1px;
+}
+
+/* BAR PROGRES AKSI (SAAT LAP MEJA / SAPU / MASAK WAJAN) */
+.action-progress-pill {
+    position: absolute;
+    left: 50%;
+    top: 57%;
+    transform: translateX(-50%);
+    background: var(--panel-strong);
+    border: 1px solid var(--green-bright);
+    border-radius: 99px;
+    padding: 6px 16px;
+    min-width: 210px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.ap-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fde047;
+    margin-bottom: 4px;
+}
+
+.ap-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.ap-fill {
+    height: 100%;
+    background: var(--green-bright);
+    width: 0%;
+}
+
+/* 5. MINIMAP RADAR BIRU & BAR STAMINA KIRI BAWAH */
+.hud-bottom-left {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.minimap-wrap {
+    position: relative;
+    width: 122px;
+    height: 122px;
+    border-radius: 50%;
+    border: 2px solid rgba(148, 163, 184, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    background: #1b283c;
+}
+
+#minimapCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.compass-lbl {
+    position: absolute;
+    font-size: 9px;
+    font-weight: 900;
+    color: #e2e8f0;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    width: 14px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.c-n {
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fde047;
+}
+
+.c-s {
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.c-w {
+    left: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.c-e {
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.stamina-pill {
+    width: 196px;
+    height: 20px;
+    position: relative;
+    background: rgba(20, 26, 38, 0.88);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    border-radius: 99px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+}
+
+.stamina-bar-inner {
+    height: 100%;
+    width: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #16a34a, #4ade80);
+    transition: width 0.15s;
+}
+
+.stamina-text {
+    position: absolute;
+    left: 9px;
+    font-size: 10px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    letter-spacing: 0.3px;
+}
+
+/* 6. HELD PILL & HOTBAR 1-6 TENGAH BAWAH */
+.hud-bottom-center {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.held-pill {
+    background: var(--panel-strong);
+    border: 1px solid var(--panel-border);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.clear-inline-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 99px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.clear-inline-btn:hover {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+}
+
+.hotbar {
+    display: flex;
+    gap: 7px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    padding: 6px;
+    border-radius: 13px;
+    border: 1px solid var(--panel-border);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+.hotbar-slot {
+    width: 62px;
+    height: 64px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.14s;
+}
+
+.hotbar-slot:hover {
+    border-color: rgba(255, 255, 255, 0.42);
+    transform: translateY(-2px);
+}
+
+.hotbar-slot.active {
+    border-color: #facc15;
+    background: linear-gradient(180deg, rgba(250, 204, 21, 0.24), rgba(180, 120, 15, 0.22));
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
+}
+
+.slot-num {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #cbd5e1;
+}
+
+.slot-icon {
+    font-size: 22px;
+}
+
+.slot-label {
+    font-size: 9.5px;
+    color: #f1f5f9;
+    margin-top: 3px;
+    font-weight: 700;
+}
+
+/* 7. WIDGET KEYCAP GERAK & KAMERA KANAN BAWAH (PERSIS GAMBAR REFERENSI) */
+.keyguide-box {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    background: rgba(24, 30, 42, 0.86);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 12px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.key-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 26px);
+    gap: 4px;
+    justify-items: center;
+}
+
+.k-cap {
+    width: 26px;
+    height: 25px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+    font-size: 10.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.k-cap:active,
+.k-cap.pressed {
+    background: rgba(250, 204, 21, 0.35);
+    border-color: #fde047;
+}
+
+.keyguide-lbl {
+    font-size: 9.5px;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-top: 1px;
+}
+
+/* TOAST & MODAL */
+.toast-wrap {
+    position: fixed;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    pointer-events: none;
+}
+
+.toast-msg {
+    background: rgba(20, 26, 38, 0.92);
+    backdrop-filter: blur(10px);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-left: 3.5px solid var(--green-bright);
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    animation: toastAnim 2.5s forwards;
+}
+
+.toast-msg.warn {
+    border-left-color: #facc15;
+}
+
+.toast-msg.bad {
+    border-left-color: var(--danger);
+}
+
+@keyframes toastAnim {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    12% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    84% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgba(8, 12, 18, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+
+.modal-box {
+    background: #161c24;
+    color: #f8fafc;
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+.modal-head {
+    background: #0f141a;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--panel-border);
+}
+
+.modal-head h3 {
+    font-size: 17px;
+    color: #fde047;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.shop-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 11px;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.shop-card strong {
+    font-size: 14px;
+    display: block;
+}
+
+.shop-card small {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.act-btn {
+    background: #22c55e;
+    color: #052e16;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.act-btn:hover:not(:disabled) {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.act-btn:disabled {
+    background: #14532d;
+    color: rgba(187, 247, 208, 0.55);
+    opacity: 0.62;
+    cursor: not-allowed;
+}
+
+.modal-saldo-pill {
+    margin-left: auto;
+    margin-right: 10px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(74, 222, 128, 0.5);
+    color: #4ade80;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.kasir-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+    background: rgba(15, 23, 42, 0.7);
+    padding: 5px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kasir-tab-btn {
+    background: transparent;
+    color: #94a3b8;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 7px 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+}
+
+.kasir-tab-btn:hover {
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.kasir-tab-btn.active {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border-color: rgba(74, 222, 128, 0.55);
+}
+
+.owned-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    color: #4ade80;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.loan-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: #fde047;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font-size: 13.5px;
+    outline: none;
+    user-select: text;
+}
+
+/* ================= TUTORIAL INTERAKTIF PELAYANAN PERTAMA ================= */
+.tutorial-hud {
+    position: fixed;
+    top: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 35;
+    width: 550px;
+    max-width: 94vw;
+    background: linear-gradient(180deg, rgba(20, 28, 40, 0.94) 0%, rgba(14, 20, 30, 0.96) 100%);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(250, 204, 21, 0.65);
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    pointer-events: auto;
+}
+
+.tut-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 13px;
+    background: linear-gradient(90deg, rgba(180, 115, 25, 0.45), rgba(40, 30, 16, 0.25));
+    border-bottom: 1px solid rgba(250, 204, 21, 0.22);
+}
+
+.tut-badge {
+    font-size: 11px;
+    font-weight: 900;
+    color: #fde047;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.tut-skip-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #e2e8f0;
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.tut-skip-btn:hover {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: rgba(248, 113, 113, 0.65);
+    color: #fecaca;
+}
+
+.tut-live-body {
+    padding: 10px 14px 12px;
+}
+
+.tut-live-main {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 9px;
+}
+
+.tut-live-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: rgba(250, 204, 21, 0.16);
+    border: 1.5px solid rgba(250, 204, 21, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.tut-live-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.tut-live-desc {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+.tut-live-desc b {
+    color: #4ade80;
+}
+
+.tut-checklist {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+}
+
+.tut-chk-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 4px;
+    border-radius: 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.tut-chk-pill.current {
+    background: rgba(250, 204, 21, 0.16);
+    border-color: rgba(250, 204, 21, 0.7);
+    color: #fde047;
+}
+
+.tut-chk-pill.done {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(74, 222, 128, 0.65);
+    color: #4ade80;
+}
+
+.tut-controls-hint {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+    color: #94a3b8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tut-beacon-tag {
+    position: fixed;
+    z-index: 25;
+    transform: translate(-50%, -100%);
+    background: linear-gradient(180deg, #facc15, #eab308);
+    color: #1c1917;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 5px 11px;
+    border-radius: 99px;
+    border: 2px solid #fef9c3;
+    box-shadow: 0 6px 18px rgba(250, 204, 21, 0.45);
+    pointer-events: none;
+    white-space: nowrap;
+    animation: tutBeaconPulse 0.9s ease-in-out infinite alternate;
+}
+
+.craft-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0 12px;
+}
+
+.craft-step-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12.5px;
+    color: #94a3b8;
+}
+
+.craft-step-row.active {
+    background: rgba(250, 204, 21, 0.14);
+    border-color: rgba(250, 204, 21, 0.65);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.craft-step-row.done {
+    background: rgba(34, 197, 94, 0.16);
+    border-color: rgba(74, 222, 128, 0.55);
+    color: #4ade80;
+    font-weight: 700;
+}
+
+.craft-prog-track {
+    height: 8px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    margin: 6px 0 10px;
+}
+
+.craft-prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f59e0b, #4ade80);
+    transition: width 0.08s linear;
+}
+
+.hud-mini-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+}
+
+.mini-chip {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+}
+
+.mini-chip.combo {
+    background: rgba(249, 115, 22, 0.22);
+    border-color: rgba(251, 146, 60, 0.7);
+    color: #fdba74;
+}
+
+.mini-chip.bill {
+    background: rgba(51, 65, 85, 0.62);
+    border-color: rgba(148, 163, 184, 0.28);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 10px;
+    color: #e2e8f0;
+    cursor: pointer;
+}
+
+.mini-chip.bill.urgent {
+    background: rgba(239, 68, 68, 0.24);
+    border-color: rgba(248, 113, 113, 0.75);
+    color: #fecaca;
+    animation: tutBeaconPulse 0.8s ease-in-out infinite alternate;
+}
+
+.mini-chip.warn {
+    background: rgba(250, 204, 21, 0.18);
+    border-color: rgba(250, 204, 21, 0.65);
+    color: #fde047;
+}
+
+.misi-toggle-btn {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e2e8f0;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.float-pop-wrap {
+    position: fixed;
+    left: 50%;
+    top: 42%;
+    transform: translateX(-50%);
+    z-index: 45;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.float-pop {
+    font-size: 18px;
+    font-weight: 900;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+    animation: floatPopUp 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    white-space: nowrap;
+}
+
+@keyframes floatPopUp {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.85);
+    }
+
+    18% {
+        opacity: 1;
+        transform: translateY(0px) scale(1.08);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-58px) scale(0.95);
+    }
+}
+
+@keyframes tutBeaconPulse {
+    from {
+        transform: translate(-50%, -100%) translateY(0px);
+    }
+
+    to {
+        transform: translate(-50%, -100%) translateY(-6px);
+    }
+}
+
+@media (max-width: 780px) {
+    .main-menu-screen {
+        padding: 14px;
+        overflow-y: auto;
+        align-items: center;
+    }
+
+    .warung-logo-svg {
+        width: 290px;
+    }
+
+    .wood-board {
+        width: 265px;
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .hud-top-left {
+        width: 215px;
+        padding: 9px 11px;
+    }
+
+    .hud-top-right {
+        width: 220px;
+    }
+
+    .hud-top-center {
+        top: auto;
+        bottom: 86px;
+    }
+
+    .minimap-wrap {
+        width: 96px;
+        height: 96px;
+    }
+
+    .stamina-pill {
+        width: 145px;
+    }
+
+    .hotbar-slot {
+        width: 46px;
+        height: 50px;
+    }
+
+    .slot-icon {
+        font-size: 18px;
+    }
+
+    .slot-label {
+        font-size: 8px;
+    }
+}
+
+/* ================= VERSI ANDROID & RESOLUSI HP (PORTRAIT & LANDSCAPE) ================= */
+.mobile-controls-wrap {
+    display: none;
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 26;
+}
+
+body.mobile-mode .mobile-controls-wrap {
+    display: block;
+}
+
+body.mobile-mode .keyguide-box {
+    display: none !important;
+}
+
+body.mobile-mode #btnPauseMenu,
+body.mobile-mode #btnMobFullscreen {
+    display: inline-flex !important;
+}
+
+#btnMobFullscreen {
+    display: none;
+}
+
+/* Joystick Analog 360 Derajat (Jempol Kiri) */
+.mob-joy-zone {
+    position: absolute;
+    left: max(16px, calc(env(safe-area-inset-left, 0px) + 12px));
+    bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.82) 100%);
+    border: 2px solid rgba(148, 163, 184, 0.36);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.14);
+    pointer-events: auto;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mob-joy-zone::before {
+    content: "▲";
+    position: absolute;
+    top: 7px;
+    font-size: 9px;
+    color: rgba(226, 232, 240, 0.38);
+}
+
+.mob-joy-zone::after {
+    content: "▼";
+    position: absolute;
+    bottom: 7px;
+    font-size: 9px;
+    color: rgba(226, 232, 240, 0.38);
+}
+
+.mob-joy-knob {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 32%, #4ade80, #16a34a);
+    border: 2px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+    transition: transform 0.04s linear;
+}
+
+/* Cluster Tombol Aksi (Jempol Kanan) */
+.mob-action-pad {
+    position: absolute;
+    right: max(14px, calc(env(safe-area-inset-right, 0px) + 12px));
+    bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+.mob-sub-actions {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.mob-main-row {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.mob-btn {
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    background: rgba(15, 23, 42, 0.86);
+    color: #f8fafc;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+    touch-action: none;
+    padding: 0;
+}
+
+.mob-btn:active {
+    transform: scale(0.92);
+}
+
+.mob-btn.primary {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
+    border: 2.5px solid rgba(148, 163, 184, 0.55);
+}
+
+.mob-btn.primary.ready {
+    background: linear-gradient(180deg, #22c55e, #15803d);
+    border-color: #bbf7d0;
+    color: #052e16;
+    box-shadow: 0 0 18px rgba(74, 222, 128, 0.65), 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.mob-btn.primary .mb-ico {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.mob-btn.primary .mb-lbl {
+    font-size: 9.5px;
+    margin-top: 2px;
+    max-width: 62px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mob-btn.sec {
+    width: 46px;
+    height: 46px;
+    font-size: 10px;
+}
+
+.mob-btn.sec .mb-ico {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.mob-btn.sec .mb-lbl {
+    font-size: 8px;
+    margin-top: 1px;
+    color: #cbd5e1;
+}
+
+.mob-btn.sec.active-sprint {
+    background: rgba(245, 158, 11, 0.92);
+    border-color: #fef08a;
+    color: #0f172a;
+}
+
+.mob-btn.sec.active-sprint .mb-lbl {
+    color: #0f172a;
+}
+
+.mob-btn.sec.danger-tint {
+    border-color: rgba(248, 113, 113, 0.55);
+}
+
+.android-menu-btn {
+    background: linear-gradient(180deg, #16a34a, #15803d);
+    border: 2px solid #86efac;
+    color: #ffffff;
+    border-radius: 9px;
+    padding: 7px 13px;
+    font-weight: 800;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+}
+
+/* Penyesuaian HUD saat Mode HP / Android Aktif */
+body.mobile-mode .modal-body {
+    touch-action: pan-y;
+}
+
+body.mobile-mode .act-btn {
+    min-height: 36px;
+    padding: 8px 12px;
+}
+
+/* 1. HP / ANDROID MODE LANDSCAPE (Misal 800x360, 844x390, 915x412) */
+@media (max-width: 980px) and (max-height: 540px) {
+    .main-menu-screen {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-around !important;
+        padding: 8px max(16px, env(safe-area-inset-right, 12px)) 8px max(16px, env(safe-area-inset-left, 12px)) !important;
+        gap: 12px;
+        overflow-y: auto;
+    }
+
+    .menu-left-column {
+        width: auto !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 14px;
+        margin-top: 0 !important;
+    }
+
+    .warung-logo-svg {
+        width: min(215px, 30vw) !important;
+        margin-bottom: 0 !important;
+    }
+
+    .wood-board {
+        width: min(350px, 50vw) !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px !important;
+        padding: 8px !important;
+    }
+
+    .wood-btn {
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+    }
+
+    .wood-btn .w-sub {
+        display: none !important;
+    }
+
+    .menu-bottom-bar {
+        width: auto !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        gap: 6px !important;
+    }
+
+    .menu-version-info {
+        display: none !important;
+    }
+
+    .update-wood-card {
+        padding: 6px 10px !important;
+        max-width: 185px !important;
+    }
+
+    .hud-top-left {
+        top: 6px !important;
+        left: max(8px, env(safe-area-inset-left, 8px)) !important;
+        width: 182px !important;
+        padding: 6px 8px !important;
+        border-radius: 10px !important;
+    }
+
+    .avatar-portrait {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .avatar-portrait svg {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .profile-top-row {
+        padding-bottom: 4px !important;
+        margin-bottom: 4px !important;
+        gap: 6px !important;
+    }
+
+    .player-name {
+        font-size: 11.5px !important;
+    }
+
+    .loc-chip {
+        display: none !important;
+    }
+
+    .day-weather-row {
+        font-size: 9.5px !important;
+    }
+
+    .stat-kv {
+        font-size: 10px !important;
+        margin-bottom: 2px !important;
+    }
+
+    .saldo-v {
+        font-size: 12px !important;
+    }
+
+    .xp-footer {
+        margin-top: 3px !important;
+        font-size: 9px !important;
+    }
+
+    .hud-mini-chips {
+        margin-top: 4px !important;
+        gap: 3px !important;
+    }
+
+    /* Pindahkan Minimap ke samping kanan kartu profil atas agar tidak bertabrakan dengan Joystick Kiri Bawah! */
+    body.mobile-mode .hud-bottom-left {
+        top: 6px !important;
+        bottom: auto !important;
+        left: calc(max(8px, env(safe-area-inset-left, 8px)) + 188px) !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+    }
+
+    body.mobile-mode .minimap-wrap {
+        width: 58px !important;
+        height: 58px !important;
+    }
+
+    body.mobile-mode .minimap-wrap canvas {
+        width: 58px !important;
+        height: 58px !important;
+    }
+
+    body.mobile-mode .stamina-pill {
+        width: 78px !important;
+        height: 14px !important;
+    }
+
+    body.mobile-mode .stamina-text {
+        font-size: 7.5px !important;
+    }
+
+    .hud-top-center {
+        top: 6px !important;
+        bottom: auto !important;
+        left: 53% !important;
+        gap: 4px !important;
+    }
+
+    .top-shortcut-pill {
+        padding: 4px 8px !important;
+        font-size: 10px !important;
+    }
+
+    .hud-top-right {
+        top: 6px !important;
+        right: max(8px, env(safe-area-inset-right, 8px)) !important;
+        width: 196px !important;
+        max-height: 125px !important;
+    }
+
+    .misi-gold-header {
+        padding: 5px 9px !important;
+        font-size: 10px !important;
+    }
+
+    .tutorial-hud,
+    .mini-step-guide {
+        top: 40px !important;
+        right: max(8px, env(safe-area-inset-right, 8px)) !important;
+        width: 208px !important;
+        max-width: 208px !important;
+        padding: 6px 8px !important;
+    }
+
+    .tutorial-hud .tut-live-title {
+        font-size: 10.5px !important;
+    }
+
+    .tutorial-hud .tut-live-desc {
+        font-size: 9.5px !important;
+        line-height: 1.25 !important;
+    }
+
+    .online-order-card {
+        top: 40px !important;
+        left: max(8px, env(safe-area-inset-left, 8px)) !important;
+        width: 190px !important;
+        transform: scale(0.88);
+        transform-origin: top left;
+    }
+
+    .mob-joy-zone {
+        width: 98px !important;
+        height: 98px !important;
+        bottom: 10px !important;
+    }
+
+    .mob-joy-knob {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .mob-action-pad {
+        bottom: 10px !important;
+        gap: 5px !important;
+    }
+
+    .mob-btn.primary {
+        width: 62px !important;
+        height: 62px !important;
+    }
+
+    .mob-btn.sec {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .interact-prompt {
+        top: auto !important;
+        bottom: 10px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        max-width: calc(100vw - 290px) !important;
+        white-space: normal !important;
+        padding: 5px 10px !important;
+    }
+
+    .interact-prompt .prompt-text strong {
+        font-size: 11px !important;
+    }
+
+    .interact-prompt .prompt-text small {
+        font-size: 9.5px !important;
+        white-space: normal !important;
+    }
+
+    .hud-bottom-center {
+        bottom: 58px !important;
+    }
+
+    .floating-card {
+        min-width: 200px !important;
+        max-width: 255px !important;
+        padding: 6px 8px !important;
+    }
+
+    .modal-box {
+        max-height: 94dvh !important;
+        max-width: min(580px, 94vw) !important;
+    }
+
+    .modal-head {
+        padding: 9px 14px !important;
+    }
+
+    .modal-body {
+        padding: 10px 14px !important;
+    }
+}
+
+.main-menu-screen::-webkit-scrollbar {
+    display: none;
+}
+
+/* 2. HP / ANDROID MODE PORTRAIT (Misal 360x640, 397x690, 412x915) */
+@media (max-width: 620px) and (orientation: portrait) {
+    .main-menu-screen {
+        padding: max(12px, env(safe-area-inset-top, 10px)) 14px max(12px, env(safe-area-inset-bottom, 10px)) !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 8px;
+        overflow-y: auto;
+        scrollbar-width: none;
+        background: linear-gradient(180deg, rgba(12, 16, 26, 0.76) 0%, rgba(15, 23, 42, 0.34) 48%, rgba(12, 16, 26, 0.86) 100%) !important;
+    }
+
+    .menu-left-column {
+        width: 100% !important;
+        margin-top: 0 !important;
+        gap: 4px;
+    }
+
+    .warung-logo-svg {
+        width: min(215px, 60vw) !important;
+        margin-bottom: 4px !important;
+    }
+
+    .wood-board {
+        width: min(326px, 90vw) !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px !important;
+        padding: 10px !important;
+    }
+
+    .wood-btn {
+        padding: 8px 9px !important;
+        font-size: 11.5px !important;
+        gap: 7px !important;
+    }
+
+    .wood-btn.highlight-start,
+    .wood-btn.continue-slot {
+        grid-column: 1 / -1;
+        padding: 9px 12px !important;
+        font-size: 13px !important;
+    }
+
+    .menu-bottom-bar {
+        width: min(326px, 90vw) !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        text-align: center;
+        gap: 7px !important;
+    }
+
+    .menu-version-info {
+        order: 2;
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+        opacity: 0.88;
+    }
+
+    .menu-right-widgets {
+        order: 1;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px !important;
+        width: 100%;
+        align-items: stretch !important;
+    }
+
+    .android-menu-btn,
+    .lang-wood-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 6px !important;
+        font-size: 10.5px !important;
+        gap: 5px !important;
+        white-space: nowrap;
+    }
+
+    .update-wood-card {
+        grid-column: 1 / -1;
+        width: 100% !important;
+        max-width: none !important;
+        padding: 7px 11px !important;
+        justify-content: center;
+    }
+
+    .moon-badge {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 16px !important;
+    }
+
+    .upd-title {
+        font-size: 10.5px !important;
+    }
+
+    .upd-desc {
+        font-size: 11px !important;
+    }
+
+    .hud-top-center {
+        top: max(6px, env(safe-area-inset-top, 6px)) !important;
+        bottom: auto !important;
+        left: 50% !important;
+        width: 96vw;
+        justify-content: center;
+        gap: 5px !important;
+    }
+
+    .top-shortcut-pill {
+        padding: 4px 9px !important;
+        font-size: 10px !important;
+    }
+
+    .hud-top-left {
+        top: calc(max(6px, env(safe-area-inset-top, 6px)) + 30px) !important;
+        left: 8px !important;
+        width: calc(53vw - 10px) !important;
+        padding: 7px 8px !important;
+        border-radius: 11px !important;
+    }
+
+    .avatar-portrait {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .avatar-portrait svg {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .loc-chip {
+        display: none !important;
+    }
+
+    .player-name {
+        font-size: 11.5px !important;
+    }
+
+    .day-weather-row {
+        font-size: 9.5px !important;
+    }
+
+    .stat-kv {
+        font-size: 10px !important;
+    }
+
+    .saldo-v {
+        font-size: 11.5px !important;
+    }
+
+    .xp-footer {
+        font-size: 8.5px !important;
+    }
+
+    .hud-top-right {
+        top: calc(max(6px, env(safe-area-inset-top, 6px)) + 30px) !important;
+        right: 8px !important;
+        width: calc(47vw - 10px) !important;
+    }
+
+    .misi-gold-header {
+        padding: 6px 8px !important;
+        font-size: 10px !important;
+    }
+
+    .tutorial-hud,
+    .mini-step-guide {
+        top: calc(max(6px, env(safe-area-inset-top, 6px)) + 66px) !important;
+        right: 8px !important;
+        width: min(200px, 50vw) !important;
+        max-width: 50vw !important;
+        padding: 6px 8px !important;
+    }
+
+    .tutorial-hud .tut-live-title {
+        font-size: 10.5px !important;
+    }
+
+    .tutorial-hud .tut-live-desc {
+        font-size: 9.5px !important;
+    }
+
+    /* Pindahkan Minimap ke bawah kartu profil kiri agar tidak tertutup Joystick Kiri Bawah! */
+    body.mobile-mode .hud-bottom-left {
+        top: calc(max(6px, env(safe-area-inset-top, 6px)) + 162px) !important;
+        bottom: auto !important;
+        left: 8px !important;
+    }
+
+    body.mobile-mode .minimap-wrap {
+        width: 64px !important;
+        height: 64px !important;
+    }
+
+    body.mobile-mode .minimap-wrap canvas {
+        width: 64px !important;
+        height: 64px !important;
+    }
+
+    body.mobile-mode .stamina-pill {
+        width: 96px !important;
+        height: 15px !important;
+    }
+
+    body.mobile-mode .stamina-text {
+        font-size: 8px !important;
+    }
+
+    .interact-prompt {
+        top: auto !important;
+        bottom: 154px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        max-width: calc(100vw - 20px) !important;
+        width: max-content;
+        white-space: normal !important;
+        padding: 6px 10px !important;
+    }
+
+    .interact-prompt .prompt-text small {
+        white-space: normal !important;
+        display: block;
+    }
+
+    .hud-bottom-center {
+        bottom: 210px !important;
+        max-width: 94vw;
+    }
+
+    .held-pill {
+        font-size: 11px !important;
+        padding: 5px 10px !important;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .floating-card {
+        min-width: 195px !important;
+        max-width: 88vw !important;
+        padding: 7px 9px !important;
+    }
+
+    .online-order-card {
+        top: calc(max(6px, env(safe-area-inset-top, 6px)) + 252px) !important;
+        left: 8px !important;
+        width: min(195px, 52vw) !important;
+    }
+
+    .kasir-tabs {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .modal-box {
+        max-width: 96vw !important;
+        max-height: 90dvh !important;
+    }
+
+    .modal-head {
+        padding: 11px 13px !important;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .modal-head h3 {
+        font-size: 14px !important;
+    }
+
+    .modal-body {
+        padding: 11px 12px !important;
+    }
+}
